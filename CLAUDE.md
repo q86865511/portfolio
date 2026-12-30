@@ -15,6 +15,7 @@
 - 線上作品順序由 `projects.ts` 的 `LIVE_ORDER` 決定;首屏架構圖的子站由 `liveUrl` 衍生,新增上線站只需改 `projects.json`(與 `LIVE_ORDER`)。
 - 網址 `?lang=zh|en` 優先於 localStorage(套用後即自網址移除),英文版對外分享一律用 `https://terrychou.com/?lang=en`(英文 PDF 已印此網址)。
 - 詳情頁社群分享圖:`public/og/<slug>.jpg` 由 `apps/main/scripts/generate-project-og.py`(Pillow)自封面裁成 1200×630;換封面後要重跑並提交,沒有對應 JPG 時退回 `og.png`。
+- 設計案例頁放 `apps/main/src/components/design/`、互動元件放 `components/lab/`;有案例頁的專案要登記在 `projects.ts` 的 `DESIGN_CASES`(詳情頁按鈕與 sitemap 由此衍生)。案例內的數字與規則必須查得到該專案 repo 的紀錄,重畫或示範的內容要在頁面上註明。
 - 專案封面(`public/covers/*.webp`,1408×792)直接放產品畫面,不做含標題/標籤的海報(卡片上已有);示意圖要在圖上標明。
 - 中文內容(`projects.json`、`site.ts`、元件字串)用**全形標點**;改 oneLiner/highlights 時 `resumeMarks` 的標點也要一致。
 - 卡片主標取 `titleZh/titleEn`,repo 名僅為次要資訊;精簡摘要與代表技術使用 `projects.json` 的 `cardSummaryZh/cardSummaryEn`、`cardTechStack`,不得改短完整 `oneLiner` 或 `techStack` 而影響詳情頁與 ATS 履歷。

@@ -132,6 +132,7 @@ export const skillGroups: SkillGroup[] = [
 /** 主導覽 / 頁尾連結。 */
 export const navLinks = [
   { href: "/#projects", labelZh: "專案", labelEn: "Projects" },
+  { href: "/#design", labelZh: "設計", labelEn: "Design" },
   { href: "/#about", labelZh: "關於", labelEn: "About" },
   { href: "/#skills", labelZh: "技能", labelEn: "Skills" },
   { href: "/#contact", labelZh: "聯絡", labelEn: "Contact" },

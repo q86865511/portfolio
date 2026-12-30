@@ -13,6 +13,7 @@ import {
   type SkillGroup,
 } from "@/lib/site";
 import { isWip, liveHosts, liveProjects, projectsByTier } from "@/lib/projects";
+import { DesignSection } from "./DesignSection";
 import { ProjectsSection } from "./ProjectsSection";
 
 const skillIcon: Record<SkillGroup["icon"], typeof Cpu> = {
@@ -181,6 +182,17 @@ export function HomeView() {
           >
             {t("瀏覽其他作品 ↓", "Explore more projects ↓")}
           </a>
+        </Section>
+
+        <Section
+          id="design"
+          title={t("設計與互動", "Design & interaction")}
+          intro={t(
+            "介面為什麼長這樣，以及可以直接操作的元件。",
+            "Why the interfaces look the way they do, plus components you can try.",
+          )}
+        >
+          <DesignSection />
         </Section>
 
         {/* ABOUT:左=關於我+歷程,右=本站即證據 */}

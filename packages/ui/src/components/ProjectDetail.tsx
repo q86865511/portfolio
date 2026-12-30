@@ -39,6 +39,8 @@ export interface ProjectDetailProps {
   period?: string;
   /** repo 名稱(首頁卡片不顯示,技術讀者在詳情頁對照用)。 */
   repoName?: string;
+  /** 設計案例頁路徑(有寫案例的專案才有)。 */
+  designHref?: string;
   /** 上一個 / 下一個專案(主站 /projects/[slug])。 */
   prev?: ProjectDetailNav;
   next?: ProjectDetailNav;
@@ -162,6 +164,12 @@ export function ProjectDetail(props: ProjectDetailProps) {
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </Button>
           )}
+          {props.designHref && (
+            <Button as="a" variant="secondary" href={props.designHref}>
+              {t("看設計案例", "Design case study")}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          )}
         </div>
       </header>
 
@@ -172,7 +180,7 @@ export function ProjectDetail(props: ProjectDetailProps) {
           alt=""
           width={1408}
           height={792}
-          className="block w-full rounded-lg border border-border shadow-sm mb-8"
+          className="block w-full rounded-lg border border-border shadow-sm mb-8 [view-transition-name:project-cover]"
         />
       )}
 

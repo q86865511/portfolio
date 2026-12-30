@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Github, Play } from "lucide-react";
-import { type ReactNode } from "react";
+import { type MouseEvent, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useLang } from "../providers/LangProvider";
 import { Button } from "./Button";
@@ -81,6 +81,7 @@ function CoverImage({ src, className }: { src: string; className?: string }) {
     >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
+        data-cover
         src={src}
         alt=""
         loading="lazy"
@@ -154,6 +155,22 @@ function KindTag({ label, className }: { label: string; className?: string }) {
   );
 }
 
+/**
+ * 點卡片進詳情頁時,替這張封面掛上與詳情頁大圖相同的 view-transition-name,
+ * 瀏覽器就會把封面放大成大圖(MPA View Transitions)。名稱同頁只能有一個,
+ * 所以點擊當下才掛、並先清掉上一張;不支援的瀏覽器只是照常換頁。
+ */
+function nameCoverForTransition(e: MouseEvent<HTMLElement>) {
+  const link = (e.target as HTMLElement).closest("a");
+  if (!link?.getAttribute("href")?.startsWith("/projects/")) return;
+  document
+    .querySelectorAll<HTMLElement>("[data-cover]")
+    .forEach((el) => el.style.removeProperty("view-transition-name"));
+  e.currentTarget
+    .querySelector<HTMLElement>("[data-cover]")
+    ?.style.setProperty("view-transition-name", "project-cover");
+}
+
 // 卡片基底:白面 + 細邊 + 軟陰影,hover 微浮加深(深色主題自動取對應變數)。
 const cardBase =
   "card-surface border border-border rounded-lg relative min-w-0 overflow-hidden flex flex-col shadow-sm transition-all duration-DEFAULT ease-ease hover:border-border-strong hover:-translate-y-[3px] hover:shadow-md";
@@ -179,7 +196,10 @@ export function FeaturedCard({
   className,
 }: FeaturedCardProps) {
   return (
-    <article className={cn(cardBase, "group", className)}>
+    <article
+      className={cn(cardBase, "group", className)}
+      onClickCapture={nameCoverForTransition}
+    >
       {cover ? <CoverImage src={cover} /> : <PlanesBand seed={patternSeed} />}
       <div className="p-5 flex flex-col flex-1">
         {kind && (
@@ -249,6 +269,7 @@ export function NotableCard({
         lead && "lg:grid lg:grid-cols-[1.55fr_1fr]",
         className,
       )}
+      onClickCapture={nameCoverForTransition}
     >
       {cover && (
         <CoverImage

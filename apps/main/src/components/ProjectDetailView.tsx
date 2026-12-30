@@ -1,14 +1,14 @@
 "use client";
 
+import { ProjectDetail, useLang, type ProjectDetailNav } from "@resume/ui";
 import {
-  Footer,
-  Nav,
-  ProjectDetail,
-  useLang,
-  type ProjectDetailNav,
-} from "@resume/ui";
-import { contactLinks, downloadLinks, navLinks, profile } from "@/lib/site";
-import { getProject, hasDetailPage, homeOrder, isWip } from "@/lib/projects";
+  DESIGN_CASES,
+  getProject,
+  hasDetailPage,
+  homeOrder,
+  isWip,
+} from "@/lib/projects";
+import { SiteShell } from "./SiteShell";
 
 export function ProjectDetailView({ slug }: { slug: string }) {
   const { t } = useLang();
@@ -42,15 +42,8 @@ export function ProjectDetailView({ slug }: { slug: string }) {
         }
       : undefined;
 
-  const pdfHref = t("/resume-zh.pdf", "/resume-en.pdf");
-  const footerNav = navLinks.filter((l) => l.href !== "/#contact");
   return (
-    <>
-      <a href="#main" className="skip-link">
-        {t("跳至主要內容", "Skip to content")}
-      </a>
-      <Nav links={navLinks} brandName={profile.brand} pdfHref={pdfHref} />
-      <main id="main">
+    <SiteShell>
         <ProjectDetail
           title={t(project.titleZh, project.titleEn)}
           oneLiner={t(project.oneLinerZh, project.oneLinerEn)}
@@ -73,17 +66,10 @@ export function ProjectDetailView({ slug }: { slug: string }) {
           }
           repoName={project.repoName}
           status={status}
+          designHref={DESIGN_CASES[slug]}
           prev={prevP ? toNav(prevP) : undefined}
           next={nextP ? toNav(nextP) : undefined}
         />
-      </main>
-      <Footer
-        brandName={profile.brand}
-        navLinks={footerNav}
-        contactLinks={contactLinks}
-        downloadLinks={downloadLinks}
-        year={Number(process.env.NEXT_PUBLIC_BUILD_YEAR)}
-      />
-    </>
+    </SiteShell>
   );
 }

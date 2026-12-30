@@ -88,6 +88,12 @@ const TIER_MAP: Record<string, Tier> = {
 /** WIP 專案 slug(文案已含 WIP)。 */
 const WIP_SLUGS = new Set<string>(["cyclepact"]);
 
+/** 有設計案例頁的專案 → 案例頁路徑(詳情頁據此顯示「看設計案例」)。 */
+export const DESIGN_CASES: Record<string, string> = {
+  "erp-system": "/design/ink-ledger/",
+  "soulshard-hunter": "/design/soulshard-art/",
+};
+
 export function tierOf(slug: string): Tier {
   return TIER_MAP[slug] ?? "academic";
 }

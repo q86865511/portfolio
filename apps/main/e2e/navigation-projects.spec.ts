@@ -81,6 +81,7 @@ test("首頁先展示線上作品再接研究代表作，其他作品不重複�
   expect(sectionIds).toEqual([
     "projects",
     "featured",
+    "design",
     "about",
     "skills",
     "more-projects",

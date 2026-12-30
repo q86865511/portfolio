@@ -66,16 +66,17 @@ pnpm typecheck        # 型別檢查
 
 ## 首頁與作品呈現
 
-- 首頁順序:首屏與統計 → 線上作品(桌機第一張為橫式大卡,其餘三張一列)→ 研究代表作 → 關於我(含退伍後獨立開發與兵役的歷程)→ 技術棧 → 其他作品(不重複列出已上線專案)→ 聯絡。既有專案分層與 PDF 收錄順序不變。
+- 首頁順序:首屏與統計 → 線上作品(桌機第一張為橫式大卡,其餘三張一列)→ 研究代表作 → 設計與互動 → 關於我(含退伍後獨立開發與兵役的歷程)→ 技術棧 → 其他作品(不重複列出已上線專案)→ 聯絡。既有專案分層與 PDF 收錄順序不變。
 - 英文版可直接分享:`https://terrychou.com/?lang=en`(網址參數優先於 localStorage,套用後自網址移除)。
 - 首屏右半為「本站部署架構」圖(子站由 `liveUrl` 衍生);線上作品順序由 `projects.ts` 的 `LIVE_ORDER` 決定,手機先露 2 張;小品預設 3 張可展開。
+- 設計案例:`/design/ink-ledger/`(ERP 設計系統)、`/design/soulshard-art/`(遊戲美術改版);互動實驗室:`/lab/`(五個可操作元件)。頁面圖片在 `public/design/`。
 - 專案詳情頁:亮點優先 → 概述(長段落自動分段)→ 挑戰與取捨,桌機右側黏性技術棧側欄;頁首顯示專案期間;社群分享圖為各專案封面(`public/og/<slug>.jpg`,`scripts/generate-project-og.py` 產生)。
 - 導覽與品牌連結使用首頁絕對路徑錨點(如 `/#projects`),從專案詳情頁也能回到正確區塊;詳情頁提供依介面語言切換的履歷下載。
 - 作品主標使用 `titleZh/titleEn`,repo 名留作次要資訊。`content/projects.json` 的 `cardSummaryZh/cardSummaryEn` 與 `cardTechStack` 控制精簡摘要及代表技術;詳情頁與 PDF 保留完整 `oneLiner` 與 `techStack`。首頁統計為「上線網站 / 主要作品(已完成的代表作 + Notable,不含 WIP)/ 程式語言」,不把課程作業與小工具算進作品數。
 
 ## CI/CD 與部署
 
-- **`ci.yml`**(GitHub-hosted ubuntu):PR / push 時跑 `typecheck → lint → build → e2e smoke`,path-filtered,當作合併前的關卡。e2e 用 Playwright 對 build 出的靜態產物起本機伺服器,驗證首頁載入、專案連結、詳情頁返回導覽、雙語履歷入口、首頁區塊順序與中英文跨尺寸不破版。
+- **`ci.yml`**(GitHub-hosted ubuntu):PR / push 時跑 `typecheck → lint → build → e2e smoke`,path-filtered,當作合併前的關卡。e2e 用 Playwright 對 build 出的靜態產物起本機伺服器,驗證首頁載入、專案連結、詳情頁返回導覽、雙語履歷入口、首頁區塊順序、設計案例與互動元件的操作,以及中英文跨尺寸不破版。
 - **`deploy-main.yml`**(**兩段式**,push 到 `main` 且主站相關路徑 `apps/main`/`packages/ui`/`content` 變動時觸發):
   - **build(GitHub-hosted amd64)**:`pnpm build` + 產雙語 PDF → 上傳 artifact。PDF 的中文由 `generate-pdf.mjs` 自行處理:抓 google/fonts 釘定 commit 的 Noto Sans TC 可變 TTF(SHA-256 驗證),以 fontTools 實例化成 400/700 **glyf 靜態 TTF**(family 改名 `Resume CJK`,快取於 `apps/main/.fonts-cache/`);Linux(含 CI)裝成使用者系統字型(`~/.local/share/fonts` + `fc-cache`),Windows/macOS 以 `@font-face` 注入——Chrome 印 PDF 對可變字型、CFF 的 OTF、以及 Linux 上的網頁字型都只會輸出 Type3 點陣字,實測只有這條路徑會真正嵌入。系統 `fonts-noto-cjk` 只當保底。本機產 PDF 需 Python 3 + `pip install fonttools`。
   - **deploy(Oracle A1 上的 self-hosted ARM runner)**:下載 artifact → `infra/scripts/deploy-static.sh` rsync 到 `/srv/main` → health check。**零 secrets、零入站**(runner 主動連出);正式機不 build、不需 Chrome。

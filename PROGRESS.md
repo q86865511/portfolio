@@ -1,9 +1,16 @@
 # PROGRESS — 履歷入口網站
 
 ## 目前狀態
-**主站與四個 live demo 子站運作中**,採 Oracle Cloud ARM + Cloudflare Tunnel 與獨立 CI/CD。最新一輪(2026-12-30)為內容更新、美術重新審核與套件安全更新,待 PR 合併部署。內容 22 筆、PDF 收錄 9 案的順序不變。
+**主站與四個 live demo 子站運作中**,採 Oracle Cloud ARM + Cloudflare Tunnel 與獨立 CI/CD。最新一輪(2026-12-30)為內容更新、美術重新審核、套件安全更新,以及新增設計案例與互動實驗室,待 PR 合併部署。內容 22 筆、PDF 收錄 9 案的順序不變。
 
 ## 已完成
+- [2026-12-30] **設計案例兩頁 + 互動實驗室**(展示 UI/UX,使用者同意「都試試看」):
+  - **`/design/ink-ledger/`**:ERP「墨青帳房」設計系統案例。用該專案自己的色票與襯線字(CSS module 限定範圍),含用色比例、可操作的朱印、固定截圖的捲動講解(`ScreenTour`,IntersectionObserver 切換鏡頭)、深淺色拖曳對照、三個規範例外。內容依據 ERPSystem 的 `frontend/design.md` 與 README。
+  - **`/design/soulshard-art/`**:魂晶獵手美術改版案例。圖示與角色前後對照(取自該 repo 的 contact sheet)、第一次整批退回的紀錄、色覺模擬光束;明寫尚未做真人測試。內容依據 ROUND28 / ROUND29 紀錄。
+  - **`/lab/`**:五個可操作元件(借貸表單、朱印狀態、光束色覺模擬、用量雙環、部署路徑),每個寫問題與解法。
+  - **共用**:`packages/ui` 新增 `CompareSlider`(原生 range,支援鍵盤);`SiteShell` 收攏首頁以外各頁的導覽與頁尾;首頁新增「設計與互動」區塊(`#design`)與導覽項;詳情頁依 `DESIGN_CASES` 顯示「看設計案例」;點卡片時封面放大成詳情頁大圖(MPA View Transitions)。
+  - **修正**:導覽加一項後,英文版 768px 溢出 64px,平板的下載履歷改為 icon 鈕。
+  - **驗證**:typecheck / lint / build 綠;e2e 21 passed(新增 `design-lab.spec.ts` 9 項)。
 - [2026-12-30] **內容更新 + 美術重新審核 + 套件安全更新**:
   - **內容**:Cyclepact 依其 repo 現況改寫(八章主線可玩到結局、561 隻精靈、143 張地圖、20 屬性、HD-2D 3D 世界;原本還寫第一章可玩、500 隻、URP 2D、舊存檔可升級);魂晶獵手改為 V2.2,連線由「房主瀏覽器運算」更正為伺服器權威,並更正「無任何外部素材」(實際有 27 張肖像與 12 首實錄配樂);技能加 C# 與 Unity 6。
   - **封面**:9 張改成直接放產品畫面(ERP、ServerMonitor、mcpglass、AI 用量監控取自各 repo 截圖,魂晶獵手為本機執行 V2.2 的標題畫面,Steam 自舊封面裁出,Cyclepact 用遊戲主視覺,碩論用系統架構圖,專題用 2×2 示意圖並標明);分享圖重產;移除會蓋掉新封面的 `generate-covers.mjs`。
