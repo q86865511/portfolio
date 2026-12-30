@@ -24,7 +24,7 @@ const variantClass: Record<ButtonVariant, string> = {
 
 // 觸控目標 ≥44px:最小尺寸(sm)也保證 min-h-[44px](WCAG 2.5.5)。
 const sizeClass: Record<ButtonSize, string> = {
-  sm: "min-h-[44px] py-2 text-sm px-4",
+  sm: "min-h-[44px] py-2 text-sm px-3",
   md: "min-h-[44px] h-11 text-sm px-5",
   lg: "min-h-[48px] h-12 text-base px-6",
   xl: "min-h-[56px] h-14 text-base px-7",

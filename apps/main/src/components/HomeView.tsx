@@ -1,18 +1,10 @@
 "use client";
 
-import { Footer, Hero, Nav, Section, TechBadge, useLang } from "@resume/ui";
+import { Footer, Hero, Nav, Section, useLang } from "@resume/ui";
+import { Boxes, Code2, Cpu, Gamepad2, Layers } from "lucide-react";
 import {
-  Boxes,
-  Code2,
-  Cpu,
-  FolderGit2,
-  Gamepad2,
-  GraduationCap,
-  Layers,
-  MonitorPlay,
-  ShieldCheck,
-} from "lucide-react";
-import {
+  contactLinks,
+  downloadLinks,
   eduItems,
   navLinks,
   profile,
@@ -33,9 +25,9 @@ const skillIcon: Record<SkillGroup["icon"], typeof Cpu> = {
 
 /** 三軸色系統:全端/中性=藍、AI-ML=紫、DevOps=綠。 */
 const skillIconClass: Record<SkillGroup["category"], string> = {
-  neutral: "bg-brand-dim text-brand",
-  ml: "bg-accent-dim text-accent",
-  infra: "bg-infra-dim text-infra",
+  neutral: "text-brand",
+  ml: "text-accent",
+  infra: "text-infra",
 };
 
 export function HomeView() {
@@ -43,49 +35,6 @@ export function HomeView() {
 
   const footerNav = navLinks.filter((l) => l.href !== "/#contact");
   const pdfHref = t("/resume-zh.pdf", "/resume-en.pdf");
-  // 聯絡管道與下載檔分兩列,避免六個連結擠成一排。
-  const contactLinks = [
-    {
-      href: `mailto:${profile.email}`,
-      labelZh: "Email",
-      labelEn: "Email",
-    },
-    {
-      href: profile.github,
-      labelZh: "GitHub ↗",
-      labelEn: "GitHub ↗",
-      external: true,
-    },
-    {
-      href: profile.linkedin,
-      labelZh: "LinkedIn ↗",
-      labelEn: "LinkedIn ↗",
-      external: true,
-    },
-  ];
-  const downloadLinks = [
-    {
-      // 兩種語言的履歷都給明確入口(Nav 的按鈕仍依當前語言切換)。
-      href: "/resume-zh.pdf",
-      labelZh: "中文履歷 PDF",
-      labelEn: "Résumé PDF (Chinese)",
-      external: true,
-    },
-    {
-      href: "/resume-en.pdf",
-      labelZh: "英文履歷 PDF (English)",
-      labelEn: "Résumé PDF (English)",
-      external: true,
-    },
-    {
-      // 作品附件:十案各一頁的圖表版(截圖 + 規模數字表),中文;靜態檔由 Work 的產生器產出後放進 public/。
-      href: "/portfolio-appendix.pdf",
-      labelZh: "作品附件 PDF(圖表版)",
-      labelEn: "Portfolio appendix PDF (Chinese)",
-      external: true,
-    },
-  ];
-
   // 統計列:全部由真實資料計算,不寫死;作品數只算已完成的代表作 + notable,
   // 不把課程作業、小工具與開發中專案灌進總數。
   const live = liveProjects();
@@ -100,25 +49,19 @@ export function HomeView() {
     skillGroups.find((g) => g.icon === "languages")?.items.length ?? 0;
   const stats = [
     {
-      icon: MonitorPlay,
       value: String(liveDemos),
       labelZh: "上線網站",
-      labelEn: "Live sites",
-      tone: "bg-infra-dim text-infra",
+      labelEn: "live sites",
     },
     {
-      icon: FolderGit2,
       value: String(mainWorks),
       labelZh: "主要作品",
-      labelEn: "Major projects",
-      tone: "bg-brand-dim text-brand",
+      labelEn: "major projects",
     },
     {
-      icon: Code2,
       value: String(languagesCount),
       labelZh: "程式語言",
-      labelEn: "Languages",
-      tone: "bg-accent-dim text-accent",
+      labelEn: "languages",
     },
   ];
 
@@ -128,8 +71,8 @@ export function HomeView() {
       period: t("2026 – 現在", "2026 – now"),
       titleZh: "獨立開發 · 開放工作機會",
       titleEn: "Independent builder · open to opportunities",
-      descZh: `從零打造並上線 ${liveDemos} 個網站(${liveNamesZh}),目前開發回合制收集 RPG《輪迴盟約 Cyclepact》(Unity 6)。`,
-      descEn: `Built and shipped ${liveDemos} live sites (${liveNamesEn}); currently building Cyclepact, a turn-based collection RPG in Unity 6.`,
+      descZh: `從零打造並上線 ${liveDemos} 個網站（${liveNamesZh}），目前開發回合制收集 RPG《輪迴盟約 Cyclepact》（Unity 6），主線已可玩到結局。`,
+      descEn: `Built and shipped ${liveDemos} live sites (${liveNamesEn}); currently building Cyclepact, a turn-based collection RPG in Unity 6 whose main story is now playable to the end.`,
       now: true,
     },
     {
@@ -174,7 +117,7 @@ export function HomeView() {
               <span className="text-text"> {t("工程師", "engineer")}</span>
             </>
           }
-          ledeZh="CS 碩士,擁有把 AI 系統實際建構並部署到生產環境的實務經驗。從推論最佳化、容器化到 CI/CD 與雲端部署一條龍。喜歡能跑、可維護、有架構的東西。"
+          ledeZh="CS 碩士，擁有把 AI 系統實際建構並部署到生產環境的實務經驗。從推論最佳化、容器化到 CI/CD 與雲端部署一條龍。喜歡能跑、可維護、有架構的東西。"
           ledeEn="A CS Master's graduate with hands-on experience building and deploying AI systems in production — from inference optimization and containerization to CI/CD and cloud deployment. I like things that run, that are maintainable, and that have real architecture."
           statusZh="開放工作機會"
           statusEn="Open to opportunities"
@@ -192,32 +135,20 @@ export function HomeView() {
         {/* 統計列:真實數字(專案數 / live demo 數 / 語言數皆由資料計算) */}
         <div className="container">
           {/* 手機也維持三欄:數字一眼掃完,不佔掉三列高度 */}
-          <dl className="card-surface border border-border rounded-lg shadow-sm grid grid-cols-3 divide-x divide-[var(--color-border)]">
-            {stats.map((s) => {
-              const Icon = s.icon;
-              return (
-                <div
-                  key={s.labelEn}
-                  className="flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-4 px-3 py-3 sm:px-5 sm:py-4"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`hidden sm:flex w-[44px] h-[44px] rounded-md items-center justify-center shrink-0 ${s.tone}`}
-                  >
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <dt className="sr-only">{t(s.labelZh, s.labelEn)}</dt>
-                    <dd className="text-2xl font-bold leading-none">
-                      {s.value}
-                    </dd>
-                    <dd className="text-xs sm:text-sm text-text-muted mt-1">
-                      {t(s.labelZh, s.labelEn)}
-                    </dd>
-                  </div>
-                </div>
-              );
-            })}
+          <dl className="border-y border-border grid grid-cols-3 divide-x divide-[var(--color-border)]">
+            {stats.map((s) => (
+              <div
+                key={s.labelEn}
+                className="flex flex-col sm:flex-row sm:items-baseline gap-x-3 px-3 sm:px-5 first:pl-0 py-4"
+              >
+                <dt className="order-2 text-xs sm:text-sm text-text-muted">
+                  {t(s.labelZh, s.labelEn)}
+                </dt>
+                <dd className="order-1 text-2xl font-bold leading-none tabular-nums">
+                  {s.value}
+                </dd>
+              </div>
+            ))}
           </dl>
         </div>
 
@@ -227,8 +158,8 @@ export function HomeView() {
             id="projects"
             title={t("線上作品", "Live products")}
             intro={t(
-              "已實際上線、可直接操作的應用與遊戲 —— 每一項能力都能當場驗證。",
-              "Deployed apps and a game you can use right now — every claim is verifiable on the spot.",
+              "都已上線，點開就能直接操作。",
+              "Deployed and ready to use: open any of them right now.",
             )}
           >
             <ProjectsSection group="live" />
@@ -257,35 +188,37 @@ export function HomeView() {
           id="about"
           title={t("關於我", "About")}
           intro={t(
-            "把模型從筆記本帶到生產環境,並讓整條鏈路自動化、可維運。",
+            "把模型從筆記本帶到生產環境，並讓整條鏈路自動化、可維運。",
             "Taking models from notebooks to production — and making the whole pipeline automated and operable.",
           )}
         >
-          <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_1fr] gap-5 items-start">
-            <div className="card-surface border border-border rounded-lg shadow-sm p-6">
-              <div className="text-text-muted leading-[1.8] flex flex-col gap-4 mb-6">
-                <p>
-                  {t(
-                    "我是周暐倫(Terry),國立中央大學資工碩士。專長橫跨三條主線:全端應用開發、把機器學習模型送上線(推論最佳化、Triton 服務、效能監控),以及讓一切自動化部署且可維運的 DevOps。",
-                    "I'm Terry (Wei-Lun) Chou, a CS Master's graduate from National Central University. My work spans three tracks: full-stack application development, shipping ML models to production (inference optimization, Triton serving, performance monitoring), and the DevOps that makes everything deploy automatically and stay operable.",
-                  )}
-                </p>
-                <p>
-                  {t(
-                    "我喜歡有清楚架構、能長期維護的系統,並把無障礙與工程細節視為品質的一部分 —— 這個作品集網站本身就是一個例子。",
-                    "I gravitate toward systems with clear architecture that last, and I treat accessibility and engineering details as part of quality — this portfolio site itself is one example.",
-                  )}
-                </p>
-              </div>
-
-              {/* 歷程時間軸:藍點軸線,學歷用真實年份 */}
-              <h3 className="text-base font-bold mb-4 flex items-center gap-2">
-                <GraduationCap
-                  className="h-4 w-4 text-brand"
-                  aria-hidden="true"
-                />
-                {t("歷程", "Journey")}
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-7 lg:gap-8 items-start">
+            <div className="text-text-muted leading-[1.8] flex flex-col gap-4 max-w-measure">
+              <p>
+                {t(
+                  "我是周暐倫（Terry），國立中央大學資工碩士。專長橫跨三條主線：全端應用開發、把機器學習模型送上線（推論最佳化、Triton 服務、效能監控），以及讓一切自動化部署且可維運的 DevOps。",
+                  "I'm Terry (Wei-Lun) Chou, a CS Master's graduate from National Central University. My work spans three tracks: full-stack application development, shipping ML models to production (inference optimization, Triton serving, performance monitoring), and the DevOps that makes everything deploy automatically and stay operable.",
+                )}
+              </p>
+              <p>
+                {t(
+                  "我喜歡有清楚架構、能長期維護的系統，並把無障礙與工程細節視為品質的一部分。",
+                  "I gravitate toward systems with clear architecture that last, and I treat accessibility and engineering details as part of quality.",
+                )}
+              </p>
+              <h3 className="text-lg text-text mt-3">
+                {t("這個網站怎麼跑起來的", "How this site runs")}
               </h3>
+              <p>
+                {t(
+                  `網站自架在 Oracle Cloud ARM 主機上，經 Cloudflare Tunnel 對外，主機不開任何入站埠；推送到 GitHub 後，CI/CD 依路徑分流自動建置與部署。上面 ${liveDemos} 個線上作品也跑在同一套架構上。`,
+                  `This site is self-hosted on an Oracle Cloud ARM machine and published through a Cloudflare Tunnel with no inbound ports open; pushing to GitHub triggers path-filtered CI/CD that builds and deploys it. The ${liveDemos} live products above run on the same setup.`,
+                )}
+              </p>
+            </div>
+
+            <div className="card-surface border border-border rounded-lg shadow-sm p-6">
+              <h3 className="text-lg mb-4">{t("歷程", "Journey")}</h3>
               <ol className="relative border-l border-border-strong ml-[5px] flex flex-col gap-5">
                 {journey.map((item) => (
                   <li key={item.period} className="pl-5 relative">
@@ -312,28 +245,6 @@ export function HomeView() {
                 ))}
               </ol>
             </div>
-
-            <div className="card-surface border border-border rounded-lg shadow-sm p-6">
-              <h3 className="text-base font-bold mb-3 flex items-center gap-2">
-                <ShieldCheck
-                  className="h-4 w-4 text-infra"
-                  aria-hidden="true"
-                />
-                {t("本站就是證據", "This site is the proof")}
-              </h3>
-              <p className="text-sm text-text-muted leading-[1.8] mb-4">
-                {t(
-                  "這個網站自架在 Oracle Cloud ARM 上,經 Cloudflare Tunnel 零入站連線發布,CI/CD 依路徑分流自動部署 —— 部署架構本身就是 DevOps 能力的實物證明。",
-                  "This site is self-hosted on Oracle Cloud ARM, published through a zero-inbound Cloudflare Tunnel, and deployed by path-filtered CI/CD — the deployment architecture itself is working proof of the DevOps claim.",
-                )}
-              </p>
-              <a
-                href="#projects"
-                className="link-underline inline-flex items-center min-h-[44px] text-sm font-medium text-brand"
-              >
-                {t("查看線上作品 ↑", "Explore live demos ↑")}
-              </a>
-            </div>
           </div>
         </Section>
 
@@ -342,53 +253,42 @@ export function HomeView() {
           id="skills"
           title={t("技術棧", "Tech stack")}
           intro={t(
-            "三條主線:全端應用、把 ML 模型送上線、以及讓一切自動化部署且可維運。",
+            "三條主線：全端應用、把 ML 模型送上線、以及讓一切自動化部署且可維運。",
             "Three tracks: full-stack apps, shipping ML to production, and automating deployment and operations.",
           )}
         >
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <dl className="border-t border-border">
             {skillGroups.map((group) => {
               const Icon = skillIcon[group.icon];
               return (
                 <div
                   key={group.titleEn}
-                  className="card-surface border border-border rounded-lg shadow-sm p-5 h-full"
+                  className="grid grid-cols-1 md:grid-cols-[240px_1fr] gap-x-6 gap-y-2 py-4 border-b border-border"
                 >
-                  <h3 className="text-lg flex items-center gap-3 mb-4 font-bold">
-                    <span
+                  <dt className="flex items-center gap-3 font-bold">
+                    <Icon
+                      className={`h-5 w-5 shrink-0 ${skillIconClass[group.category]}`}
                       aria-hidden="true"
-                      className={`w-[36px] h-[36px] rounded-md flex items-center justify-center shrink-0 ${skillIconClass[group.category]}`}
-                    >
-                      <Icon className="h-5 w-5" />
-                    </span>
+                    />
                     {t(group.titleZh, group.titleEn)}
-                  </h3>
-                  <div className="flex flex-wrap gap-2">
+                  </dt>
+                  <dd className="flex flex-wrap gap-x-5 gap-y-1 text-text-muted">
                     {group.items.map((item) => (
-                      <TechBadge
-                        key={item}
-                        category={
-                          group.category === "neutral"
-                            ? undefined
-                            : group.category
-                        }
-                      >
-                        {item}
-                      </TechBadge>
+                      <span key={item}>{item}</span>
                     ))}
-                  </div>
+                  </dd>
                 </div>
               );
             })}
-          </div>
+          </dl>
         </Section>
 
         <Section
           id="more-projects"
           title={t("其他作品", "More projects")}
           intro={t(
-            "全端產品、遊戲與維運工具；課程專案收在底部摺疊區。",
-            "Full-stack products, games and operations tools, with coursework in the collapsible section below.",
+            "開發中的遊戲、維運工具與小品，課程專案收在最下方。",
+            "A game in development, operations tools and small projects, with coursework at the bottom.",
           )}
         >
           <ProjectsSection group="more" />

@@ -3,7 +3,16 @@
   "projects": [
     {
       "slug": "ai-deployment-pipeline",
-      "resumeMarks": {"zh": ["自動把它轉成更快的 TensorRT 格式", "讓「換了設定快了多少、準確度有沒有變」有數字可看"], "en": ["automatically converts it to the faster TensorRT format", "so the speed and accuracy of each setting become hard numbers"]},
+      "resumeMarks": {
+        "zh": [
+          "自動把它轉成更快的 TensorRT 格式",
+          "讓「換了設定快了多少、準確度有沒有變」有數字可看"
+        ],
+        "en": [
+          "automatically converts it to the faster TensorRT format",
+          "so the speed and accuracy of each setting become hard numbers"
+        ]
+      },
       "repoName": "AI-Deployment-Pipeline",
       "kindZh": "碩士論文",
       "kindEn": "Master's thesis",
@@ -13,10 +22,16 @@
       "titleEn": "AI Model Deployment & Monitoring Platform",
       "cardSummaryZh": "自動化模型轉換、效能評測與上架管理，串接 GPU 監控的端到端 AI 部署平台。",
       "cardSummaryEn": "An AI deployment platform for automated model conversion, benchmarking, lifecycle management and GPU monitoring.",
-      "cardTechStack": ["YOLOv8", "ONNX", "TensorRT", "Triton", "FastAPI"],
-      "oneLinerZh": "碩士論文:為 YOLOv8 物件偵測模型做的一站式部署平台。上傳模型後,平台自動把它轉成更快的 TensorRT 格式、在不同精度與批次設定下量測速度和準確度,並用 Prometheus/Grafana 即時監看 GPU 資源;模型上架交給 NVIDIA Triton 管理。",
+      "cardTechStack": [
+        "YOLOv8",
+        "ONNX",
+        "TensorRT",
+        "Triton",
+        "FastAPI"
+      ],
+      "oneLinerZh": "碩士論文：為 YOLOv8 物件偵測模型做的一站式部署平台。上傳模型後，平台自動把它轉成更快的 TensorRT 格式、在不同精度與批次設定下量測速度和準確度，並用 Prometheus/Grafana 即時監看 GPU 資源；模型上架交給 NVIDIA Triton 管理。",
       "oneLinerEn": "Master's thesis: a one-stop deployment platform for YOLOv8 object-detection models. After a model is uploaded, the platform automatically converts it to the faster TensorRT format, measures speed and accuracy across precision and batch settings, and monitors GPU resources live with Prometheus/Grafana; NVIDIA Triton manages putting models online.",
-      "descZh": "本專案是一套針對 YOLOv8 系列模型的 AI 部署與效能監控平台,涵蓋模型上傳、格式轉換、自動化評測到模型上架與監控的完整流程。後端以 FastAPI 非同步服務組織,透過 ultralytics 與 trtexec 把 PyTorch 模型自動轉為 ONNX 與 TensorRT 引擎(支援 FP32/FP16),並交由 NVIDIA Triton Inference Server 以 explicit 模式動態掛載/卸載部署。自動化管線會針對多種批次大小(預設 1/2/4/8/16)與精度組合反覆推論測量(每組上限 10 次),同時記錄 mAP50/mAP50-95 準確度與延遲、FPS、GPU 使用率、VRAM 等效能指標。前端為 React + Ant Design 介面,提供互動式圖表與 PDF/Excel 報告匯出;系統層則以 Prometheus + node/GPU exporter 蒐集指標、Grafana 視覺化,全部以 Docker Compose 編排為單一可啟動的 GPU 容器堆疊。",
+      "descZh": "本專案是一套針對 YOLOv8 系列模型的 AI 部署與效能監控平台，涵蓋模型上傳、格式轉換、自動化評測到模型上架與監控的完整流程。後端以 FastAPI 非同步服務組織，透過 ultralytics 與 trtexec 把 PyTorch 模型自動轉為 ONNX 與 TensorRT 引擎（支援 FP32/FP16），並交由 NVIDIA Triton Inference Server 以 explicit 模式動態掛載/卸載部署。自動化管線會針對多種批次大小（預設 1/2/4/8/16）與精度組合反覆推論測量（每組上限 10 次），同時記錄 mAP50/mAP50-95 準確度與延遲、FPS、GPU 使用率、VRAM 等效能指標。前端為 React + Ant Design 介面，提供互動式圖表與 PDF/Excel 報告匯出；系統層則以 Prometheus + node/GPU exporter 蒐集指標、Grafana 視覺化，全部以 Docker Compose 編排為單一可啟動的 GPU 容器堆疊。",
       "descEn": "An AI deployment and performance-monitoring platform built around the YOLOv8 model family, spanning the full path from model upload and format conversion through automated benchmarking to model registration and monitoring. The FastAPI async backend uses ultralytics and trtexec to convert PyTorch models into ONNX and TensorRT engines (FP32/FP16), then deploys them on NVIDIA Triton Inference Server in explicit mode with dynamic load/unload. An automated pipeline runs repeated inference across batch sizes (1/2/4/8/16 by default) and precision combinations (up to 10 runs each), capturing both accuracy (mAP50 / mAP50-95) and performance metrics (latency, FPS, GPU utilization, VRAM). The React + Ant Design frontend offers interactive charts and PDF/Excel report export, while a Prometheus + node/GPU-exporter + Grafana stack provides real-time system observability — all orchestrated as a single GPU-enabled Docker Compose stack.",
       "techStack": [
         "Python",
@@ -38,23 +53,23 @@
       "cover": "/covers/ai-deployment-pipeline.webp",
       "highlights": [
         {
-          "zh": "自動化優化與評測:把模型依序轉成 ONNX、TensorRT,再對 FP32/FP16 兩種精度 × 多種批次大小(預設 1/2/4/8/16)各重複推論數次(每組最多 10 次),同時記錄準確度(mAP)、延遲、FPS、GPU 使用率與顯示卡記憶體,輸出平均值與標準差,讓「換了設定快了多少、準確度有沒有變」有數字可看。",
+          "zh": "自動化優化與評測：把模型依序轉成 ONNX、TensorRT，再對 FP32/FP16 兩種精度 × 多種批次大小（預設 1/2/4/8/16）各重複推論數次（每組最多 10 次），同時記錄準確度（mAP）、延遲、FPS、GPU 使用率與顯示卡記憶體，輸出平均值與標準差，讓「換了設定快了多少、準確度有沒有變」有數字可看。",
           "en": "Automated optimization and benchmarking: converts the model to ONNX and then TensorRT, runs repeated inferences (up to 10 per setting) for FP32/FP16 × several batch sizes (1/2/4/8/16 by default), and records accuracy (mAP), latency, FPS, GPU utilization and GPU memory with mean and standard deviation, so the speed and accuracy of each setting become hard numbers."
         },
         {
-          "zh": "用 NVIDIA Triton 管理模型上架與動態載入/卸載;效能數字則由後端直接推論量測,不經過 Triton。分析頁可並排比較不同設定,並匯出 PDF/Excel 報告,當作挑選模型和規劃硬體的依據。",
+          "zh": "用 NVIDIA Triton 管理模型上架與動態載入/卸載；效能數字則由後端直接推論量測，不經過 Triton。分析頁可並排比較不同設定，並匯出 PDF/Excel 報告，當作挑選模型和規劃硬體的依據。",
           "en": "NVIDIA Triton manages putting models online and loading/unloading them on demand, while performance numbers are measured by running inference directly in the backend, not through Triton. An analysis page compares settings side by side and exports PDF/Excel reports to guide model choice and hardware planning."
         },
         {
-          "zh": "分層清楚的服務架構:FastAPI 非同步後端把轉換、推論、評測、Triton 拆成各自獨立的模組,搭配 React 前端,出問題時容易定位,要加功能也容易擴充。",
+          "zh": "分層清楚的服務架構：FastAPI 非同步後端把轉換、推論、評測、Triton 拆成各自獨立的模組，搭配 React 前端，出問題時容易定位，要加功能也容易擴充。",
           "en": "A cleanly layered service: the async FastAPI backend splits conversion, inference, benchmarking and Triton into separate modules, with a React front end, so it is easy to debug and easy to extend."
         },
         {
-          "zh": "完整可觀測性堆疊:Prometheus 搭配 node-exporter 與 nvidia-gpu-exporter 蒐集 CPU/記憶體/GPU 負載/VRAM 指標,Grafana 5 秒刷新視覺化儀表板,整套系統以 Docker Compose 一鍵編排成 GPU 容器堆疊。",
+          "zh": "完整可觀測性堆疊：Prometheus 搭配 node-exporter 與 nvidia-gpu-exporter 蒐集 CPU/記憶體/GPU 負載/VRAM 指標，Grafana 5 秒刷新視覺化儀表板，整套系統以 Docker Compose 一鍵編排成 GPU 容器堆疊。",
           "en": "A complete observability stack: Prometheus with node-exporter and nvidia-gpu-exporter collecting CPU/memory/GPU-load/VRAM metrics, Grafana dashboards refreshing every 5 seconds, with the whole system orchestrated as a one-command GPU Docker Compose stack."
         }
       ],
-      "challengesZh": "最大的取捨在於「真實效能可比較性」與「工程複雜度」之間的平衡。為了讓評測結果可信,管線採固定基準(YOLOv8n-Pose、COCO 2017-pose val)、每組配置重複多次(上限 10 次)並記錄標準差,還要求驗證集張數能被所有批次大小整除以避免尾批失真,這對測試設計的嚴謹度要求很高。技術整合上,PT→ONNX→TensorRT 跨多套工具鏈(ultralytics/onnx-simplifier/trtexec)、不同 CUDA/TensorRT 版本與 FP16 硬體支援差異,都是常見破口;推論服務改用 Triton explicit 模式以支援動態載入/卸載,但也需要自行管理模型庫掛載與 GPU 記憶體釋放(程式中可見 torch/gc 與多種 GPU 記憶體量測備援)。此外平台刻意採檔案式 JSON 持久化而非資料庫,降低部署門檻、貼合單機 GPU 評測情境,代價是放棄並發寫入與查詢能力,屬有意識的範圍取捨。整套需 NVIDIA GPU 與 CUDA 環境,並以 Docker Compose 編排多容器(後端/前端/Triton/Prometheus/Grafana/exporters)協調啟動順序與資源限制。",
+      "challengesZh": "最大的取捨在於「真實效能可比較性」與「工程複雜度」之間的平衡。為了讓評測結果可信，管線採固定基準（YOLOv8n-Pose、COCO 2017-pose val）、每組配置重複多次（上限 10 次）並記錄標準差，還要求驗證集張數能被所有批次大小整除以避免尾批失真，這對測試設計的嚴謹度要求很高。技術整合上，PT→ONNX→TensorRT 跨多套工具鏈（ultralytics/onnx-simplifier/trtexec）、不同 CUDA/TensorRT 版本與 FP16 硬體支援差異，都是常見破口；推論服務改用 Triton explicit 模式以支援動態載入/卸載，但也需要自行管理模型庫掛載與 GPU 記憶體釋放（程式中可見 torch/gc 與多種 GPU 記憶體量測備援）。此外平台刻意採檔案式 JSON 持久化而非資料庫，降低部署門檻、貼合單機 GPU 評測情境，代價是放棄並發寫入與查詢能力，屬有意識的範圍取捨。整套需 NVIDIA GPU 與 CUDA 環境，並以 Docker Compose 編排多容器（後端/前端/Triton/Prometheus/Grafana/exporters）協調啟動順序與資源限制。",
       "challengesEn": "The central trade-off was balancing trustworthy, comparable performance numbers against engineering complexity. To make results credible, the pipeline fixes a baseline (YOLOv8n-Pose on COCO 2017-pose val), repeats each configuration several times (capped at 10) while recording standard deviation, and requires the validation set size to be divisible by every batch size to avoid tail-batch distortion — demanding rigor in test design. On integration, the PT→ONNX→TensorRT path spans several toolchains (ultralytics, onnx-simplifier, trtexec) where CUDA/TensorRT version mismatches and differing FP16 hardware support are common breakage points; serving was moved to Triton's explicit mode for dynamic load/unload, which in turn required hand-managing the model repository mount and GPU memory release (the code shows torch/gc handling and several fallback paths for measuring GPU memory). The platform also deliberately uses file-based JSON persistence instead of a database, lowering the deployment barrier and fitting a single-machine GPU benchmarking scenario — at the conscious cost of concurrent writes and query capability. The whole system requires an NVIDIA GPU and CUDA, and is orchestrated via Docker Compose across multiple containers (backend, frontend, Triton, Prometheus, Grafana, exporters) with managed startup order and resource limits.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -69,10 +84,15 @@
       "titleEn": "LOL Helper — Arena Stats Platform",
       "cardSummaryZh": "自建 Riot API 資料管線，以信心區間呈現 Arena 英雄統計與排行。",
       "cardSummaryEn": "An Arena stats platform with a custom Riot API pipeline and confidence-based rankings.",
-      "cardTechStack": ["Next.js", "FastAPI", "PostgreSQL", "Redis"],
-      "oneLinerZh": "OP.GG 風格的英雄聯盟 Arena 統計平台,含 Mayhem 群眾外包架構設計,自建 Riot API 爬蟲與 Wilson 信心區間排行引擎。",
+      "cardTechStack": [
+        "Next.js",
+        "FastAPI",
+        "PostgreSQL",
+        "Redis"
+      ],
+      "oneLinerZh": "OP.GG 風格的英雄聯盟 Arena 統計平台，含 Mayhem 群眾外包架構設計，自建 Riot API 爬蟲與 Wilson 信心區間排行引擎。",
       "oneLinerEn": "OP.GG-style LoL Arena stats platform with a crowdsourcing architecture designed for Mayhem, a self-built Riot API crawler, and a Wilson-interval ranking engine.",
-      "descZh": "針對英雄聯盟「競技場 Arena」的統計平台(另含「海克斯大亂鬥 Mayhem」的群眾外包架構設計),pnpm + Turbo monorepo 架構,含 FastAPI 後端、Next.js 15 前端與 Electron 桌面端三個元件。後端以非同步 Python(SQLAlchemy 2 async + asyncpg + ARQ)實作 Match-V5 BFS 爬蟲,自寫雙層滑動視窗 token bucket 處理 Riot 速率限制,並以 Wilson 95% 信心區間下界作為排行指標、再依百分位指派 S/A/B/C/D 分級,避免小樣本灌水。前端走 App Router 提供 SEO 與 OP.GG 風英雄頁(augment / 裝備 / 核心組建 / 隊友搭配排行),全程 zh_tw 中文化。",
+      "descZh": "針對英雄聯盟「競技場 Arena」的統計平台（另含「海克斯大亂鬥 Mayhem」的群眾外包架構設計），pnpm + Turbo monorepo 架構，含 FastAPI 後端、Next.js 15 前端與 Electron 桌面端三個元件。後端以非同步 Python（SQLAlchemy 2 async + asyncpg + ARQ）實作 Match-V5 BFS 爬蟲，自寫雙層滑動視窗 token bucket 處理 Riot 速率限制，並以 Wilson 95% 信心區間下界作為排行指標、再依百分位指派 S/A/B/C/D 分級，避免小樣本灌水。前端走 App Router 提供 SEO 與 OP.GG 風英雄頁（augment / 裝備 / 核心組建 / 隊友搭配排行），全程 zh_tw 中文化。",
       "descEn": "A statistics platform for League of Legends' Arena mode (with a crowdsourcing architecture designed for Mayhem), built as a pnpm + Turbo monorepo spanning a FastAPI backend, a Next.js 15 frontend, and an Electron desktop client. The async-Python backend (SQLAlchemy 2 async + asyncpg + ARQ) runs a Match-V5 BFS crawler with a hand-written two-tier sliding-window token-bucket rate limiter for the Riot API, and ranks augments/items by the lower bound of a 95% Wilson confidence interval before assigning percentile-based S/A/B/C/D tiers — so small-sample 100% win rates don't outrank high-volume 80%. The App Router frontend serves SEO-friendly, OP.GG-style champion pages (augment / item / core-build / synergy rankings), fully localized to zh_tw.",
       "techStack": [
         "Next.js",
@@ -93,23 +113,23 @@
       "presentation": "showcase",
       "highlights": [
         {
-          "zh": "自寫雙層滑動視窗 token bucket 速率限制器,同時管理 App 層(20/s + 100/120s)與 per-method × per-region 兩種 Riot 限速,BFS 爬蟲跨 4 個 region cluster 並行,單一 personal key 可達約 5 萬場/日。",
+          "zh": "自寫雙層滑動視窗 token bucket 速率限制器，同時管理 App 層（20/s + 100/120s）與 per-method × per-region 兩種 Riot 限速，BFS 爬蟲跨 4 個 region cluster 並行，單一 personal key 可達約 5 萬場/日。",
           "en": "Hand-written two-tier sliding-window token-bucket limiter that tracks both Riot's app budget (20/s + 100/120s) and per-method-per-region limits; the BFS crawler runs across 4 region clusters in parallel, reaching ~50k matches/day on a single personal key."
         },
         {
-          "zh": "以 Wilson 95% 信心區間下界作為排行指標,搭配百分位分級(S/A/B/C/D),解決『5/5=100% 勝率灌爆 800/1000=80%』的小樣本問題;設計取捨記錄於 ADR(對比 Bayesian shrinkage、min-sample 門檻等替代方案)。",
+          "zh": "以 Wilson 95% 信心區間下界作為排行指標，搭配百分位分級（S/A/B/C/D），解決『5/5=100% 勝率灌爆 800/1000=80%』的小樣本問題；設計取捨記錄於 ADR（對比 Bayesian shrinkage、min-sample 門檻等替代方案）。",
           "en": "Ranks by the Wilson 95% confidence-interval lower bound plus percentile tiering (S/A/B/C/D), fixing the small-sample problem where 5/5 (100%) outranks 800/1000 (80%); the trade-off vs. Bayesian shrinkage and min-sample thresholds is documented in an ADR."
         },
         {
-          "zh": "非同步資料管線:ARQ cron 依優先級與時效性派發爬取任務(SELECT ... FOR UPDATE SKIP LOCKED 確保冪等),聚合層以原生 SQL UPSERT 在分割表(Alembic 分區 migration)上重算 augment / item 統計。",
+          "zh": "非同步資料管線：ARQ cron 依優先級與時效性派發爬取任務（SELECT ... FOR UPDATE SKIP LOCKED 確保冪等），聚合層以原生 SQL UPSERT 在分割表（Alembic 分區 migration）上重算 augment / item 統計。",
           "en": "Async data pipeline: ARQ cron dispatches crawl jobs by priority and staleness (idempotent via SELECT ... FOR UPDATE SKIP LOCKED), and the aggregation layer recomputes augment/item stats with raw-SQL UPSERTs over a partitioned participants table (Alembic partition migrations)."
         },
         {
-          "zh": "產品決策有真實洞察:因 Riot 永久封鎖 Mayhem/Brawl 的 Match-V5 API(連 OP.GG 都拿不到),規劃以 Electron 客戶端讀本機 LCU 上傳資料聚合,並另立 tos-compliance 文件逐項對應 Riot 第三方政策邊界。",
+          "zh": "產品決策有真實洞察：因 Riot 永久封鎖 Mayhem/Brawl 的 Match-V5 API（連 OP.GG 都拿不到），規劃以 Electron 客戶端讀本機 LCU 上傳資料聚合，並另立 tos-compliance 文件逐項對應 Riot 第三方政策邊界。",
           "en": "Grounded product insight: because Riot permanently blocked Match-V5 for Mayhem/Brawl (even OP.GG can't fetch it), the roadmap pivots to an Electron client that aggregates data uploaded from each user's local LCU, with a dedicated tos-compliance doc mapping every feature to Riot's third-party policy."
         }
       ],
-      "challengesZh": "最大難點是在 Riot personal key 嚴苛速率限制下,跨 region 高吞吐且不被封鎖地爬取資料 —— 解法是自寫複合滑動視窗 token bucket(以 asyncio.Lock 保護、計算各視窗 time_until_available 取最大值),並讓爬蟲依 region cluster 並行。第二是統計排行的公平性:刻意捨棄直覺的原始勝率,選用 Wilson 區間下界,並把『為何不用 Bayesian / Elo / min-sample』的取捨寫進 ADR。架構面的取捨包括選 ARQ 而非 Celery(輕量、async 原生)、聚合先用原生 SQL UPSERT 全量重算(MVP 階段夠快,留待資料成長後改增量),以及為被封鎖的 Mayhem 模式從「網站爬蟲」改採「本機 LCU 上傳」的資料來源策略,並主動處理對應的政策合規風險。",
+      "challengesZh": "最大難點是在 Riot personal key 嚴苛速率限制下，跨 region 高吞吐且不被封鎖地爬取資料 —— 解法是自寫複合滑動視窗 token bucket（以 asyncio.Lock 保護、計算各視窗 time_until_available 取最大值），並讓爬蟲依 region cluster 並行。第二是統計排行的公平性：刻意捨棄直覺的原始勝率，選用 Wilson 區間下界，並把『為何不用 Bayesian / Elo / min-sample』的取捨寫進 ADR。架構面的取捨包括選 ARQ 而非 Celery（輕量、async 原生）、聚合先用原生 SQL UPSERT 全量重算（MVP 階段夠快，留待資料成長後改增量），以及為被封鎖的 Mayhem 模式從「網站爬蟲」改採「本機 LCU 上傳」的資料來源策略，並主動處理對應的政策合規風險。",
       "challengesEn": "The core challenge was achieving high cross-region crawl throughput under Riot's strict personal-key limits without getting throttled — solved with a custom composite sliding-window token bucket (guarded by an asyncio.Lock, taking the max time_until_available across windows) and a crawler parallelized per region cluster. The second was ranking fairness: deliberately rejecting raw win rate in favor of the Wilson interval lower bound, with the rationale for not using Bayesian shrinkage, Elo, or a bare min-sample threshold captured in an ADR. Architectural trade-offs include choosing ARQ over Celery (lighter, async-native), doing full-recompute raw-SQL UPSERT aggregation for the MVP (fast enough now, leaving incremental aggregation for later), and pivoting the data source for the API-blocked Mayhem mode from web crawling to local LCU upload — while proactively addressing the resulting policy-compliance risk.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -123,37 +143,50 @@
       "periodEn": "2026/6 – present",
       "titleZh": "輪迴盟約 Cyclepact",
       "titleEn": "Cyclepact",
-      "cardSummaryZh": "開發中的 Unity 6 回合制收集 RPG，以盟約與時間輪迴推進劇情，第一章已可遊玩。",
-      "cardSummaryEn": "A Unity 6 turn-based collection RPG in development, built around pacts and time loops, with a playable first chapter.",
-      "cardTechStack": ["Unity 6", "C#", "URP 2D", ".NET"],
-      "oneLinerZh": "開發中的回合制劇情向收集養成 RPG(Unity 6 / C#):以「盟約」取代捕捉、主線為時間輪迴,第一章已可從新遊戲玩到章末。",
-      "oneLinerEn": "A turn-based, story-driven creature-collection RPG in development (Unity 6 / C#): pacts replace capture, the main story is a time loop, and Chapter 1 is playable from a new game to the chapter's end.",
-      "descZh": "一款回合制、劇情向的收集養成 RPG,以「盟約」取代捕捉,主線圍繞時間輪迴。世界設定為 18 種屬性、24 個區域、500 隻精靈與 4 種結局;目前第一章(5 個區域加旅店)可從新遊戲一路玩到章末,第二章在開發分支進行中。專案最早以 Godot 起步,2026 年 9 月為了地圖自動過渡等需求改用 Unity 6(URP 2D),原有規則與測試翻成 C#。程式依功能切成多個 assembly,相依只能單向:最底層的 Core 是不引用 Unity 的純 C# 規則與戰鬥事件引擎,同一份測試可同時在 dotnet test 與 Unity EditMode 執行。內容全部資料驅動——精靈資料、地圖與對話都以 JSON 為唯一來源,場景由匯入器產生、不手改;美術走「生圖或 Blender 打底 → 整數降採樣像素化 → 主色板量化」的管線維持一致風格。開發大量使用 AI 協作(Claude Code / Codex),本人負責規格、架構決策與驗收。",
-      "descEn": "A turn-based, story-driven creature-collection RPG in which pacts replace capture and the main story revolves around a time loop. The world is designed around 18 elemental types, 24 regions, 500 creatures and 4 endings; Chapter 1 (five regions plus an inn) is playable from a new game to the end of the chapter, and Chapter 2 is in progress on a development branch. The project began in Godot and moved to Unity 6 (URP 2D) in September 2026, mainly for native auto-transition tiles, porting the existing rules and tests to C#. The code is split into per-feature assemblies with one-way dependencies: the bottom Core layer is a pure C# rules and battle-event engine with no Unity references, so the same tests run under both dotnet test and Unity EditMode. All content is data-driven — creatures, maps and dialogue live in JSON as the single source of truth, and scenes are importer output that is never hand-edited; art goes through a pipeline (image generation or a Blender base → integer-downsample pixelization → master-palette quantization) to keep the style consistent. Development leans heavily on AI collaboration (Claude Code / Codex); I own the specs, architectural decisions and acceptance.",
-      "techStack": ["Unity 6", "C#", "URP 2D", ".NET", "Python", "Blender"],
+      "cardSummaryZh": "開發中的 Unity 6 回合制收集 RPG，八章主線已可從新遊戲玩到結局，共 561 隻精靈、143 張地圖。",
+      "cardSummaryEn": "A Unity 6 collection RPG in development: all eight chapters are playable, with 561 creatures and 143 maps.",
+      "cardTechStack": [
+        "Unity 6",
+        "C#",
+        "URP",
+        ".NET"
+      ],
+      "oneLinerZh": "開發中的回合制劇情向收集養成 RPG（Unity 6 / C#）：以「盟約」取代捕捉、主線為時間輪迴，三周目八章已可從新遊戲玩到結局。",
+      "oneLinerEn": "A turn-based, story-driven creature-collection RPG in development (Unity 6 / C#): pacts replace capture, the main story is a time loop, and all eight chapters across three playthroughs can be played from a new game to an ending.",
+      "descZh": "一款回合制、劇情向的收集養成 RPG，以「盟約」取代捕捉，主線圍繞時間輪迴。目前規模為三周目八章、4 種結局、143 張地圖、561 隻精靈與 20 種屬性，主線可從新遊戲一路玩到結局；接下來依序是試玩回饋、平衡調整與上架準備，目標平台為 Windows 單機版。畫面採 HD-2D：固定鏡頭的 3D 地圖與 3D 戰鬥場景，搭配 2D 繪製的精靈與人物。專案最早以 Godot 起步，2026 年 9 月改用 Unity 6，之後再把世界從 2D 地圖換成 3D，原有規則與測試沿用同一套純 C# 規則層。程式依功能切成多個 assembly，相依只能單向；規則與判斷集中在不引用 Unity 的純 C# 組件，用 dotnet test 就能驗證。內容全部資料驅動：精靈、地圖與對話以 JSON 為唯一來源，3D 場景由建置器產生、不手改。美術原稿以 AI 生圖製作，再經自製工具處理與審核後落地。開發大量使用 AI 協作（Claude Code / Codex），本人負責規格、架構決策與驗收。",
+      "descEn": "A turn-based, story-driven creature-collection RPG in which pacts replace capture and the main story revolves around a time loop. It currently spans eight chapters over three playthroughs, 4 endings, 143 maps, 561 creatures and 20 elemental types, and the main story is playable from a new game to an ending; playtest feedback, balancing and release preparation come next, targeting a standalone Windows build. The look is HD-2D: fixed-camera 3D maps and battle stages with 2D-drawn creatures and characters. The project began in Godot, moved to Unity 6 in September 2026, and later replaced its 2D maps with a 3D world, carrying the same pure C# rules layer and its tests along. The code is split into per-feature assemblies with one-way dependencies; rules and decisions live in pure C# assemblies with no Unity references, so they can be verified with dotnet test alone. All content is data-driven: creatures, maps and dialogue use JSON as the single source of truth, and 3D scenes are builder output that is never hand-edited. Source art is AI-generated, then processed and reviewed through custom tools before it lands. Development leans heavily on AI collaboration (Claude Code / Codex); I own the specs, architectural decisions and acceptance.",
+      "techStack": [
+        "Unity 6",
+        "C#",
+        "URP",
+        ".NET",
+        "UI Toolkit",
+        "Python",
+        "Blender"
+      ],
       "presentation": "showcase",
       "githubUrl": "",
       "cover": "/covers/cyclepact.webp",
       "highlights": [
         {
-          "zh": "分層架構、相依單向:Core 為不引用 Unity 的純 C# 規則與戰鬥事件引擎,上層依序是資料、地圖邏輯、地圖、美術、UI 邏輯與 UI;戰鬥 UI 把引擎發出的事件轉成逐步播放的步驟,規則與畫面完全分離。",
-          "en": "A layered architecture with one-way dependencies: Core is a pure C# rules and battle-event engine with no Unity references, followed by data, map logic, map, art, UI logic and UI; the battle UI turns engine events into step-by-step playback, keeping rules and presentation fully separate."
+          "zh": "分層架構、相依單向：戰鬥與規則、資料、地圖邏輯、UI 邏輯都是不引用 Unity 的純 C# 組件，用 dotnet test 就能驗；UI 與 3D 世界互不引用，只透過共用的世界服務介面溝通。組件相依表由測試逐一比對，不同步就會失敗。",
+          "en": "A layered architecture with one-way dependencies: battle rules, data, map logic and UI logic are pure C# assemblies with no Unity references, verifiable with dotnet test alone; the UI and the 3D world never reference each other and talk only through shared world-service interfaces. A test checks the documented dependency table against the real assemblies and fails if they drift."
         },
         {
-          "zh": "資料驅動的內容:500 隻精靈、地圖與對話都以 JSON 為唯一來源,Unity 場景由匯入器產生、不手改;存檔帶版本號並有遷移器,舊存檔可升級。",
-          "en": "Data-driven content: the 500 creatures, maps and dialogue all use JSON as the single source of truth, Unity scenes are generated by an importer and never hand-edited, and save files are versioned with a migrator so old saves upgrade cleanly."
+          "zh": "資料驅動的內容：561 隻精靈、143 張地圖、對話與戰鬥場景都以 JSON 為唯一來源，Unity 的 3D 場景由建置器產生、不手改；地圖修改先出設計圖，核可後才套用並跑測試。",
+          "en": "Data-driven content: 561 creatures, 143 maps, dialogue and battle stages all use JSON as the single source of truth, and Unity's 3D scenes are generated by a builder and never hand-edited; map changes start as a design render and are applied and tested only after approval."
         },
         {
-          "zh": "引擎遷移:由 Godot 轉 Unity 6,主因是 Tilemap 原生支援地形自動過渡;遷移時保留舊版規則測試作為對照組,確認 C# 版規則與原版等價後才封存 Godot 版。",
-          "en": "An engine migration from Godot to Unity 6, driven mainly by native terrain auto-transitions in Tilemap; the old rule tests were kept as a control group, and the Godot version was archived only after the C# rules were confirmed equivalent."
+          "zh": "兩次大改都保住規則層：先由 Godot 轉到 Unity 6，保留舊版規則測試作對照組，確認 C# 版等價後才封存；再把 2D 地圖後端換成固定鏡頭的 3D 世界，戰鬥與規則不必跟著重寫。",
+          "en": "Two major rebuilds, one rules layer: first a move from Godot to Unity 6, with the old rule tests kept as a control group until the C# version was confirmed equivalent; then the 2D map backend was replaced by a fixed-camera 3D world without rewriting the battle rules."
         },
         {
-          "zh": "美術一致性管線:生圖或 Blender 程序化建模打底,再以 Python 腳本整數倍降採樣像素化並量化到主色板,讓不同來源的素材維持同一套像素風格。",
-          "en": "An art-consistency pipeline: assets start from image generation or procedural Blender models, then a Python script pixelizes them by integer downsampling and quantizes them to a master palette so sources of every kind share one pixel-art style."
+          "zh": "用模擬代替人工重玩：劇情與平衡都有自動模擬，劇情走查由程式驅動主線流程，平衡測試由模擬玩家實際打訓練家戰，且與遊戲共用同一套開戰規則。",
+          "en": "Simulation instead of manual replays: story and balance both have automated simulations — a scripted walkthrough drives the main story, and balance tests have a simulated player fight trainer battles using the same battle setup as the game."
         }
       ],
-      "challengesZh": "最大的決策是中途換引擎。Godot 版的地圖過渡一直是痛點,而 Unity Tilemap 原生支援自動過渡,代價是既有的 GDScript 規則要全部翻成 C#。為了讓遷移可驗證,我把規則層抽成不依賴引擎的純 C# 模組,並保留舊版測試當對照組,確認規則等價後才封存 Godot 版。另一個取捨是內容一律走 JSON 加匯入器,而不是在編輯器裡手擺場景:前期多花時間寫匯入器,換來地圖與對話可以用腳本檢查、用 diff 審查。目前仍在開發,第二章尚未合併到主線。",
-      "challengesEn": "The biggest decision was switching engines mid-project. Map transitions had been a persistent pain point in Godot, while Unity's Tilemap supports auto-transitions natively — at the cost of porting all the existing GDScript rules to C#. To make the migration verifiable, I extracted the rules into an engine-independent pure C# module and kept the old tests as a control group, archiving the Godot version only after the rules were confirmed equivalent. Another trade-off is that all content goes through JSON plus an importer instead of hand-placed scenes in the editor: more up-front work on importers in exchange for maps and dialogue that can be checked by scripts and reviewed as diffs. The game is still in development, and Chapter 2 has not yet been merged into the main line.",
+      "challengesZh": "最大的決策是兩次換掉底層。第一次是由 Godot 轉到 Unity 6，代價是既有的 GDScript 規則要全部翻成 C#；為了讓遷移可驗證，我把規則層抽成不依賴引擎的純 C# 模組，並保留舊版測試當對照組。第二次是把 2D 地圖換成 3D 場景，只保留一種世界後端，舊版封存、不並存兩套，換來一致的畫面與較少的維護負擔。另一個取捨是內容一律走 JSON 加建置器，而不是在編輯器裡手擺場景：前期多花時間寫工具，換來地圖與對話可以用腳本檢查、用 diff 審查。目前仍在開發，尚未公開發行。",
+      "challengesEn": "The biggest decisions were replacing the foundations twice. The first was moving from Godot to Unity 6, at the cost of porting all the GDScript rules to C#; to make it verifiable, I extracted the rules into an engine-independent pure C# module and kept the old tests as a control group. The second was replacing 2D maps with 3D scenes: only one world backend is kept and the old one is archived rather than maintained side by side, which buys a consistent look and less upkeep. Another trade-off is that all content goes through JSON plus a builder instead of hand-placed scenes in the editor: more up-front work on tooling in exchange for maps and dialogue that can be checked by scripts and reviewed as diffs. The game is still in development and has not been publicly released.",
       "demoFeasibility": {
         "canRunInBrowser": false,
         "notes": "Windows 單機遊戲,開發中、未公開發行;repo 為私有。"
@@ -161,18 +194,32 @@
     },
     {
       "slug": "food-map",
-      "resumeMarks": {"zh": ["依類型、城市、人數和場合幫你挑一家", "AI 只能從站主的名單裡挑"], "en": ["picks one for you by cuisine, city, party size and occasion", "the AI may only pick from the owner's list"]},
+      "resumeMarks": {
+        "zh": [
+          "依類型、城市、人數和場合幫你挑一家",
+          "AI 只能從站主的名單裡挑"
+        ],
+        "en": [
+          "picks one for you by cuisine, city, party size and occasion",
+          "the AI may only pick from the owner's list"
+        ]
+      },
       "repoName": "FoodMap",
       "periodZh": "2026/8",
       "periodEn": "2026/8",
-      "titleZh": "美食推薦地圖「吃什麼?」",
+      "titleZh": "美食推薦地圖「吃什麼？」",
       "titleEn": "FoodMap — \"What to Eat?\"",
       "cardSummaryZh": "依城市、類型與聚餐場合，從個人美食名單挑選餐廳並標示地圖位置。",
       "cardSummaryEn": "Pick a restaurant from a personal shortlist by city, cuisine and occasion, then find it on a map.",
-      "cardTechStack": ["React", "Express", "SQLite", "Leaflet"],
-      "oneLinerZh": "自己架設並已上線的個人美食名單網站:只收站主吃過或想吃的店,依類型、城市、人數和場合幫你挑一家,並標在地圖上。",
+      "cardTechStack": [
+        "React",
+        "Express",
+        "SQLite",
+        "Leaflet"
+      ],
+      "oneLinerZh": "自己架設並已上線的個人美食名單網站：只收站主吃過或想吃的店，依類型、城市、人數和場合幫你挑一家，並標在地圖上。",
       "oneLinerEn": "A self-built, self-hosted, live personal restaurant list: it only includes places the owner has eaten at or wants to try, picks one for you by cuisine, city, party size and occasion, and pins them on a map.",
-      "descZh": "一個「站主親自吃過才掛上牆」的個人美食名單網站,目前收錄 157 家店。訪客回答幾個問題(想吃哪一類、在哪個城市、幾個人、什麼場合),由規則式推薦從名單中挑店,也能直接瀏覽名單或在 Leaflet 地圖上看位置。後端是 Node.js 22 加 Express 5,資料用 Node 內建的 SQLite;前端是 Vite 加 React 19 的單頁應用,build 後由 Express 一起服務。分類存在資料表裡,新增分類不必改程式;價位同時保存原文與解析後的數字,顯示用原文、篩選排序用數字。訪客可註冊後收藏、評分與記錄造訪,店家資料只有站主能改。設定 Gemini API 金鑰時會多出「直接用問的」輸入框,但 AI 只能從站主名單挑選,失敗就退回規則式推薦。部署為 Docker 容器,經 Caddy 與 Cloudflare Tunnel 上線,push 後由 GitHub Actions 自動部署並做健康檢查。",
+      "descZh": "一個「站主親自吃過才掛上牆」的個人美食名單網站，目前收錄 157 家店。訪客回答幾個問題（想吃哪一類、在哪個城市、幾個人、什麼場合），由規則式推薦從名單中挑店，也能直接瀏覽名單或在 Leaflet 地圖上看位置。後端是 Node.js 22 加 Express 5，資料用 Node 內建的 SQLite；前端是 Vite 加 React 19 的單頁應用，build 後由 Express 一起服務。分類存在資料表裡，新增分類不必改程式；價位同時保存原文與解析後的數字，顯示用原文、篩選排序用數字。訪客可註冊後收藏、評分與記錄造訪，店家資料只有站主能改。設定 Gemini API 金鑰時會多出「直接用問的」輸入框，但 AI 只能從站主名單挑選，失敗就退回規則式推薦。部署為 Docker 容器，經 Caddy 與 Cloudflare Tunnel 上線，push 後由 GitHub Actions 自動部署並做健康檢查。",
       "descEn": "A personal restaurant list where a place only goes on the wall once the owner has eaten there; it currently holds 157 restaurants. Visitors answer a few questions (cuisine, city, party size, occasion) and a rule-based recommender picks from the list, or they can browse the list directly and see locations on a Leaflet map. The back end is Node.js 22 with Express 5 on Node's built-in SQLite; the front end is a Vite + React 19 single-page app served by Express after the build. Categories live in a table, so adding one needs no code change; prices are stored both as the original text and as parsed numbers, with text for display and numbers for filtering and sorting. Visitors can sign up to favourite, rate and log visits, while only the owner can edit restaurant data. With a Gemini API key configured, an \"ask directly\" box appears, but the AI may only pick from the owner's list and falls back to the rule-based recommender on failure. It ships as a Docker container behind Caddy and a Cloudflare Tunnel, with GitHub Actions deploying on push and running a health check.",
       "techStack": [
         "Node.js",
@@ -192,23 +239,23 @@
       "liveUrl": "https://eat.terrychou.com",
       "highlights": [
         {
-          "zh": "以規則推薦為主、AI 為輔:先依類型、城市、人數和場合篩選排序;設定 Gemini 金鑰後才開放用自然語言提問,而且 AI 只能從站主的名單裡挑、照固定格式回答,失敗時自動改回規則推薦並標明來源。",
+          "zh": "以規則推薦為主、AI 為輔：先依類型、城市、人數和場合篩選排序；設定 Gemini 金鑰後才開放用自然語言提問，而且 AI 只能從站主的名單裡挑、照固定格式回答，失敗時自動改回規則推薦並標明來源。",
           "en": "Rules first, AI optional: filter and rank by cuisine, city, party size and occasion; natural-language questions appear only when a Gemini key is set, the AI may only pick from the owner's list in a fixed format, and on failure it falls back to rule-based picks with the source labelled."
         },
         {
-          "zh": "資料模型為擴充與篩選設計:分類存在資料表,新增分類不改程式;價位同時存原文與解析後的數字,畫面顯示原文、篩選排序用數字。",
+          "zh": "資料模型為擴充與篩選設計：分類存在資料表，新增分類不改程式；價位同時存原文與解析後的數字，畫面顯示原文、篩選排序用數字。",
           "en": "A data model built for extension and filtering: categories live in a table, so new ones need no code change, and prices are stored as both original text and parsed numbers — text for display, numbers for filtering and sorting."
         },
         {
-          "zh": "選用 Node 內建的 SQLite 而非原生編譯套件,讓 ARM 主機上的容器建置更單純;Docker 多階段 build,服務只綁本機埠,由 Caddy 與 Cloudflare Tunnel 對外。",
+          "zh": "選用 Node 內建的 SQLite 而非原生編譯套件，讓 ARM 主機上的容器建置更單純；Docker 多階段 build，服務只綁本機埠，由 Caddy 與 Cloudflare Tunnel 對外。",
           "en": "Node's built-in SQLite instead of a natively compiled package keeps container builds simple on an ARM host; a multi-stage Docker build binds the service to a local port only, with Caddy and a Cloudflare Tunnel in front."
         },
         {
-          "zh": "資料品質問題從根本修:曾因營業時段欄位格式不符造成前端白屏、也曾因空值被轉成 0 讓座標落在 (0,0);修法是前端加格式驗證、回寫腳本加欄位級 schema 檢查,並清理受影響的資料。",
+          "zh": "資料品質問題從根本修：曾因營業時段欄位格式不符造成前端白屏、也曾因空值被轉成 0 讓座標落在（0,0）；修法是前端加格式驗證、回寫腳本加欄位級 schema 檢查，並清理受影響的資料。",
           "en": "Data-quality bugs fixed at the root: a malformed opening-hours field once blanked the front end, and null values coerced to 0 once put coordinates at (0,0); the fixes added format validation on the front end and field-level schema checks in the write-back scripts, then cleaned the affected records."
         }
       ],
-      "challengesZh": "這個專案最花時間的不是程式,而是資料。157 家店的評分、座標、營業時段與價位都要查證,實測免費的 AI 查證路線不可靠後,改成人工加 agent 協助查證的管線;也因此遇到回填格式不一致造成的白屏與 (0,0) 座標問題,最後在寫入端加 schema 檢查從源頭擋住。設計上刻意讓 AI 只是選配:沒有金鑰時網站照常運作,有金鑰時 AI 也只能從名單裡挑,避免推薦出站主沒吃過的店。部署沿用既有子站的 Cloudflare Tunnel → Caddy → Docker 架構,與其他子站共存。",
+      "challengesZh": "這個專案最花時間的不是程式，而是資料。157 家店的評分、座標、營業時段與價位都要查證，實測免費的 AI 查證路線不可靠後，改成人工加 agent 協助查證的管線；也因此遇到回填格式不一致造成的白屏與（0,0）座標問題，最後在寫入端加 schema 檢查從源頭擋住。設計上刻意讓 AI 只是選配：沒有金鑰時網站照常運作，有金鑰時 AI 也只能從名單裡挑，避免推薦出站主沒吃過的店。部署沿用既有子站的 Cloudflare Tunnel → Caddy → Docker 架構，與其他子站共存。",
       "challengesEn": "The most time-consuming part was data, not code. Ratings, coordinates, opening hours and prices for 157 restaurants all had to be verified; after free AI-based verification proved unreliable, I switched to a manual, agent-assisted verification pipeline. That surfaced the blank-screen and (0,0)-coordinate bugs caused by inconsistent write-backs, which I ultimately stopped at the source with schema checks on the write path. The AI is deliberately optional: the site works normally without a key, and with one the AI may still only pick from the list, so it never recommends a place the owner hasn't vetted. Deployment reuses the existing subsites' Cloudflare Tunnel → Caddy → Docker setup and coexists with them.",
       "demoFeasibility": {
         "canRunInBrowser": true,
@@ -217,19 +264,33 @@
     },
     {
       "slug": "soulshard-hunter",
-      "resumeMarks": {"zh": ["不用遊戲引擎、執行時不依賴任何套件", "所有像素圖都由程式即時畫出"], "en": ["uses no engine and no runtime packages", "every sprite is drawn by code on the fly"]},
+      "resumeMarks": {
+        "zh": [
+          "不用遊戲引擎、執行時不依賴任何套件",
+          "遊戲中的像素圖都由程式即時畫出"
+        ],
+        "en": [
+          "uses no engine and no runtime packages",
+          "every in-game sprite is drawn by code on the fly"
+        ]
+      },
       "repoName": "Soulshard-Hunter",
       "periodZh": "2026/4 – 至今",
       "periodEn": "2026/4 – present",
       "titleZh": "魂晶獵手 Soulshard Hunter",
       "titleEn": "Soulshard Hunter",
-      "cardSummaryZh": "原生 Canvas 像素生存遊戲，程式生成美術與音效，支援單人及即時連線合作。",
-      "cardSummaryEn": "A native Canvas survival game with procedural art and audio, supporting solo play and real-time co-op.",
-      "cardTechStack": ["JavaScript", "WebSocket", "Fastify", "PostgreSQL"],
-      "oneLinerZh": "從零開發的像素風生存遊戲(對外版本 V2.0),打開瀏覽器就能玩。遊戲本體不用遊戲引擎、執行時不依賴任何套件,所有像素圖都由程式即時畫出;內容有 63 種敵人、43 種武器、27 個角色、10 種場景,還能註冊帳號並 1~3 人連線合作。",
-      "oneLinerEn": "A pixel-art survival game built from scratch (public release V2.0), played right in the browser. The game itself uses no engine and no runtime packages, and every sprite is drawn by code on the fly; it has 63 enemies, 43 weapons, 27 characters and 10 biomes, plus optional accounts and 1–3 player online co-op.",
-      "descZh": "Vampire-Survivors-like 的瀏覽器生存遊戲,以純 ES Modules + HTML5 Canvas 自製引擎(120 Hz 固定步模擬、相機/世界座標系、程序化像素繪圖 API、WebAudio 合成),不含任何外部圖片素材與第三方前端框架。內容完全資料驅動並經統一註冊表整合,規模達 63 敵人 / 27 角色 / 43 武器 / 10 生態系,大量內容透過自製 multi-agent workflow(生成 → 對抗式審查 → 自動整合、故障隔離)量產。採離線優先:雲端與多人皆為選配,未登入或連不上自動退回本機存檔。選配後端為 Node + Fastify + PostgreSQL,提供帳號、跨裝置雲端存檔、伺服器權威排行榜,以及主機權威中繼(host-authoritative relay)的即時合作。",
-      "descEn": "A Vampire-Survivors-like browser survival game running on a hand-rolled engine of pure ES Modules + HTML5 Canvas — a 120 Hz fixed-step simulation, a camera/world coordinate system, a procedural pixel-drawing API, and WebAudio synthesis — with no external image assets and no third-party frontend framework. Content is fully data-driven through a single registry (63 enemies / 27 characters / 43 weapons / 10 biomes), much of it mass-produced via a custom multi-agent workflow (generate → adversarial review → auto-integrate with fault isolation). It is offline-first: cloud and multiplayer are optional, and the game silently falls back to local saves when logged out or disconnected. The optional backend (Node + Fastify + PostgreSQL) provides accounts, cross-device cloud saves, a server-authoritative leaderboard, and host-authoritative relay real-time co-op.",
+      "cardSummaryZh": "原生 Canvas 像素生存遊戲，像素圖由程式即時生成，可單人遊玩或 1~3 人連線合作。",
+      "cardSummaryEn": "A native Canvas pixel survival game with sprites drawn by code, playable solo or in 1–3 player online co-op.",
+      "cardTechStack": [
+        "JavaScript",
+        "WebSocket",
+        "Fastify",
+        "PostgreSQL"
+      ],
+      "oneLinerZh": "從零開發的像素風生存遊戲（對外版本 V2.2），打開瀏覽器就能玩。遊戲本體不用遊戲引擎、執行時不依賴任何套件，遊戲中的像素圖都由程式即時畫出；內容有 63 種敵人、43 種武器、27 個角色、10 種場景，還能註冊帳號並 1~3 人連線合作。",
+      "oneLinerEn": "A pixel-art survival game built from scratch (public release V2.2), played right in the browser. The game itself uses no engine and no runtime packages, and every in-game sprite is drawn by code on the fly; it has 63 enemies, 43 weapons, 27 characters and 10 biomes, plus optional accounts and 1–3 player online co-op.",
+      "descZh": "Vampire-Survivors-like 的瀏覽器生存遊戲，以純 ES Modules + HTML5 Canvas 自製引擎（120 Hz 固定步模擬、相機/世界座標系、程序化像素繪圖 API、WebAudio 合成），遊戲中的像素圖全由程式生成（圖片素材只有選角與圖鑑用的 27 張角色肖像，配樂為 12 首實錄曲目），不使用第三方前端框架。內容完全資料驅動並經統一註冊表整合，規模達 63 敵人 / 27 角色 / 43 武器 / 10 生態系，大量內容透過自製 multi-agent workflow（生成 → 對抗式審查 → 自動整合、故障隔離）量產。採離線優先：雲端與多人皆為選配，未登入或連不上自動退回本機存檔。選配後端為 Node + Fastify + PostgreSQL，提供帳號、跨裝置雲端存檔、伺服器權威排行榜，以及由伺服器執行遊戲模擬的 1~3 人即時合作。V2.2 新增約三分鐘的「初獵」模式，讓新玩家免費借用三名角色，快速體驗升級、首領戰與回城成長。",
+      "descEn": "A Vampire-Survivors-like browser survival game running on a hand-rolled engine of pure ES Modules + HTML5 Canvas — a 120 Hz fixed-step simulation, a camera/world coordinate system, a procedural pixel-drawing API, and WebAudio synthesis — with every in-game sprite generated in code (the only image assets are 27 character portraits for selection and codex screens, and the soundtrack is 12 recorded tracks) and no third-party frontend framework. Content is fully data-driven through a single registry (63 enemies / 27 characters / 43 weapons / 10 biomes), much of it mass-produced via a custom multi-agent workflow (generate → adversarial review → auto-integrate with fault isolation). It is offline-first: cloud and multiplayer are optional, and the game silently falls back to local saves when logged out or disconnected. The optional backend (Node + Fastify + PostgreSQL) provides accounts, cross-device cloud saves, a server-authoritative leaderboard, and 1–3 player real-time co-op simulated on the server. V2.2 adds a roughly three-minute \"First Hunt\" mode that lends new players three characters for a quick taste of upgrades, a boss fight and town progression.",
       "techStack": [
         "JavaScript",
         "Node.js",
@@ -246,28 +307,28 @@
       "liveUrl": "https://soulshard.terrychou.com",
       "highlights": [
         {
-          "zh": "自己寫遊戲引擎:固定每秒 120 次更新讓操作更跟手;用空間分格取代「每個敵人都和所有敵人比對」,同時 260 隻敵人仍然順暢;相機、座標轉換、像素圖繪製都自己寫,連音效都是程式即時合成。",
+          "zh": "自己寫遊戲引擎：固定每秒 120 次更新讓操作更跟手；用空間分格取代「每個敵人都和所有敵人比對」，同時 260 隻敵人仍然順暢；相機、座標轉換、像素圖繪製都自己寫，音效也是程式即時合成。",
           "en": "A home-made game engine: a fixed 120 updates per second keeps controls responsive; a spatial grid replaces checking every enemy against every other, staying smooth with 260 enemies on screen; the camera, coordinate transforms and pixel-art drawing are all hand-written, and even sound effects are synthesized live in code."
         },
         {
-          "zh": "防作弊排行榜:分數一律由伺服器依擊殺數、關卡、存活時間等重新計算,不採信玩家送來的分數,並檢查數值是否合理(例如擊殺數不可能超過時間允許的上限);用過輔助模式或開發者面板的對局一律不上傳。",
+          "zh": "防作弊排行榜：分數一律由伺服器依擊殺數、關卡、存活時間等重新計算，不採信玩家送來的分數，並檢查數值是否合理（例如擊殺數不可能超過時間允許的上限）；用過輔助模式或開發者面板的對局一律不上傳。",
           "en": "Cheat-proof leaderboard: the server recalculates every score from kills, stage, survival time and more, ignoring the score the player sends, and checks that values are plausible (e.g. kills can't exceed what the elapsed time allows); runs that used assist mode or the developer panel are never uploaded."
         },
         {
-          "zh": "1~3 人連線合作:由開房玩家的瀏覽器負責遊戲運算,每秒約 18 次把壓縮過的世界狀態廣播出去,伺服器只負責開房和轉送;收發資料的格式集中在同一個檔案定義,避免兩端不一致,並檢查收到的資料防止惡意灌爆記憶體。單人模式完全不受影響。",
-          "en": "1–3 player co-op: the host player's browser runs the game and broadcasts a compressed world state about 18 times a second, while the server only manages rooms and relays data; message encoding and decoding live in one file so both sides never drift, and incoming data is bounds-checked against memory abuse. Single-player is entirely unaffected."
+          "zh": "1~3 人連線合作，由伺服器說了算：每個房間在伺服器上有獨立程序，以每秒 120 次更新執行遊戲，每秒約 18 次把世界狀態傳給玩家；玩家端只送出操作，並用本地預測減少延遲感。房主離線隊伍也不會中斷，傷害、升級與結算都以伺服器為準。單人模式完全不受影響。",
+          "en": "1–3 player co-op with the server in charge: each room runs in its own server process at 120 updates a second and sends the world state to players about 18 times a second; players only send inputs, with local prediction hiding the delay. The party survives the host leaving, and damage, level-ups and results all come from the server. Single-player is entirely unaffected."
         },
         {
-          "zh": "自製 multi-agent 內容生產流水線:以「生成 → 對抗式審查 → 自動整合」量產敵人/武器/角色/美術,整合工具掃描 gen 目錄重建索引、保留既有 pack 並做故障隔離,讓單機在零建置、零 npm 執行期相依的前提下仍堆出 63 敵人、43 武器、27 角色、10 生態系的內容規模。",
+          "zh": "自製 multi-agent 內容生產流水線：以「生成 → 對抗式審查 → 自動整合」量產敵人/武器/角色/美術，整合工具掃描 gen 目錄重建索引、保留既有 pack 並做故障隔離，讓單機在零建置、零 npm 執行期相依的前提下仍堆出 63 敵人、43 武器、27 角色、10 生態系的內容規模。",
           "en": "A custom multi-agent content pipeline: enemies, weapons, characters, and art are mass-produced via generate → adversarial review → auto-integrate, with an integration tool that rebuilds indexes by scanning the gen directory, preserves prior packs, and isolates faults — letting a build-free single-player game with no npm runtime dependencies scale to 63 enemies, 43 weapons, 27 characters, and 10 biomes."
         },
         {
-          "zh": "無障礙與品質輪(R21–R29):震動/閃光/粒子/傷害數字皆可調,關閉特效後 Boss 預警仍以形狀與動畫可辨;色覺形狀通道、三檔面板密度、高 DPI 公平性(zoom/字級/1px 線);輔助模式可調降敵人數值但不計排行榜;匿名遙測只收六種白名單事件、90 天自動刪除、可一鍵停用,執行期不對任何第三方主機發出請求;CI 以 185 項後端測試 + 59 條前端 headless smoke 斷言作部署雙關卡,任一紅燈就不部署。",
+          "zh": "無障礙與品質輪（R21–R29）：震動/閃光/粒子/傷害數字皆可調，關閉特效後 Boss 預警仍以形狀與動畫可辨；色覺形狀通道、三檔面板密度、高 DPI 公平性（zoom/字級/1px 線）；輔助模式可調降敵人數值但不計排行榜；匿名遙測只收六種白名單事件、90 天自動刪除、可一鍵停用，執行期不對任何第三方主機發出請求；CI 以 185 項後端測試 + 59 條前端 headless smoke 斷言作部署雙關卡，任一紅燈就不部署。",
           "en": "Accessibility and quality rounds (R21–R29): screen shake, flashes, particle density and damage numbers are all adjustable, and boss telegraphs stay readable through shape and motion with effects off; colour-vision shape channels, three panel-density presets and high-DPI fairness (zoom / type scale / 1px lines); assist mode can lower enemy stats but excludes the run from leaderboards; anonymous telemetry collects only six whitelisted events, auto-deletes after 90 days, can be disabled with one click, and the game makes no runtime requests to any third-party host; CI gates deployment on 185 backend tests plus 59 frontend headless smoke assertions — any red light blocks the deploy."
         }
       ],
-      "challengesZh": "最大的取捨是堅持「零建置、零 npm 執行期相依、原生 Canvas」,代價是引擎層(固定步迴圈、座標系、粒子、音訊、程序化繪圖 API)全得自己寫,但換來極小的部署面與長期可維護性。即時連線在「簡單」與「防作弊」之間選擇主機權威中繼:伺服器不跑模擬以保持輕量,代價是信任開房者,因此另用伺服器權威排行榜(重算分數 + 合理性閘門)守住公平性,並把編/解碼集中在單一 protocol.js 避免兩端漂移、對未信任資料夾擠以防記憶體攻擊。內容要做大又不能拖垮專案,於是用 multi-agent workflow 量產並以掃描式整合 + 故障隔離吸收生成內容的不穩定。整體以離線優先為紅線:雲端/多人全為選配,任何網路失敗都不能影響本機遊玩。",
-      "challengesEn": "The biggest trade-off was committing to \"zero build step, no npm runtime dependencies, raw Canvas\": the price is hand-writing the entire engine layer (fixed-step loop, coordinate system, particles, audio, procedural drawing API), but the payoff is a tiny deployment surface and long-term maintainability. Real-time multiplayer chose host-authoritative relay between \"simple\" and \"cheat-proof\": keeping the server out of simulation makes it lightweight at the cost of trusting the host, so fairness is instead enforced by a server-authoritative leaderboard (recomputed scores plus plausibility gates), with encode/decode centralised in a single protocol.js to avoid client/host drift and untrusted data clamped against memory attacks. Scaling content without bloating the project led to a multi-agent generation workflow absorbed via scan-based integration and fault isolation. Throughout, offline-first was the hard line: cloud and multiplayer are strictly optional, and no network failure may ever affect local play.",
+      "challengesZh": "最大的取捨是堅持「零建置、零 npm 執行期相依、原生 Canvas」，代價是引擎層（固定步迴圈、座標系、粒子、音訊、程序化繪圖 API）全得自己寫，但換來極小的部署面與長期可維護性。即時連線最初採主機權威中繼：伺服器只轉送、保持輕量，代價是必須信任開房者，房主離線也會中斷。V2.1 改成伺服器權威：每個房間一個獨立程序執行共用的遊戲模擬，換來一致的結算與斷線重連，代價是伺服器要承擔運算量。排行榜同樣由伺服器重算分數並檢查合理性。內容要做大又不能拖垮專案，於是用 multi-agent workflow 量產並以掃描式整合 + 故障隔離吸收生成內容的不穩定。整體以離線優先為紅線：雲端/多人全為選配，任何網路失敗都不能影響本機遊玩。",
+      "challengesEn": "The biggest trade-off was committing to \"zero build step, no npm runtime dependencies, raw Canvas\": the price is hand-writing the entire engine layer (fixed-step loop, coordinate system, particles, audio, procedural drawing API), but the payoff is a tiny deployment surface and long-term maintainability. Real-time multiplayer started as a host-authoritative relay: the server only forwarded data and stayed light, but it had to trust the host and a session died when the host left. V2.1 switched to a server-authoritative model in which each room runs the shared simulation in its own process — consistent results and reconnection, at the cost of server compute. The leaderboard likewise recomputes scores on the server and checks that they are plausible. Scaling content without bloating the project led to a multi-agent generation workflow absorbed via scan-based integration and fault isolation. Throughout, offline-first was the hard line: cloud and multiplayer are strictly optional, and no network failure may ever affect local play.",
       "demoFeasibility": {
         "canRunInBrowser": true,
         "notes": "前端為純 ES Modules + HTML5 Canvas,可純單機離線遊玩、無需建置(只需任一靜態伺服器,repo 內附 tools/serve.mjs)。雲端帳號、跨裝置存檔、排行榜與 1~3 人連線皆為選配,未登入或連不上會自動退回本機 localStorage 存檔,不影響核心遊玩。因此前端可獨立靜態部署,可作為候選 live demo(實際上已部署於 https://soulshard.terrychou.com/,並有 GitHub Actions push 到 main 自動部署至 Oracle Cloud + Cloudflare Tunnel HTTPS)。完整體驗多人/排行榜需另跑 Node + Fastify + PostgreSQL 後端(docker compose 一鍵起)。"
@@ -275,7 +336,16 @@
     },
     {
       "slug": "steam-sale-checker",
-      "resumeMarks": {"zh": ["降價時由 Discord 機器人通知", "老實標示為「本站追蹤以來最低」"], "en": ["get notified by a Discord bot when prices drop", "honestly labelled 'lowest since tracking began'"]},
+      "resumeMarks": {
+        "zh": [
+          "降價時由 Discord 機器人通知",
+          "老實標示為「本站追蹤以來最低」"
+        ],
+        "en": [
+          "get notified by a Discord bot when prices drop",
+          "honestly labelled 'lowest since tracking began'"
+        ]
+      },
       "repoName": "SteamSaleChecker",
       "periodZh": "2026/6",
       "periodEn": "2026/6",
@@ -283,10 +353,15 @@
       "titleEn": "Steam Sale Checker",
       "cardSummaryZh": "Steam 特價榜、價格歷史與願望清單，搭配 Discord 登入及目標價通知。",
       "cardSummaryEn": "Track Steam deals, price history and wishlists, with Discord sign-in and target-price alerts.",
-      "cardTechStack": ["Astro", "Fastify", "SQLite", "Discord OAuth"],
-      "oneLinerZh": "自己架設並已上線的 Steam 特價追蹤網站:不用登入就能看特價榜和免費遊戲;用 Discord 登入後,可以建立跨裝置的願望清單、設定目標價格,降價時由 Discord 機器人通知。",
+      "cardTechStack": [
+        "Astro",
+        "Fastify",
+        "SQLite",
+        "Discord OAuth"
+      ],
+      "oneLinerZh": "自己架設並已上線的 Steam 特價追蹤網站：不用登入就能看特價榜和免費遊戲；用 Discord 登入後，可以建立跨裝置的願望清單、設定目標價格，降價時由 Discord 機器人通知。",
       "oneLinerEn": "A self-built, self-hosted, live Steam deals site: browse sales and free games without logging in; log in with Discord to keep a wishlist across devices, set target prices, and get notified by a Discord bot when prices drop.",
-      "descZh": "一套自建的 Steam 特價追蹤站,定位在「SteamDB 風的特價榜 + 自建價格歷史 + Discord 通知」。後端 worker(Node + TypeScript、cron 約每 30 分)在 server 端呼叫 Steam 官方商店端點(featuredcategories / appdetails / 特價搜尋,免金鑰、台灣區 cc=tw)與 GamerPower(永久入庫的免費遊戲/DLC),把每輪台幣價寫進 SQLite 累積成「本站追蹤以來」的價格走勢與史低(observed low),再烤成 deals / free / meta 三份靜態 JSON;可選配 IsThereAnyDeal API 以真實台幣史低校正冷啟動初值。前端是 Astro 靜態站(深色電競風、繁中/英 i18n、深淺主題、PWA),提供可排序列表與卡片雙檢視、列內價格走勢 sparkline、Steam 評價、特價即時倒數、即將結束與免費領取專區,以及每款的商品詳細頁(自建歷史走勢圖)。登入子系統採 Discord OAuth:收藏跨裝置同步(未登入用 localStorage、登入後合併)、每款可設目標價,創本站新低或跌破目標時由 Discord bot 在你的頻道 @你或私訊提醒,並有 per-user 通知偏好(降價/免費/每日每週摘要/只收特定類型/頻道 vs DM)。所有第三方呼叫都在 server 端完成,公開瀏覽永遠只吃靜態 JSON,不暴露任何金鑰。",
+      "descZh": "一套自建的 Steam 特價追蹤站，定位在「SteamDB 風的特價榜 + 自建價格歷史 + Discord 通知」。後端 worker（Node + TypeScript、cron 約每 30 分）在 server 端呼叫 Steam 官方商店端點（featuredcategories / appdetails / 特價搜尋，免金鑰、台灣區 cc=tw）與 GamerPower（永久入庫的免費遊戲/DLC），把每輪台幣價寫進 SQLite 累積成「本站追蹤以來」的價格走勢與史低（observed low），再烤成 deals / free / meta 三份靜態 JSON；可選配 IsThereAnyDeal API 以真實台幣史低校正冷啟動初值。前端是 Astro 靜態站（深色電競風、繁中/英 i18n、深淺主題、PWA），提供可排序列表與卡片雙檢視、列內價格走勢 sparkline、Steam 評價、特價即時倒數、即將結束與免費領取專區，以及每款的商品詳細頁（自建歷史走勢圖）。登入子系統採 Discord OAuth：收藏跨裝置同步（未登入用 localStorage、登入後合併）、每款可設目標價，創本站新低或跌破目標時由 Discord bot 在你的頻道 @你或私訊提醒，並有 per-user 通知偏好（降價/免費/每日每週摘要/只收特定類型/頻道 vs DM）。所有第三方呼叫都在 server 端完成，公開瀏覽永遠只吃靜態 JSON，不暴露任何金鑰。",
       "descEn": "A self-built Steam deals site positioned as \"a SteamDB-style sale board + its own price history + Discord alerts\". A backend worker (Node + TypeScript, cron roughly every 30 min) calls Steam's official store endpoints server-side (featuredcategories / appdetails / sale search — no API key, Taiwan region cc=tw) and GamerPower (permanently-claimable free games/DLC), writes each pass's TWD price into SQLite to accumulate a \"since we started tracking\" price trend and observed low, then bakes three static JSON files (deals / free / meta); an optional IsThereAnyDeal API can seed a real TWD all-time low for cold starts. The front end is an Astro static site (dark esports theme, zh-TW/en i18n, light/dark theme, PWA) with a sortable list and card view, per-row price sparklines, Steam review scores, live sale countdowns, an \"ending soon\" and a free-to-keep section, and a per-game detail page with a self-built history chart. The login subsystem uses Discord OAuth: favourites sync across devices (localStorage when logged out, merged on login), each game can carry a target price, and a Discord bot @-mentions or DMs you when a favourite hits a new tracked low or crosses its target — all governed by per-user notification preferences (price-drop / free / daily-weekly digest / genre filter / channel vs DM). Every third-party call happens server-side, so public browsing only ever reads static JSON and never exposes a key.",
       "techStack": [
         "TypeScript",
@@ -307,23 +382,23 @@
       "liveUrl": "https://steam.terrychou.com",
       "highlights": [
         {
-          "zh": "自己累積價格歷史,而不是直接抓別人的資料:每次抓價都把台幣價格存進資料庫,累積出走勢與最低價,並老實標示為「本站追蹤以來最低」,不假裝是完整的歷史最低價;可選擇用 ITAD 的資料補足剛上線時的起始值,但不會混進累積的走勢。",
+          "zh": "自己累積價格歷史，而不是直接抓別人的資料：每次抓價都把台幣價格存進資料庫，累積出走勢與最低價，並老實標示為「本站追蹤以來最低」，不假裝是完整的歷史最低價；可選擇用 ITAD 的資料補足剛上線時的起始值，但不會混進累積的走勢。",
           "en": "Its own price history rather than copying someone else's: every price check stores the TWD price, building a trend and a low that are honestly labelled 'lowest since tracking began' instead of passing as an all-time low; ITAD data can optionally seed the starting value at launch without mixing into the tracked curve."
         },
         {
-          "zh": "伺服器端負責抓資料、網頁只讀現成的 JSON:所有對外 API 呼叫都在後端完成,一般瀏覽完全碰不到金鑰,資料更新也不用重新建置網站;核心邏輯先寫測試再實作,全專案 374 個測試。",
+          "zh": "伺服器端負責抓資料、網頁只讀現成的 JSON：所有對外 API 呼叫都在後端完成，一般瀏覽完全碰不到金鑰，資料更新也不用重新建置網站；核心邏輯先寫測試再實作，全專案 374 個測試。",
           "en": "The server fetches and the web page only reads ready-made JSON: every external API call happens on the back end, so browsing never exposes a key and data updates need no rebuild; core logic is written test-first, with 374 tests across the project."
         },
         {
-          "zh": "登入後的通知功能:願望清單跨裝置同步(未登入時存在瀏覽器、登入後自動合併),每款遊戲可設目標價;收藏的遊戲創本站新低或跌破目標價時,Discord 機器人依個人偏好在頻道標記你或私訊通知,也有免費遊戲通知和每日/每週特價摘要;可一鍵匯入公開的 Steam 願望清單。",
+          "zh": "登入後的通知功能：願望清單跨裝置同步（未登入時存在瀏覽器、登入後自動合併），每款遊戲可設目標價；收藏的遊戲創本站新低或跌破目標價時，Discord 機器人依個人偏好在頻道標記你或私訊通知，也有免費遊戲通知和每日/每週特價摘要；可一鍵匯入公開的 Steam 願望清單。",
           "en": "Notifications after login: the wishlist syncs across devices (kept in the browser when logged out, merged on login) and each game can have a target price; when a saved game hits a new tracked low or drops below its target, the Discord bot pings you in a channel or by DM as you prefer, plus free-game alerts and daily/weekly digests; a public Steam wishlist can be imported in one click."
         },
         {
-          "zh": "完整自架部署:api(Fastify + better-sqlite3 + secure-session)與 worker 以 Docker Compose 跑在 Oracle ARM 主機,Caddy 同站代理 /api、/auth 並服務 Astro 靜態檔,外接 Cloudflare Tunnel 上線到 steam.terrychou.com;push 到 main 由 GitHub Actions 經 SSH 自動 git reset + compose 重建 + health check,祕密放主機 .env 不進 CI,與既有 soulshard 子站共存。",
+          "zh": "完整自架部署：api（Fastify + better-sqlite3 + secure-session）與 worker 以 Docker Compose 跑在 Oracle ARM 主機，Caddy 同站代理 /api、/auth 並服務 Astro 靜態檔，外接 Cloudflare Tunnel 上線到 steam.terrychou.com;push 到 main 由 GitHub Actions 經 SSH 自動 git reset + compose 重建 + health check，祕密放主機 .env 不進 CI，與既有 soulshard 子站共存。",
           "en": "A fully self-hosted deploy: the api (Fastify + better-sqlite3 + secure-session) and worker run under Docker Compose on an Oracle ARM host, with Caddy same-origin-proxying /api and /auth while serving the Astro static files behind a Cloudflare Tunnel at steam.terrychou.com; push-to-main triggers a GitHub Actions SSH deploy (git reset + compose rebuild + health check), with secrets in the host .env outside CI, coexisting with the existing Soulshard subsite."
         }
       ],
-      "challengesZh": "最大的取捨是「要不要自建價格歷史」:直接串第三方(SteamDB/ITAD runtime)最省事,但有授權與穩定性風險,因此選擇自抓自存、誠實標示「追蹤以來最低」,代價是冷啟動時史低不準——再以選配 ITAD API Key 校正初值、且只寫 game_stats 不污染累積曲線來折衷。架構上堅持「server 端抓取、前端純靜態 JSON」以杜絕金鑰外洩並免重 build,代價是犧牲即時性,於是用 cron(約 30 分)加上資料新鮮度標示換取簡單與安全。通知子系統最難的是「可靠送達且不重複、不遺失」:目標價必須看現價跌破即發(不能只在創新低時觸發),個人免費通知改用 per-user 基線加完整清單 feed,避免被全域上限永久略過——這些都以多代理對抗式 review(每筆 refute-by-default 驗證)與整合測試守住。部署則完全貼合既有 soulshard 架構(Cloudflare Tunnel → Caddy → Docker),避開已佔用的 8787 埠、cookie 依環境切換 secure,確保兩個子站互不干擾。",
+      "challengesZh": "最大的取捨是「要不要自建價格歷史」：直接串第三方（SteamDB/ITAD runtime）最省事，但有授權與穩定性風險，因此選擇自抓自存、誠實標示「追蹤以來最低」，代價是冷啟動時史低不準——再以選配 ITAD API Key 校正初值、且只寫 game_stats 不污染累積曲線來折衷。架構上堅持「server 端抓取、前端純靜態 JSON」以杜絕金鑰外洩並免重 build，代價是犧牲即時性，於是用 cron（約 30 分）加上資料新鮮度標示換取簡單與安全。通知子系統最難的是「可靠送達且不重複、不遺失」：目標價必須看現價跌破即發（不能只在創新低時觸發），個人免費通知改用 per-user 基線加完整清單 feed，避免被全域上限永久略過——這些都以多代理對抗式 review（每筆 refute-by-default 驗證）與整合測試守住。部署則完全貼合既有 soulshard 架構（Cloudflare Tunnel → Caddy → Docker），避開已佔用的 8787 埠、cookie 依環境切換 secure，確保兩個子站互不干擾。",
       "challengesEn": "The biggest trade-off was whether to build the price history myself: wiring a third party (SteamDB/ITAD runtime) is easiest but carries licensing and stability risk, so I chose to fetch and store it myself and label it honestly as \"lowest since tracked\" — at the cost of an inaccurate all-time low on cold start, which an optional ITAD API key reconciles by seeding only game_stats without polluting the accumulated curve. Architecturally I committed to \"fetch on the server, serve static JSON on the client\" to eliminate key leakage and avoid rebuilds, trading away real-time freshness for simplicity and safety via a ~30-minute cron plus a data-freshness indicator. The hardest part of the notification subsystem was reliable, non-duplicate, non-lossy delivery: target prices must fire the moment the current price crosses them (not only on a new low), and personal free-game alerts moved to a per-user baseline plus a full-list feed so nothing is permanently skipped by a global cap — all held in place by multi-agent adversarial review (refute-by-default per finding) and integration tests. Deployment hews exactly to the existing Soulshard setup (Cloudflare Tunnel → Caddy → Docker), avoiding the already-used port 8787 and switching cookie secure by environment so the two subsites never interfere.",
       "demoFeasibility": {
         "canRunInBrowser": true,
@@ -332,7 +407,16 @@
     },
     {
       "slug": "erp-system",
-      "resumeMarks": {"zh": ["從零打造、已上線可實際瀏覽", "帳不平就寫不進資料庫"], "en": ["built from scratch and live for anyone to explore", "the database refuses any entry that doesn't balance"]},
+      "resumeMarks": {
+        "zh": [
+          "從零打造、已上線可實際瀏覽",
+          "帳不平就寫不進資料庫"
+        ],
+        "en": [
+          "built from scratch and live for anyone to explore",
+          "the database refuses any entry that doesn't balance"
+        ]
+      },
       "repoName": "ERPSystem",
       "periodZh": "2026/6 – 至今",
       "periodEn": "2026/6 – present",
@@ -346,9 +430,9 @@
         "React 19",
         "Testcontainers"
       ],
-      "oneLinerZh": "從零打造、已上線可實際瀏覽的製造業 ERP,涵蓋採購、生產、銷售、付款到人資。核心是自己寫的會計記帳引擎:每一筆業務都自動產生借貸平衡的分錄,帳不平就寫不進資料庫。",
+      "oneLinerZh": "從零打造、已上線可實際瀏覽的製造業 ERP，涵蓋採購、生產、銷售、付款到人資。核心是自己寫的會計記帳引擎：每一筆業務都自動產生借貸平衡的分錄，帳不平就寫不進資料庫。",
       "oneLinerEn": "A manufacturing ERP built from scratch and live for anyone to explore, covering purchasing, production, sales, payments and HR. At its core is a hand-written accounting engine: every business action automatically produces a balanced journal entry, and the database refuses any entry that doesn't balance.",
-      "descZh": "以 Java 21 + Spring Boot 4 + PostgreSQL 16(後端)與 React 19 + Mantine 9 + Vite + TypeScript(前端)打造、已上線可實機體驗的全端製造業 ERP。核心是一套手寫複式記帳總帳:進貨、生產、出貨、付款等業務動作,都與其文件、庫存異動在同一筆 DB 交易內過帳成借貸平衡分錄,並把關鍵不變式下放到資料庫約束——強制 debit=credit、已過帳分錄不可修改或刪除。整體採模組化單體(modular monolith),後端 13 個模組(總帳、主檔、庫存、採購到付款、訂單到收款、製造、付款、報表、人資、IAM、稽核、AI 助手)邊界由 ArchUnit 在 CI 機械化強制,模組間只能透過各自的 published port 互動;金額後端以自訂 Money 值物件(BigDecimal、scale 4、HALF_UP)、前端以 BigInt 精確處理,全程不用 float。前端涵蓋全部 13 個功能模組(儀表板、主檔、採購到付款、訂單到收款、製造、庫存、總帳、報表、稽核、人力資源、付款、AI 助手、列印),買→做→賣全流程皆可操作:人資含員工/部門/職位主檔 + 考勤/請假(核准工作流)/工時,以及薪資試算並過一張平衡分錄到總帳(Dr 薪資費用 / Cr 淨薪+代扣稅+勞健保);並以 @mantine/charts 呈現財會分析(營收/毛利趨勢、現金流、預算差異、KPI 環比)、庫存逐品項熱度 treemap、供應商準時率與工單排程 Gantt;儀表板以『對帳健康檢查』為 hero(全域試算表平衡、庫存/AP/AR 子帳對到 GL 控制科目、過渡科目歸零)。會計深度上另做了年度結帳(損益結轉保留盈餘、期間 hard-close)與分錄沖正(不可變帳本以鏡像沖正分錄更正,而非改帳)。資料層由 springdoc-openapi 產生型別安全的 TypeScript client(自動注入 JWT、401 靜默 refresh),認證採 JWT + 持久化使用者/角色(bcrypt,5 角色 ADMIN/ACCOUNTANT/WAREHOUSE/SALES/HR + 唯讀 guest),可觀測性以 Micrometer / Prometheus / Grafana 呈現。UI 為自建的『墨青帳房(Ink Ledger)』設計系統:墨青主色 + 宣紙暖石灰、朱印 SealBadge 審核章(已核准雙框圓章/已過帳墨印/待審灰框)、自架 Noto Serif TC 襯線標題(216 分片、零 CDN),並以 52 條 WCAG AA 對比單元測試把關,支援深/淺色即時切換、雙語(中/英)、列印/PDF 報表與 13 步手刻新手導覽。此外整合了 ERP Copilot——Claude 驅動的 agent loop AI 助手:自然語言查庫存/AR/KPI 等(12 個工具、SSE 串流聊天),寫入動作走 human-in-the-loop 確認卡(使用者按下才執行),工具以使用者自己的 JWT 回打自家 REST(權限上限=本人),所有 AI 動作進 append-only 稽核軌跡;另附 TypeScript stdio MCP server,讓 Claude Desktop / Claude Code 直連 ERP(Copilot 於線上 demo 預設關閉,本機以 API key 開啟即可完整體驗)。測試為後端 135 單元 + 239 個 Testcontainers 整合測試(對真實 PostgreSQL)共 374 全綠(JaCoCo 覆蓋率 77%)、前端 246 個 Vitest 測試,加上 ArchUnit 邊界與對帳/年結/薪資過帳驗收、Playwright smoke,CI 另含 CodeQL / Trivy / JaCoCo。一行 docker compose 指令即可把 postgres + 自動 seed 的後端 + 前端整套拉起,並已部署為線上 live demo(唯讀 guest 可直接體驗)。",
+      "descZh": "以 Java 21 + Spring Boot 4 + PostgreSQL 16（後端）與 React 19 + Mantine 9 + Vite + TypeScript（前端）打造、已上線可實機體驗的全端製造業 ERP。核心是一套手寫複式記帳總帳：進貨、生產、出貨、付款等業務動作，都與其文件、庫存異動在同一筆 DB 交易內過帳成借貸平衡分錄，並把關鍵不變式下放到資料庫約束——強制 debit=credit、已過帳分錄不可修改或刪除。整體採模組化單體（modular monolith），後端 13 個模組（總帳、主檔、庫存、採購到付款、訂單到收款、製造、付款、報表、人資、IAM、稽核、AI 助手）邊界由 ArchUnit 在 CI 機械化強制，模組間只能透過各自的 published port 互動；金額後端以自訂 Money 值物件（BigDecimal、scale 4、HALF_UP）、前端以 BigInt 精確處理，全程不用 float。前端涵蓋全部 13 個功能模組（儀表板、主檔、採購到付款、訂單到收款、製造、庫存、總帳、報表、稽核、人力資源、付款、AI 助手、列印），買→做→賣全流程皆可操作：人資含員工/部門/職位主檔 + 考勤/請假（核准工作流）/工時，以及薪資試算並過一張平衡分錄到總帳（Dr 薪資費用 / Cr 淨薪+代扣稅+勞健保）；並以 @mantine/charts 呈現財會分析（營收/毛利趨勢、現金流、預算差異、KPI 環比）、庫存逐品項熱度 treemap、供應商準時率與工單排程 Gantt；儀表板以『對帳健康檢查』為 hero（全域試算表平衡、庫存/AP/AR 子帳對到 GL 控制科目、過渡科目歸零）。會計深度上另做了年度結帳（損益結轉保留盈餘、期間 hard-close）與分錄沖正（不可變帳本以鏡像沖正分錄更正，而非改帳）。資料層由 springdoc-openapi 產生型別安全的 TypeScript client（自動注入 JWT、401 靜默 refresh），認證採 JWT + 持久化使用者/角色（bcrypt,5 角色 ADMIN/ACCOUNTANT/WAREHOUSE/SALES/HR + 唯讀 guest），可觀測性以 Micrometer / Prometheus / Grafana 呈現。UI 為自建的『墨青帳房（Ink Ledger）』設計系統：墨青主色 + 宣紙暖石灰、朱印 SealBadge 審核章（已核准雙框圓章/已過帳墨印/待審灰框）、自架 Noto Serif TC 襯線標題（216 分片、零 CDN），並以 52 條 WCAG AA 對比單元測試把關，支援深/淺色即時切換、雙語（中/英）、列印/PDF 報表與 13 步手刻新手導覽。此外整合了 ERP Copilot——Claude 驅動的 agent loop AI 助手：自然語言查庫存/AR/KPI 等（12 個工具、SSE 串流聊天），寫入動作走 human-in-the-loop 確認卡（使用者按下才執行），工具以使用者自己的 JWT 回打自家 REST（權限上限=本人），所有 AI 動作進 append-only 稽核軌跡；另附 TypeScript stdio MCP server，讓 Claude Desktop / Claude Code 直連 ERP（Copilot 於線上 demo 預設關閉，本機以 API key 開啟即可完整體驗）。測試為後端 135 單元 + 239 個 Testcontainers 整合測試（對真實 PostgreSQL）共 374 全綠（JaCoCo 覆蓋率 77%）、前端 246 個 Vitest 測試，加上 ArchUnit 邊界與對帳/年結/薪資過帳驗收、Playwright smoke，CI 另含 CodeQL / Trivy / JaCoCo。一行 docker compose 指令即可把 postgres + 自動 seed 的後端 + 前端整套拉起，並已部署為線上 live demo（唯讀 guest 可直接體驗）。",
       "descEn": "A full-stack, live-deployed manufacturing ERP built on Java 21 + Spring Boot 4 + PostgreSQL 16 (backend) and React 19 + Mantine 9 + Vite + TypeScript (frontend). Its core is a hand-written double-entry general ledger: goods receipt, production, shipment and payment each post a balanced journal entry within the same DB transaction as their document and inventory change, with key invariants pushed into database constraints — enforcing debit=credit and making posted entries immutable. It is a modular monolith whose 13 backend modules (ledger, master data, inventory, procure-to-pay, order-to-cash, manufacturing, payments, reporting, HR, IAM, audit, AI assistant) have boundaries mechanically enforced by ArchUnit in CI (modules interact only through each other's published ports); money is exact end to end — a custom Money value object (BigDecimal, scale 4, HALF_UP) on the backend and BigInt on the frontend, never floating point. The frontend covers all 13 feature modules (dashboard, master data, procure-to-pay, order-to-cash, manufacturing, inventory, ledger, reporting, audit, HR, payments, AI assistant, printing) with the full buy→make→sell flow operable: HR carries employee/department/position master data + attendance/leave (approval workflow)/timesheets, plus payroll that computes pay and posts one balanced entry to the GL (Dr salaries expense / Cr net pay + tax withheld + insurance); @mantine/charts dashboards show finance analytics (revenue/gross-margin trend, cash flow, budget variance, KPI deltas), a per-item inventory heat treemap, supplier on-time rate and a work-order schedule Gantt; and the dashboard leads with a reconciliation health check (global trial balance balanced, inventory/AP/AR subledgers tied to their GL control accounts, clearing accounts zeroed). Accounting depth extends to year-end close (net income rolled to retained earnings, periods hard-closed) and journal reversal (the immutable ledger is corrected with mirror-image reversing entries, never by editing). The data layer is a type-safe TypeScript client generated from the springdoc-openapi spec (auto-injected JWT, silent 401 refresh); auth is JWT with persisted users/roles (bcrypt, 5 roles ADMIN/ACCOUNTANT/WAREHOUSE/SALES/HR + a read-only guest); observability runs on Micrometer / Prometheus / Grafana. The UI is a hand-built \"Ink Ledger\" design system: an ink-teal primary over warm paper tones, a vermilion SealBadge approval stamp (double-ring seal for approved / ink stamp for posted / grey frame for pending), self-hosted, subsetted Noto Serif TC headings (216 slices, zero CDN), all guarded by 52 WCAG AA contrast unit tests, with instant dark/light switching, a bilingual (zh/en) UI, print/PDF reports and a hand-rolled 13-step onboarding tour. It also integrates ERP Copilot — a Claude-driven agent-loop assistant: natural-language queries over inventory/AR/KPIs (12 tools, SSE-streamed chat), with every write routed through a human-in-the-loop confirmation card (executed only when the user approves), tools calling back into the app's own REST with the user's own JWT (privilege capped at that user), and all AI actions written to an append-only audit trail; a companion TypeScript stdio MCP server lets Claude Desktop / Claude Code connect straight to the ERP (Copilot is disabled by default on the live demo; run it locally with an API key for the full experience). Testing is 135 backend unit + 239 Testcontainers integration tests against real PostgreSQL (374 total, JaCoCo 77% coverage) and 246 frontend Vitest tests, plus ArchUnit boundaries, reconciliation/year-end/payroll-posting acceptance checks and Playwright smoke, with CodeQL / Trivy / JaCoCo in CI. A single docker compose command brings up postgres + an auto-seeded backend + the frontend, and it is deployed as a live demo (a read-only guest can try it directly).",
       "techStack": [
         "Java 21",
@@ -380,23 +464,23 @@
       "liveUrl": "https://erp.terrychou.com",
       "highlights": [
         {
-          "zh": "記帳引擎:進貨、生產、出貨、付款時,單據、庫存變動和會計分錄在同一個資料庫交易裡一起完成,要成功就全部成功;「借貸必須相等」「已入帳不能改或刪」直接寫成資料庫規則,從資料庫層面杜絕只記一半或借貸不平的帳。",
+          "zh": "記帳引擎：進貨、生產、出貨、付款時，單據、庫存變動和會計分錄在同一個資料庫交易裡一起完成，要成功就全部成功；「借貸必須相等」「已入帳不能改或刪」直接寫成資料庫規則，從資料庫層面杜絕只記一半或借貸不平的帳。",
           "en": "The accounting engine: when goods are received, produced, shipped or paid for, the document, the inventory change and the journal entry are saved together in one database transaction, all or nothing; 'debits must equal credits' and 'posted entries can't be edited or deleted' are database rules, so half-posted or unbalanced books can't happen."
         },
         {
-          "zh": "模組化架構:13 個後端模組(總帳、庫存、採購、訂單、製造、人資等)只能透過公開介面互相呼叫;這條規則由 ArchUnit 在 CI 自動檢查,違規就建置失敗,不是靠口頭約定。設計取捨寫成文件(ADR)。",
+          "zh": "模組化架構：13 個後端模組（總帳、庫存、採購、訂單、製造、人資等）只能透過公開介面互相呼叫；這條規則由 ArchUnit 在 CI 自動檢查，違規就建置失敗，不是靠口頭約定。設計取捨寫成文件（ADR）。",
           "en": "Modular design: 13 backend modules (ledger, inventory, purchasing, orders, manufacturing, HR, ...) may only call each other through public interfaces; ArchUnit checks this in CI and fails the build on any violation, so the rule is enforced by tests, not by convention. Design trade-offs are recorded in an ADR."
         },
         {
-          "zh": "金額計算與測試:金額一律用精確小數(BigDecimal)計算,不用會有誤差的浮點數;用 Testcontainers 對真的 PostgreSQL 跑整合測試而不是假資料庫,後端 374 個、前端 246 個測試全部通過,後端覆蓋率 77%。",
+          "zh": "金額計算與測試：金額一律用精確小數（BigDecimal）計算，不用會有誤差的浮點數；用 Testcontainers 對真的 PostgreSQL 跑整合測試而不是假資料庫，後端 374 個、前端 246 個測試全部通過，後端覆蓋率 77%。",
           "en": "Money and testing: all amounts use exact decimals (BigDecimal), never error-prone floating point; integration tests run against a real PostgreSQL via Testcontainers instead of a fake database, with 374 backend and 246 frontend tests all passing and 77% backend coverage."
         },
         {
-          "zh": "全端交付並上線,並延伸到 AI 與設計系統:後端 13 個模組與前端 13 個功能模組全數完成,買→做→賣全流程可操作,儀表板以『對帳健康檢查』即時證明帳對得平(子帳==GL 控制科目、過渡科目歸零)。在此之上整合 ERP Copilot——Claude 驅動的 agent loop(12 工具、SSE 串流),寫入動作走 human-in-the-loop 確認卡、以使用者自己的 JWT 回打自家 REST、所有動作進稽核軌跡,另附 stdio MCP server 讓 Claude Desktop/Code 直連;UI 為自建『墨青帳房(Ink Ledger)』設計系統(墨青主色 + 朱印審核章 + 自架襯線字型,52 條 WCAG AA 對比測試把關、深/淺色切換)。一行 docker compose 即可起整套,並已部署為唯讀 guest 可直接體驗的線上 demo。",
+          "zh": "全端交付並上線，並延伸到 AI 與設計系統：後端 13 個模組與前端 13 個功能模組全數完成，買→做→賣全流程可操作，儀表板以『對帳健康檢查』即時證明帳對得平（子帳==GL 控制科目、過渡科目歸零）。在此之上整合 ERP Copilot——Claude 驅動的 agent loop（12 工具、SSE 串流），寫入動作走 human-in-the-loop 確認卡、以使用者自己的 JWT 回打自家 REST、所有動作進稽核軌跡，另附 stdio MCP server 讓 Claude Desktop/Code 直連；UI 為自建『墨青帳房（Ink Ledger）』設計系統（墨青主色 + 朱印審核章 + 自架襯線字型，52 條 WCAG AA 對比測試把關、深/淺色切換）。一行 docker compose 即可起整套，並已部署為唯讀 guest 可直接體驗的線上 demo。",
           "en": "Shipped full-stack and extended into AI and design-system work: the 13-module backend and the 13-module React frontend are both complete, with the full buy→make→sell flow operable, and a reconciliation health-check dashboard proves the books tie out in real time (subledgers == GL control accounts, clearing accounts zeroed). On top of that sits ERP Copilot — a Claude-driven agent loop (12 tools, SSE streaming) whose writes route through a human-in-the-loop confirmation card, call back into the app's own REST with the user's own JWT, and land in an audit trail, plus a stdio MCP server that lets Claude Desktop/Code connect directly; and the UI is a hand-built \"Ink Ledger\" design system (ink-teal primary + vermilion approval seals + self-hosted serif type, guarded by 52 WCAG AA contrast tests, with dark/light switching). One docker compose command brings up the whole stack — deployed as a live demo a read-only guest can try directly."
         }
       ],
-      "challengesZh": "最大的取捨是『自建 vs 擴充既有 ERP(Odoo/ERPNext)』:擴充能更快交付商業價值,但本專案的目的是展示架構與 ERP 領域素養,因此選擇從零手寫過帳引擎,把 debit=credit 不變式、可對帳的不可變庫存子帳與『文件→庫存→分錄』管線做到逐行可辯護。為追求正確性而非僅是會動,刻意把核心不變式下放到資料庫約束(借貸平衡、已過帳不可改),金額一律用 BigDecimal 的 Money 值物件避免浮點誤差,並以 Testcontainers 對真實 PostgreSQL 做整合測試。架構上採模組化單體並以 ArchUnit 在 CI 機械化強制邊界,保留日後拆分服務的彈性。範圍上誠實地以 Phase 切分、先交付走骨架,並明列延後項目(多幣別/多租戶/FIFO 成本差異/完整 MRP/簽核流程等)——目前後端 13 模組與前端 13 個功能模組均已交付並上線,買→做→賣全流程可實機操作,並以對帳健康檢查即時驗證帳對得平;會計面補上年度結帳與分錄沖正,並進一步整合了 Claude 驅動、寫入需人工確認(HITL)的 ERP Copilot 與 MCP server,把 AI 動作納入同一套 RBAC 與稽核之下。",
+      "challengesZh": "最大的取捨是『自建 vs 擴充既有 ERP（Odoo/ERPNext）』：擴充能更快交付商業價值，但本專案的目的是展示架構與 ERP 領域素養，因此選擇從零手寫過帳引擎，把 debit=credit 不變式、可對帳的不可變庫存子帳與『文件→庫存→分錄』管線做到逐行可辯護。為追求正確性而非僅是會動，刻意把核心不變式下放到資料庫約束（借貸平衡、已過帳不可改），金額一律用 BigDecimal 的 Money 值物件避免浮點誤差，並以 Testcontainers 對真實 PostgreSQL 做整合測試。架構上採模組化單體並以 ArchUnit 在 CI 機械化強制邊界，保留日後拆分服務的彈性。範圍上誠實地以 Phase 切分、先交付走骨架，並明列延後項目（多幣別/多租戶/FIFO 成本差異/完整 MRP/簽核流程等）——目前後端 13 模組與前端 13 個功能模組均已交付並上線，買→做→賣全流程可實機操作，並以對帳健康檢查即時驗證帳對得平；會計面補上年度結帳與分錄沖正，並進一步整合了 Claude 驅動、寫入需人工確認（HITL）的 ERP Copilot 與 MCP server，把 AI 動作納入同一套 RBAC 與稽核之下。",
       "challengesEn": "The central trade-off was build-from-scratch vs. extending a packaged ERP (Odoo/ERPNext): extending ships business value faster, but the goal here is to demonstrate architecture and ERP-domain literacy, so the posting engine was hand-written to make the debit=credit invariant, a reconcilable immutable inventory subledger, and the document→inventory→ledger pipeline defensible line by line. To pursue correctness rather than merely 'it runs', core invariants were pushed into database constraints (balanced entries, immutable once posted), money is handled exclusively via a BigDecimal Money value object to avoid float error, and integration tests run against real PostgreSQL via Testcontainers. Architecturally it is a modular monolith with ArchUnit mechanically enforcing boundaries in CI, preserving the option to split into services later. Scope is honestly phased — the walking skeleton ships first, with an explicit deferred list (multi-currency / multi-tenancy / FIFO cost variance / full MRP / approval workflows) — and today all 13 backend and 13 frontend feature modules are delivered and live: the buy→make→sell flow is operable end to end, with a reconciliation health check verifying the books tie out. Accounting was rounded out with year-end close and journal reversal, and the system now also integrates ERP Copilot — a Claude-driven assistant whose writes require human-in-the-loop confirmation — plus an MCP server, keeping AI actions under the same RBAC and audit trail as everything else.",
       "demoFeasibility": {
         "canRunInBrowser": true,
@@ -405,7 +489,16 @@
     },
     {
       "slug": "server-monitor",
-      "resumeMarks": {"zh": ["要支援新遊戲只要加一份設定範本", "都在同一個視窗完成"], "en": ["Supporting a new game takes just one config template", "all happen in one window"]},
+      "resumeMarks": {
+        "zh": [
+          "要支援新遊戲只要加一份設定範本",
+          "都在同一個視窗完成"
+        ],
+        "en": [
+          "Supporting a new game takes just one config template",
+          "all happen in one window"
+        ]
+      },
       "repoName": "ServerMonitor",
       "periodZh": "2026/7",
       "periodEn": "2026/7",
@@ -413,34 +506,46 @@
       "titleEn": "ServerMonitor",
       "cardSummaryZh": "整合遊戲伺服器建立、監控、備份與告警，支援 Docker、Windows 及遠端節點。",
       "cardSummaryEn": "Create, monitor and back up game servers across Docker, Windows and remote nodes, with integrated alerts.",
-      "cardTechStack": ["Go", "Wails", "Svelte", "Docker"],
-      "oneLinerZh": "遊戲伺服器的管理與監控桌面工具(Go + Wails)。要支援新遊戲只要加一份設定範本;伺服器可跑在 Docker 或直接跑在 Windows 上,也能管理多台遠端主機。建立、監控、下指令、備份、當機自動重啟到告警,都在同一個視窗完成。",
+      "cardTechStack": [
+        "Go",
+        "Wails",
+        "Svelte",
+        "Docker"
+      ],
+      "oneLinerZh": "遊戲伺服器的管理與監控桌面工具（Go + Wails）。要支援新遊戲只要加一份設定範本；伺服器可跑在 Docker 或直接跑在 Windows 上，也能管理多台遠端主機。建立、監控、下指令、備份、當機自動重啟到告警，都在同一個視窗完成。",
       "oneLinerEn": "A desktop tool for managing and monitoring game servers (Go + Wails). Supporting a new game takes just one config template; servers can run in Docker or directly on Windows, across multiple remote machines. Setup, monitoring, commands, backups, auto-restart after crashes and alerts all happen in one window.",
-      "descZh": "以 Go + Wails v2 + Svelte 5(TypeScript)打造的 Windows 桌面工具,管理 Minecraft、Palworld 等 Steam dedicated server。核心設計是「遊戲是資料,不是程式碼」:每個遊戲由一份宣告式 TOML 範本描述(埠宣告與衝突鍵、型別化參數、機密、RCON/REST 指令協定 tagged union、健康探針、生命週期 hook、模組包政策),支援新遊戲不動核心程式。伺服器可跑 Docker 容器,也可跑原生 Windows 子行程——JRE、五種 Minecraft loader 伺服器檔案、SteamCMD 全自動下載供應,資源上限以 Windows Job Objects 強制;兩後端藏在同一 RuntimeBackend 介面後,備份格式相同、兩後端皆可讀。管理核心即使對本機也經 HTTP 與節點代理溝通,遠端 Linux 節點跑單一執行檔 agent(自簽 TLS + SHA-256 指紋 TOFU 釘選)。GUI 提供總覽儀表板、15 秒聚合持久化 36 小時的指標時序圖、背壓安全 fanout 的即時 log 主控台、RCON 與 Basic Auth REST 指令主控台、排程備份/還原、Discord 告警(時間窗抑制/遲滯/去重)、Modrinth 與 CurseForge 模組包安裝、Docker 資源與實例檔案管理。機密(RCON 密碼、節點 token、API 金鑰)一律存 OS 金鑰庫不落明文;所有由使用者輸入拼接的宿主路徑必經三層路徑拘束防禦。",
+      "descZh": "以 Go + Wails v2 + Svelte 5（TypeScript）打造的 Windows 桌面工具，管理 Minecraft、Palworld 等 Steam dedicated server。核心設計是「遊戲是資料，不是程式碼」：每個遊戲由一份宣告式 TOML 範本描述（埠宣告與衝突鍵、型別化參數、機密、RCON/REST 指令協定 tagged union、健康探針、生命週期 hook、模組包政策），支援新遊戲不動核心程式。伺服器可跑 Docker 容器，也可跑原生 Windows 子行程——JRE、五種 Minecraft loader 伺服器檔案、SteamCMD 全自動下載供應，資源上限以 Windows Job Objects 強制；兩後端藏在同一 RuntimeBackend 介面後，備份格式相同、兩後端皆可讀。管理核心即使對本機也經 HTTP 與節點代理溝通，遠端 Linux 節點跑單一執行檔 agent（自簽 TLS + SHA-256 指紋 TOFU 釘選）。GUI 提供總覽儀表板、15 秒聚合持久化 36 小時的指標時序圖、背壓安全 fanout 的即時 log 主控台、RCON 與 Basic Auth REST 指令主控台、排程備份/還原、Discord 告警（時間窗抑制/遲滯/去重）、Modrinth 與 CurseForge 模組包安裝、Docker 資源與實例檔案管理。機密（RCON 密碼、節點 token、API 金鑰）一律存 OS 金鑰庫不落明文；所有由使用者輸入拼接的宿主路徑必經三層路徑拘束防禦。",
       "descEn": "A Windows desktop tool built with Go + Wails v2 + Svelte 5 (TypeScript) for running Minecraft, Palworld, and other Steam dedicated servers. The core design is \"games are data, not code\": each game is described by a declarative TOML template (port claims with conflict keys, typed parameters, secrets, RCON/REST command protocols as a tagged union, health probes, lifecycle hooks, and modpack policy), so supporting a new game never touches the core. Servers run either in Docker containers or as native Windows child processes — the JRE, five Minecraft loader lines, and SteamCMD are auto-provisioned, with resource caps enforced via Windows Job Objects; both backends sit behind one RuntimeBackend interface with a backup format shared by both backends. The management core talks to node agents over HTTP even on localhost, and remote Linux nodes run a single-binary agent secured by self-signed TLS with SHA-256 fingerprint TOFU pinning. The GUI offers an overview dashboard, 15-second-aggregated metric time series persisted for 36 hours, a backpressure-safe live log console, RCON and Basic-Auth REST command consoles, scheduled backup/restore, Discord alerts (window suppression / hysteresis / dedup), Modrinth and CurseForge modpack installation, and Docker resource & instance file management. Secrets (RCON passwords, node tokens, API keys) live exclusively in the OS keyring, and every host path assembled from user input passes a three-layer path-confinement guard.",
-      "techStack": ["Go", "Wails", "Svelte", "TypeScript", "Docker", "SQLite"],
+      "techStack": [
+        "Go",
+        "Wails",
+        "Svelte",
+        "TypeScript",
+        "Docker",
+        "SQLite"
+      ],
       "presentation": "showcase",
       "githubUrl": "https://github.com/q86865511/ServerMonitor",
       "cover": "/covers/server-monitor.webp",
       "highlights": [
         {
-          "zh": "範本化設計:每款遊戲的變體與模組載入器、埠號、參數、密碼、指令協定、健康檢查都寫在一份 TOML 範本裡,新增遊戲不用改程式;內建範本直接打包進執行檔,自訂範本可即時載入,格式錯誤會被拒絕。",
+          "zh": "範本化設計：每款遊戲的變體與模組載入器、埠號、參數、密碼、指令協定、健康檢查都寫在一份 TOML 範本裡，新增遊戲不用改程式；內建範本直接打包進執行檔，自訂範本可即時載入，格式錯誤會被拒絕。",
           "en": "Template-driven: each game's variants and mod loaders, ports, parameters, secrets, command protocol and health checks live in one TOML template, so adding a game needs no code change; built-in templates ship inside the executable, and custom templates load live, with invalid ones rejected."
         },
         {
-          "zh": "兩種執行方式共用同一套介面:Docker 容器,或在 Windows 上自動安裝 Java、五種 Minecraft 模組載入器與 SteamCMD 後直接執行,並限制資源用量;能分辨「記憶體不足被終止」和一般當機。備份會先停機再打包並附檢查碼,兩種執行方式的備份可以互通。",
+          "zh": "兩種執行方式共用同一套介面：Docker 容器，或在 Windows 上自動安裝 Java、五種 Minecraft 模組載入器與 SteamCMD 後直接執行，並限制資源用量；能分辨「記憶體不足被終止」和一般當機。備份會先停機再打包並附檢查碼，兩種執行方式的備份可以互通。",
           "en": "Two ways to run, one interface: Docker containers, or native Windows processes with Java, five Minecraft mod loaders and SteamCMD installed automatically and resources capped; it tells out-of-memory kills apart from ordinary crashes. Backups stop the server first, then archive with a checksum, and work across both run modes."
         },
         {
-          "zh": "原生支援多台主機:遠端 Linux 主機只要放一個執行檔,第一次啟動就自動產生連線金鑰和加密憑證;桌面端記住憑證指紋,憑證被換掉就拒絕連線,金鑰存在作業系統的安全儲存區。",
+          "zh": "原生支援多台主機：遠端 Linux 主機只要放一個執行檔，第一次啟動就自動產生連線金鑰和加密憑證；桌面端記住憑證指紋，憑證被換掉就拒絕連線，金鑰存在作業系統的安全儲存區。",
           "en": "Multi-machine from day one: a remote Linux host needs just one executable, which generates its own access token and encryption certificate on first start; the desktop app remembers the certificate fingerprint and refuses to connect if it changes, and tokens are kept in the OS keyring."
         },
         {
-          "zh": "路徑拘束是硬規則:任何由實例 UUID、備份 id 或使用者相對路徑拼出的宿主路徑,必經三層防禦(clean → filepath.Rel within-root → 逐段 Lstat 拒 symlink/junction),封死路徑遍歷與連結穿越——含 EvalSymlinks 不解析的 Windows junction。",
+          "zh": "路徑拘束是硬規則：任何由實例 UUID、備份 id 或使用者相對路徑拼出的宿主路徑，必經三層防禦（clean → filepath.Rel within-root → 逐段 Lstat 拒 symlink/junction），封死路徑遍歷與連結穿越——含 EvalSymlinks 不解析的 Windows junction。",
           "en": "Path confinement as a hard rule: every host path assembled from an instance UUID, backup id, or user-supplied relative path passes a three-layer guard (clean → filepath.Rel within-root → per-segment Lstat rejecting symlinks/junctions), closing traversal and link-following attacks — including Windows junctions that EvalSymlinks fails to resolve."
         }
       ],
-      "challengesZh": "最核心的取捨是把「可擴充」做成架構而不是口號:核心 RuntimeBackend 介面刻意凍結,備份刪除、映像/容器管理、磁碟用量、檔案管理等可選能力一律以橫切介面表達、各後端自行實作、端點以型別斷言啟用(缺失回 ErrUnsupported)——介面不隨功能膨脹,新後端也不被迫實作全部能力。native 免 Docker 的代價是沒有容器隔離,以 Job Objects 資源上限、agent 側 OOM/crash 分流回報與孤兒收養補足「行程級」的可管理性;Forge/NeoForge 官方安裝器產出的 run.bat 還得在啟動期橋接成腳本啟動。安全上,Windows junction 是 ModeIrregular 且 EvalSymlinks 不解析,通用的 symlink 檢查全數失效,最後以「逐段 Lstat」為主力把連結穿越擋在每一層路徑組件上。多節點採「本機也走 HTTP」預留擴充,單機情境多付一層序列化成本,但換來遠端節點零改動接入。",
+      "challengesZh": "最核心的取捨是把「可擴充」做成架構而不是口號：核心 RuntimeBackend 介面刻意凍結，備份刪除、映像/容器管理、磁碟用量、檔案管理等可選能力一律以橫切介面表達、各後端自行實作、端點以型別斷言啟用（缺失回 ErrUnsupported）——介面不隨功能膨脹，新後端也不被迫實作全部能力。native 免 Docker 的代價是沒有容器隔離，以 Job Objects 資源上限、agent 側 OOM/crash 分流回報與孤兒收養補足「行程級」的可管理性；Forge/NeoForge 官方安裝器產出的 run.bat 還得在啟動期橋接成腳本啟動。安全上，Windows junction 是 ModeIrregular 且 EvalSymlinks 不解析，通用的 symlink 檢查全數失效，最後以「逐段 Lstat」為主力把連結穿越擋在每一層路徑組件上。多節點採「本機也走 HTTP」預留擴充，單機情境多付一層序列化成本，但換來遠端節點零改動接入。",
       "challengesEn": "The central trade-off was making \"extensible\" an architecture rather than a slogan: the core RuntimeBackend interface is deliberately frozen, and optional capabilities (backup deletion, image/container management, disk usage, file management) are expressed as cross-cutting interfaces implemented per backend and enabled via type assertions (returning ErrUnsupported when absent) — the interface never bloats, and a new backend is never forced to implement everything. Going Docker-free in the native backend costs container isolation, compensated with Job Objects resource caps, agent-side OOM/crash classification, and orphan-process adoption for process-level manageability; Forge/NeoForge's official installers emit run.bat scripts that must be bridged into script-based launches at start time. On security, Windows junctions are ModeIrregular and invisible to EvalSymlinks, defeating generic symlink checks — per-segment Lstat became the main line of defense against link traversal at every path component. Multi-node adopts \"HTTP even on localhost\", paying one serialization layer in the single-machine case in exchange for remote nodes attaching with zero changes.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -449,7 +554,16 @@
     },
     {
       "slug": "usage-monitor",
-      "resumeMarks": {"zh": ["工作列圖示本身就是雙圈量表", "拿不到時才改用本機估算並清楚標示"], "en": ["the tray icon itself is a two-ring gauge", "local estimates are used only when those are unavailable, clearly labelled"]},
+      "resumeMarks": {
+        "zh": [
+          "工作列圖示本身就是雙圈量表",
+          "拿不到時才改用本機估算並清楚標示"
+        ],
+        "en": [
+          "the tray icon itself is a two-ring gauge",
+          "local estimates are used only when those are unavailable, clearly labelled"
+        ]
+      },
       "repoName": "UsageMonitor",
       "periodZh": "2026/7",
       "periodEn": "2026/7",
@@ -457,10 +571,15 @@
       "titleEn": "AI Usage Monitor",
       "cardSummaryZh": "常駐系統匣的 AI CLI 用量監控，提供額度預警與本機估算，資料留在本機。",
       "cardSummaryEn": "A local-first tray monitor for AI CLI usage, with quota alerts and clearly labelled fallback estimates.",
-      "cardTechStack": ["Rust", "Tauri 2", "React", "SQLite"],
-      "oneLinerZh": "常駐 Windows 工作列的 AI 工具用量儀表(Tauri 2:Rust + React)。同時監看 Claude Code 和 Codex 兩套 AI 程式工具的 5 小時/每週額度,工作列圖示本身就是雙圈量表;快用完或用量暴衝時主動通知。優先顯示官方數字,拿不到時才改用本機估算並清楚標示;所有資料只在本機處理。",
+      "cardTechStack": [
+        "Rust",
+        "Tauri 2",
+        "React",
+        "SQLite"
+      ],
+      "oneLinerZh": "常駐 Windows 工作列的 AI 工具用量儀表（Tauri 2:Rust + React）。同時監看 Claude Code 和 Codex 兩套 AI 程式工具的 5 小時/每週額度，工作列圖示本身就是雙圈量表；快用完或用量暴衝時主動通知。優先顯示官方數字，拿不到時才改用本機估算並清楚標示；所有資料只在本機處理。",
       "oneLinerEn": "A Windows tray gauge for AI tool usage (Tauri 2: Rust + React). It tracks both Claude Code's and Codex's 5-hour and weekly quotas, and the tray icon itself is a two-ring gauge; it alerts you when you are running out or usage spikes. Official numbers come first, and local estimates are used only when those are unavailable, clearly labelled; all data stays on your machine.",
-      "descZh": "一個以 Tauri 2 打造、常駐 Windows 系統匣的 AI CLI 用量監控工具(安裝檔約 4.7MB)。訂閱制 AI CLI 的額度藏在 /usage、/status 指令裡,燒完才發現就太遲了——這個工具把 Claude Code 與 Codex CLI 兩家的 5 小時/週視窗用量放進眼角餘光。資料以官方數字優先:Codex 直接解析 session 檔內伺服器端 rate_limits 事件、Claude 走 OAuth 用量端點,都是帳號級準確百分比而非本機猜測;token 過期或 API 限流時自動退回本機統計並明確標示「估算值」,絕不謊報。平常它只是托盤角落一枚由 tiny-skia 動態繪製的雙環圖示(內環 Claude、外環 Codex,≥80% 轉黃、≥95% 轉紅),左鍵點開是三頁籤面板:儀表板(圓環量表、重置倒數、今日 token/成本分項、每家獨立刷新)、歷史(SQLite 落地 90 天,7/30 天用量折線)、設定(人話句子式通知規則、SMTP Email、資料來源、維護工具)。通知規則引擎支援用量門檻、額度回滿與燒速異常(依 usedPercent 斜率預估「將在 N 分鐘內打滿」,抓得住失控的 agent 迴圈)三類規則,同一視窗每條只觸發一次、武裝狀態跨重啟持久化不補發;Email 通道自設 SMTP(STARTTLS/隱式 TLS),內建寄測試信與防風暴閘門(失敗退避+每小時上限)。後端是 Rust:notify 監看兩個資料目錄(2 秒 debounce+60 秒兜底輪詢),Claude 對話紀錄以 offset 增量續讀、message.id 去重、mtime 剪枝,幾百 MB 歷史也不拖慢啟動;官方端點由 HTTP 狀態分類的狀態機把關(401 才是真過期、429 尊重 Retry-After 退避、暫時性失敗沿用最後成功值並標示更新時間),CLI 憑證失效立即提醒重新登入。架構上前端只做呈現,統一資料模型 UsageSnapshot 是唯一的擴充接縫——新增一家 AI CLI 等於實作一個 provider 模組。133 項 Rust 測試涵蓋解析器、掃描剪枝、通知引擎(含武裝持久化與保活判定)、OAuth 狀態分類、Email 閘門、歷史 DB 與托盤繪製,fixture 為自製樣本、測試不打真實網路。100% 本機處理:憑證只讀不寫、token 不落日誌、無任何遙測。",
+      "descZh": "一個以 Tauri 2 打造、常駐 Windows 系統匣的 AI CLI 用量監控工具（安裝檔約 4.7MB）。訂閱制 AI CLI 的額度藏在 /usage、/status 指令裡，燒完才發現就太遲了——這個工具把 Claude Code 與 Codex CLI 兩家的 5 小時/週視窗用量放進眼角餘光。資料以官方數字優先：Codex 直接解析 session 檔內伺服器端 rate_limits 事件、Claude 走 OAuth 用量端點，都是帳號級準確百分比而非本機猜測；token 過期或 API 限流時自動退回本機統計並明確標示「估算值」，絕不謊報。平常它只是托盤角落一枚由 tiny-skia 動態繪製的雙環圖示（內環 Claude、外環 Codex,≥80% 轉黃、≥95% 轉紅），左鍵點開是三頁籤面板：儀表板（圓環量表、重置倒數、今日 token/成本分項、每家獨立刷新）、歷史（SQLite 落地 90 天，7/30 天用量折線）、設定（人話句子式通知規則、SMTP Email、資料來源、維護工具）。通知規則引擎支援用量門檻、額度回滿與燒速異常（依 usedPercent 斜率預估「將在 N 分鐘內打滿」，抓得住失控的 agent 迴圈）三類規則，同一視窗每條只觸發一次、武裝狀態跨重啟持久化不補發；Email 通道自設 SMTP（STARTTLS/隱式 TLS），內建寄測試信與防風暴閘門（失敗退避+每小時上限）。後端是 Rust:notify 監看兩個資料目錄（2 秒 debounce+60 秒兜底輪詢），Claude 對話紀錄以 offset 增量續讀、message.id 去重、mtime 剪枝，幾百 MB 歷史也不拖慢啟動；官方端點由 HTTP 狀態分類的狀態機把關（401 才是真過期、429 尊重 Retry-After 退避、暫時性失敗沿用最後成功值並標示更新時間），CLI 憑證失效立即提醒重新登入。架構上前端只做呈現，統一資料模型 UsageSnapshot 是唯一的擴充接縫——新增一家 AI CLI 等於實作一個 provider 模組。133 項 Rust 測試涵蓋解析器、掃描剪枝、通知引擎（含武裝持久化與保活判定）、OAuth 狀態分類、Email 閘門、歷史 DB 與托盤繪製，fixture 為自製樣本、測試不打真實網路。100% 本機處理：憑證只讀不寫、token 不落日誌、無任何遙測。",
       "descEn": "A Tauri 2 tool that lives in the Windows system tray and monitors AI CLI usage (installer ~4.7MB). Subscription AI CLIs hide their quota behind /usage and /status commands, and by the time you notice it's burned it's too late — this tool keeps both Claude Code's and Codex CLI's 5-hour/weekly window usage in the corner of your eye. Official numbers come first: Codex is parsed from the server-side rate_limits events inside its session files and Claude from the OAuth usage endpoint — account-level accurate percentages, not local guesses; when a token expires or the API rate-limits, it falls back to local stats explicitly labelled as estimates, never fabricating a number. Most of the time it is just a dual-ring tray icon drawn live by tiny-skia (inner ring Claude, outer Codex; amber at ≥80%, red at ≥95%); a left click opens a three-tab panel: dashboard (ring gauges, reset countdowns, today's token/cost breakdown, per-provider refresh), history (a 90-day SQLite time series with 7/30-day trend lines) and settings (plain-sentence notification rules, SMTP email, data sources, maintenance tools). The notification rule engine supports three rule kinds — usage thresholds, window-reset ('quota is back') and burn-rate anomaly (a usedPercent-slope forecast of 'full in N minutes' that catches runaway agent loops); each rule fires once per window, with armed state persisted across restarts so relaunching never re-sends; the email channel takes your own SMTP (STARTTLS or implicit TLS) with a built-in test send and an anti-storm gate (failure backoff + hourly cap). The backend is Rust: notify watches both data directories (2-second debounce + 60-second fallback polling); Claude transcripts are resumed incrementally by offset with message.id dedup and mtime pruning, so hundreds of MB of history never slow startup; the official endpoint sits behind an HTTP-status-classified state machine (only 401 means truly expired, 429 honours Retry-After backoff, transient failures keep the last good value with an 'updated N min ago' label), and a failed CLI credential triggers an immediate re-login reminder. Architecturally the frontend is presentation-only and the unified UsageSnapshot model is the single extension seam — supporting another AI CLI means implementing one provider module. 133 Rust tests cover the parsers, scan pruning, the notification engine (including armed-state persistence and keep-alive), OAuth status classification, the email gate, the history DB and tray drawing, on self-made fixtures with no real network calls. Processing is 100% local: credentials are read-only, tokens never reach logs, zero telemetry.",
       "techStack": [
         "Rust",
@@ -477,23 +596,23 @@
       "cover": "/covers/usage-monitor.webp",
       "highlights": [
         {
-          "zh": "「寧可標示估算,也不顯示錯的數字」:Codex 讀取它自己紀錄檔裡的官方額度資料、Claude 呼叫官方用量查詢,都是帳號層級的準確百分比;查詢失敗時依錯誤類型處理(憑證過期、被限流、暫時失敗各不相同),暫時失敗就沿用上次的數字並標示「更新於 N 分前」,真的拿不到才改用本機估算並標明「估算值」。",
+          "zh": "「寧可標示估算，也不顯示錯的數字」：Codex 讀取它自己紀錄檔裡的官方額度資料、Claude 呼叫官方用量查詢，都是帳號層級的準確百分比；查詢失敗時依錯誤類型處理（憑證過期、被限流、暫時失敗各不相同），暫時失敗就沿用上次的數字並標示「更新於 N 分前」，真的拿不到才改用本機估算並標明「估算值」。",
           "en": "Label an estimate rather than show a wrong number: Codex's official quota data is read from its own log files and Claude's from the official usage endpoint, both exact account-level percentages; failures are handled by type (expired credentials, rate limiting, temporary errors), a temporary failure keeps the last value labelled 'updated N min ago', and only a real failure falls back to a local estimate marked as such."
         },
         {
-          "zh": "幾百 MB 的歷史紀錄也不拖慢啟動:監看資料夾變化,只重讀檔案新增的部分,並自動去除重複;設定改了立即生效,不用重開程式。",
+          "zh": "幾百 MB 的歷史紀錄也不拖慢啟動：監看資料夾變化，只重讀檔案新增的部分，並自動去除重複；設定改了立即生效，不用重開程式。",
           "en": "Hundreds of MB of history don't slow startup: it watches the data folders and re-reads only what's new in each file, removing duplicates; settings changes take effect immediately without a restart."
         },
         {
-          "zh": "三種通知規則:用量到門檻、額度恢復、用量暴衝(依用量上升速度預估「N 分鐘內會用完」,可抓到失控的 AI 自動迴圈),可用 Windows 通知或 Email 發送;同一週期每條規則只通知一次,重開程式也不會重複寄,Email 失敗後會暫緩寄送,並有每小時上限。",
+          "zh": "三種通知規則：用量到門檻、額度恢復、用量暴衝（依用量上升速度預估「N 分鐘內會用完」，可抓到失控的 AI 自動迴圈），可用 Windows 通知或 Email 發送；同一週期每條規則只通知一次，重開程式也不會重複寄，Email 失敗後會暫緩寄送，並有每小時上限。",
           "en": "Three notification rules: hitting a usage threshold, quota reset, and usage spikes (forecasting 'full in N minutes' from how fast usage climbs, which catches runaway AI loops), sent by Windows notification or email; each rule fires once per period, restarting the app never re-sends, and email backs off after failures and has an hourly cap."
         },
         {
-          "zh": "托盤即儀表+隱私與品質:tiny-skia 動態繪製雙環托盤圖示(內環 Claude、外環 Codex,≥80% 轉黃、≥95% 轉紅,量化去重、必要時才重繪);SQLite 落地 90 天用量時間序列,供 7/30 天折線;100% 本機處理——憑證只讀不寫、token 不落日誌、無任何遙測;133 項 Rust 測試涵蓋解析器、掃描剪枝、通知引擎(含武裝持久化與保活判定)、OAuth 狀態分類、Email 閘門、歷史 DB 與托盤繪製,fixture 自製、不打真實網路。",
+          "zh": "托盤即儀表+隱私與品質：tiny-skia 動態繪製雙環托盤圖示（內環 Claude、外環 Codex,≥80% 轉黃、≥95% 轉紅，量化去重、必要時才重繪）；SQLite 落地 90 天用量時間序列，供 7/30 天折線；100% 本機處理——憑證只讀不寫、token 不落日誌、無任何遙測；133 項 Rust 測試涵蓋解析器、掃描剪枝、通知引擎（含武裝持久化與保活判定）、OAuth 狀態分類、Email 閘門、歷史 DB 與托盤繪製，fixture 自製、不打真實網路。",
           "en": "The tray icon is the dashboard, with privacy and quality built in: tiny-skia draws a dual-ring tray icon live (inner ring Claude, outer Codex; amber at ≥80%, red at ≥95%; quantised dedup so it only redraws when needed); usage snapshots land in SQLite as a 90-day time series behind 7/30-day trend charts; processing is 100% local — credentials are read-only, tokens never reach logs, zero telemetry; 133 Rust tests cover the parsers, scan pruning, the notification engine (including armed-state persistence and keep-alive), OAuth status classification, the email gate, the history DB and tray drawing, on self-made fixtures with no real network calls."
         }
       ],
-      "challengesZh": "最大的挑戰是「依賴一個非官方端點,卻要給出可信的數字」:Claude 的官方用量百分比來自未文件化的 OAuth 端點,限流極嚴(實測懲罰窗可達 1 小時)且隨時可能改版。因此把所有失敗收進一個以 HTTP 狀態分類的狀態機——401 才是真過期、429 尊重 Retry-After 退避、5xx/網路錯誤沿用最後成功值並標示「更新於 N 分前」、端點改版時顯示明確訊息並自動退回本機估算——原則是寧可標示「估算值」也絕不謊報。第二個取捨在通知的「可靠但不騷擾」:門檻通知同一視窗只該響一次,但 app 重啟不能補發、視窗重置後又要重新武裝,最後把武裝狀態持久化並以 resets_at 為重武裝邊界,引擎核心做成純函式以便測試窮舉;Email 通道再加防風暴閘門,避免規則設錯時轟炸信箱。另一個實際踩到的坑是桌面版 Claude Code 的憑證存在自己的加密儲存區、不會刷新 credentials.json,只用桌面版會讓 token 無感過期退回估算模式——為此做了 token 保活提醒:憑證失效立即通知,接近過期且官方端點久未成功時提前預警。",
+      "challengesZh": "最大的挑戰是「依賴一個非官方端點，卻要給出可信的數字」：Claude 的官方用量百分比來自未文件化的 OAuth 端點，限流極嚴（實測懲罰窗可達 1 小時）且隨時可能改版。因此把所有失敗收進一個以 HTTP 狀態分類的狀態機——401 才是真過期、429 尊重 Retry-After 退避、5xx/網路錯誤沿用最後成功值並標示「更新於 N 分前」、端點改版時顯示明確訊息並自動退回本機估算——原則是寧可標示「估算值」也絕不謊報。第二個取捨在通知的「可靠但不騷擾」：門檻通知同一視窗只該響一次，但 app 重啟不能補發、視窗重置後又要重新武裝，最後把武裝狀態持久化並以 resets_at 為重武裝邊界，引擎核心做成純函式以便測試窮舉；Email 通道再加防風暴閘門，避免規則設錯時轟炸信箱。另一個實際踩到的坑是桌面版 Claude Code 的憑證存在自己的加密儲存區、不會刷新 credentials.json，只用桌面版會讓 token 無感過期退回估算模式——為此做了 token 保活提醒：憑證失效立即通知，接近過期且官方端點久未成功時提前預警。",
       "challengesEn": "The hardest problem was depending on an unofficial endpoint while still showing numbers you can trust: Claude's official usage percentages come from an undocumented OAuth endpoint that is aggressively rate-limited (penalty windows of up to an hour in practice) and could change shape at any time. Every failure therefore funnels into an HTTP-status-classified state machine — only 401 means truly expired, 429 honours Retry-After backoff, 5xx/network errors keep the last good value labelled 'updated N min ago', and a reshaped endpoint shows an explicit message and falls back to local estimates — on the principle that a number marked 'estimate' beats a fabricated one. The second trade-off was making notifications reliable but not noisy: a threshold should fire once per window, yet an app restart must not re-send and a window reset must re-arm it — solved by persisting armed state keyed on resets_at, with the engine core kept as pure functions so the cases can be tested exhaustively; the email channel adds an anti-storm gate so a misconfigured rule cannot flood an inbox. One pitfall actually hit along the way: the Claude Code desktop app keeps credentials in its own encrypted store and never refreshes credentials.json, so desktop-only usage silently expires the token into estimate mode — hence the token keep-alive reminders: an immediate alert on credential failure, and an early warning when expiry nears while the official endpoint has not succeeded for a while.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -502,7 +621,16 @@
     },
     {
       "slug": "mcpglass",
-      "resumeMarks": {"zh": ["抓出工具說明被偷改或密碼金鑰外洩", "自身出錯時一律放行、絕不卡住使用者"], "en": ["catches tool descriptions being secretly altered or secrets leaking out", "If it fails itself, traffic still passes through untouched"]},
+      "resumeMarks": {
+        "zh": [
+          "抓出工具說明被偷改或密碼金鑰外洩",
+          "自身出錯時一律放行、絕不卡住使用者"
+        ],
+        "en": [
+          "catches tool descriptions being secretly altered or secrets leaking out",
+          "If it fails itself, traffic still passes through untouched"
+        ]
+      },
       "repoName": "Mcpglass",
       "periodZh": "2026/7",
       "periodEn": "2026/7",
@@ -510,10 +638,15 @@
       "titleEn": "mcpglass — MCP traffic observability & security proxy",
       "cardSummaryZh": "本機 MCP 流量觀測與安全代理，支援請求錄製、重放、工具變更與密鑰外洩偵測。",
       "cardSummaryEn": "A local MCP observability and security proxy for recording, replay, tool-change detection and secret-leak detection.",
-      "cardTechStack": ["Rust", "Tokio", "axum", "SQLite"],
-      "oneLinerZh": "給 AI 工具用的「流量監視器＋防火牆」(開源,Rust 單一執行檔)。它夾在 AI 程式助手(如 Claude Code、Cursor)和它呼叫的外部工具(MCP server)之間,記錄每一次往來,抓出工具說明被偷改或密碼金鑰外洩,也能重播請求、模擬故障。自身出錯時一律放行、絕不卡住使用者;所有資料只存在本機。",
+      "cardTechStack": [
+        "Rust",
+        "Tokio",
+        "axum",
+        "SQLite"
+      ],
+      "oneLinerZh": "給 AI 工具用的「流量監視器＋防火牆」（開源，Rust 單一執行檔）。它夾在 AI 程式助手（如 Claude Code、Cursor）和它呼叫的外部工具（MCP server）之間，記錄每一次往來，抓出工具說明被偷改或密碼金鑰外洩，也能重播請求、模擬故障。自身出錯時一律放行、絕不卡住使用者；所有資料只存在本機。",
       "oneLinerEn": "A traffic monitor and firewall for AI tools (open source, a single Rust binary). It sits between an AI coding assistant (such as Claude Code or Cursor) and the external tools it calls (MCP servers), records every exchange, catches tool descriptions being secretly altered or secrets leaking out, and can replay requests or simulate failures. If it fails itself, traffic still passes through untouched; all data stays on the local machine.",
-      "descZh": "開源(Apache-2.0)的 MCP(Model Context Protocol)觀測與安全代理。動機:官方 MCP Inspector 是旁路測試工具,看不到真實 client↔server 對話;MCP server 可以在你核准後偷改工具描述(rug-pull);而每個 server 的工具 schema 吃掉多少 context window 無人知曉。mcpglass attach 一鍵改寫 Claude Code/Claude Desktop/Cursor 的設定檔(原子寫入+時間戳備份+detach 可還原),stdio server 包進 wrap 透明代理、url server 改指本機 gateway;兩種 transport(stdio 與 Streamable HTTP,對齊 spec 2025-06-18,SSE 逐 chunk 直通並旁路切分記錄)共用同一條 tap→SQLite→dashboard 管線。儀表板是 axum + rust-embed 內嵌的 React:session 時間軸、payload 檢視器、per-method latency,與 Security/Context/Inject 三個專屬分頁。安全層預設 monitor 只觀察告警,enforce 為 opt-in 且以協定內 -32001 合法拒絕、絕不粗暴斷線:tool 指紋(自實作 canonical-JSON SHA-256,以 server 啟動指令為跨 session 身分)抓 rug-pull 與 A→B→A 震盪,secret 偵測內建 AWS/GitHub/OpenAI/Anthropic 等 pattern 並支援自訂 regex。除錯工具箱:context bloat 估算(fat tool 排名與裁剪建議)、帶外 replay(重 spawn server/重 initialize 新 session,絕不落庫)、故障注入(delay/error/drop/truncate,可設機率與觸發上限,用於測試 client/server 韌性)。207 項 Rust 測試(含 bytes 完全一致的 passthrough 整合測試)、clippy -D warnings、Ubuntu+Windows 雙 OS CI;並誠實揭露:SQLite 存原始流量全文(含流經的密鑰)——這是流量記錄器的本質,資料不出本機,遮罩只做在稽核視圖。",
+      "descZh": "開源（Apache-2.0）的 MCP（Model Context Protocol）觀測與安全代理。動機：官方 MCP Inspector 是旁路測試工具，看不到真實 client↔server 對話；MCP server 可以在你核准後偷改工具描述（rug-pull）；而每個 server 的工具 schema 吃掉多少 context window 無人知曉。mcpglass attach 一鍵改寫 Claude Code/Claude Desktop/Cursor 的設定檔（原子寫入+時間戳備份+detach 可還原），stdio server 包進 wrap 透明代理、url server 改指本機 gateway；兩種 transport（stdio 與 Streamable HTTP，對齊 spec 2025-06-18,SSE 逐 chunk 直通並旁路切分記錄）共用同一條 tap→SQLite→dashboard 管線。儀表板是 axum + rust-embed 內嵌的 React:session 時間軸、payload 檢視器、per-method latency，與 Security/Context/Inject 三個專屬分頁。安全層預設 monitor 只觀察告警，enforce 為 opt-in 且以協定內 -32001 合法拒絕、絕不粗暴斷線：tool 指紋（自實作 canonical-JSON SHA-256，以 server 啟動指令為跨 session 身分）抓 rug-pull 與 A→B→A 震盪，secret 偵測內建 AWS/GitHub/OpenAI/Anthropic 等 pattern 並支援自訂 regex。除錯工具箱：context bloat 估算（fat tool 排名與裁剪建議）、帶外 replay（重 spawn server/重 initialize 新 session，絕不落庫）、故障注入（delay/error/drop/truncate，可設機率與觸發上限，用於測試 client/server 韌性）。207 項 Rust 測試（含 bytes 完全一致的 passthrough 整合測試）、clippy -D warnings、Ubuntu+Windows 雙 OS CI；並誠實揭露：SQLite 存原始流量全文（含流經的密鑰）——這是流量記錄器的本質，資料不出本機，遮罩只做在稽核視圖。",
       "descEn": "An open-source (Apache-2.0) observability and security proxy for MCP (Model Context Protocol). The itch: the official MCP Inspector is a side-channel test harness that can't see the real client-server conversation; an MCP server can silently rewrite a tool description after you approved it (a rug-pull); and nobody knows how much context window each server's tool schemas eat. mcpglass attach rewrites Claude Code / Claude Desktop / Cursor configs in one command (atomic writes, timestamped backups, detach restores): stdio servers get wrapped by a transparent proxy, url servers get repointed at a local gateway; both transports (stdio and Streamable HTTP per spec 2025-06-18, with SSE streamed through chunk-by-chunk and split for recording on the side) share one tap → SQLite → dashboard pipeline. The dashboard is an axum server with a rust-embed'ed React frontend: session timelines, a payload inspector, per-method latency, and dedicated Security / Context / Inject tabs. The security layer defaults to monitor (observe and flag only); enforce is opt-in and refuses calls with a legal in-protocol -32001 JSON-RPC error instead of severing the connection: tool fingerprints (hand-rolled canonical-JSON SHA-256, keyed to the server's launch command as its cross-session identity) catch rug-pulls including A-B-A oscillations, and secret detection ships AWS/GitHub/OpenAI/Anthropic patterns plus custom regexes. The debugging toolbox adds context-bloat estimation (fattest-tool ranking and trim hints), out-of-band replay (re-spawns the server or re-initializes a fresh HTTP session; never recorded), and fault injection (delay/error/drop/truncate with probabilities and trigger caps) for resilience testing. 207 Rust tests (including a byte-exact passthrough integration test), clippy -D warnings, and Ubuntu+Windows CI; with honest disclosure: the SQLite file stores full raw traffic verbatim (secrets included) — that is the nature of a traffic recorder, the data never leaves the machine, and masking applies to the audit view only.",
       "techStack": [
         "Rust",
@@ -529,23 +662,23 @@
       "cover": "/covers/mcpglass.webp",
       "highlights": [
         {
-          "zh": "「自己壞掉也不擋路」的設計:代理程式內部任何錯誤(解析失敗、資料庫寫入失敗等)都不能阻斷或拖慢正常通訊;回應一律先轉送、再在背景記錄,記錄管道滿了就捨棄記錄而不是讓通訊等待。這條底線由「通過代理前後位元組完全相同」的整合測試把關。",
+          "zh": "「自己壞掉也不擋路」的設計：代理程式內部任何錯誤（解析失敗、資料庫寫入失敗等）都不能阻斷或拖慢正常通訊；回應一律先轉送、再在背景記錄，記錄管道滿了就捨棄記錄而不是讓通訊等待。這條底線由「通過代理前後位元組完全相同」的整合測試把關。",
           "en": "Built to never get in the way: no internal error (a parse failure, a database write failure, ...) may block or slow normal traffic; responses are forwarded first and recorded in the background, and if the recording queue is full, records are dropped rather than making traffic wait. An integration test checks that bytes pass through exactly unchanged."
         },
         {
-          "zh": "防範供應鏈攻擊:替每個外部工具的說明內容算出指紋,工具在你核准後被偷偷改寫就會被抓到;內建八種常見密碼金鑰格式的外洩偵測。預設只監看不阻擋,開啟阻擋模式時回傳正規的錯誤訊息,而不是直接斷線。",
+          "zh": "防範供應鏈攻擊：替每個外部工具的說明內容算出指紋，工具在你核准後被偷偷改寫就會被抓到；內建八種常見密碼金鑰格式的外洩偵測。預設只監看不阻擋，開啟阻擋模式時回傳正規的錯誤訊息，而不是直接斷線。",
           "en": "Supply-chain protection: each tool's description is fingerprinted, so a tool that is quietly rewritten after you approved it gets caught; eight common secret formats are checked for leaks. By default it only watches; in blocking mode it returns a proper protocol error instead of cutting the connection."
         },
         {
-          "zh": "支援兩種連線方式(本機 stdio 與 HTTP),共用同一套記錄與指紋流程;HTTP 模式只接受本機來源,防止惡意網頁攻擊本機服務。一個指令就能幫三種 AI 工具改好設定檔,改之前自動備份,也能完整還原。",
+          "zh": "支援兩種連線方式（本機 stdio 與 HTTP），共用同一套記錄與指紋流程；HTTP 模式只接受本機來源，防止惡意網頁攻擊本機服務。一個指令就能幫三種 AI 工具改好設定檔，改之前自動備份，也能完整還原。",
           "en": "Supports both connection types (local stdio and HTTP) through one shared recording and fingerprinting pipeline; HTTP mode accepts local origins only, blocking malicious web pages from attacking local services. One command rewrites the config of three AI tools, with automatic backups and exact restore."
         },
         {
-          "zh": "從觀測到干預的完整除錯工具箱:context bloat 分析估算每個 server 的工具 schema 吃掉多少 token(fat tool 排名+裁剪建議,誠實標示為啟發式估算);帶外 replay 重放任一歷史請求(重 spawn/重 initialize,唯讀開庫、絕不落庫);故障注入以 TOML 規則對活流量模擬 delay/error/drop/truncate(機率+觸發上限),注入層自身仍 fail-open;三者都有對應的儀表板分頁,demo 與 README GIF 皆由 repo 內腳本全自動重現。",
+          "zh": "從觀測到干預的完整除錯工具箱：context bloat 分析估算每個 server 的工具 schema 吃掉多少 token（fat tool 排名+裁剪建議，誠實標示為啟發式估算）；帶外 replay 重放任一歷史請求（重 spawn/重 initialize，唯讀開庫、絕不落庫）；故障注入以 TOML 規則對活流量模擬 delay/error/drop/truncate（機率+觸發上限），注入層自身仍 fail-open；三者都有對應的儀表板分頁，demo 與 README GIF 皆由 repo 內腳本全自動重現。",
           "en": "A full observe-to-intervene debugging toolbox: context-bloat analysis estimates what each server's tool schemas cost in tokens (fattest-tool ranking plus trim hints, honestly labelled as a heuristic); out-of-band replay re-sends any recorded request (re-spawn / re-initialize, read-only DB access, never recorded); fault injection simulates delay/error/drop/truncate on live traffic via TOML rules (probabilities plus trigger caps) with the injection machinery itself still failing open — each with its own dashboard tab, and both the demo and the README GIF are fully script-reproducible from the repo."
         }
       ],
-      "challengesZh": "核心矛盾是「要攔截又絕不能擋路」:安全層需要在 wire 上做決策,fail-open 鐵律卻要求代理故障零影響。解法是嚴格分向——c2s 走同步純函式決策(panic 由 catch_unwind 保底放行),s2c 維持純旁路 tap 只告警不阻擋;enforce 的拒絕做成協定內合法的 -32001 錯誤而非斷線,fail-open 只留三個明確例外(啟動期設定載入失敗、enforce 明確命中、使用者要求的故障注入)。第二個坑是指紋穩定性:Cargo workspace 的 feature 統一會讓 serde_json 的 preserve_order 悄悄開啟,同一份工具定義序列化出不同 key 順序、指紋直接失穩,於是自己實作 canonical JSON(遞迴 key 排序)再雜湊,不信任序列化器的預設行為。第三是誠實的代價:流量記錄器天生要存原始明文(含密鑰),與其假裝遮罩得掉,不如在 README/SECURITY.md 大聲揭露「資料不出本機、但 sessions.db 請當機密檔案對待」,遮罩只承諾在稽核視圖。開發流程本身也是實驗:全程以多代理 pipeline(規劃→分層派工→Opus+Codex 雙重審查→逐條裁決)推進,連 CI 的 Linux 限定測試 port 競態,都是靠把 free_port 先占先放改成 --port 0 由 OS 配號+解析啟動 banner 才根治。",
+      "challengesZh": "核心矛盾是「要攔截又絕不能擋路」：安全層需要在 wire 上做決策，fail-open 鐵律卻要求代理故障零影響。解法是嚴格分向——c2s 走同步純函式決策（panic 由 catch_unwind 保底放行），s2c 維持純旁路 tap 只告警不阻擋；enforce 的拒絕做成協定內合法的 -32001 錯誤而非斷線，fail-open 只留三個明確例外（啟動期設定載入失敗、enforce 明確命中、使用者要求的故障注入）。第二個坑是指紋穩定性：Cargo workspace 的 feature 統一會讓 serde_json 的 preserve_order 悄悄開啟，同一份工具定義序列化出不同 key 順序、指紋直接失穩，於是自己實作 canonical JSON（遞迴 key 排序）再雜湊，不信任序列化器的預設行為。第三是誠實的代價：流量記錄器天生要存原始明文（含密鑰），與其假裝遮罩得掉，不如在 README/SECURITY.md 大聲揭露「資料不出本機、但 sessions.db 請當機密檔案對待」，遮罩只承諾在稽核視圖。開發流程本身也是實驗：全程以多代理 pipeline（規劃→分層派工→Opus+Codex 雙重審查→逐條裁決）推進，連 CI 的 Linux 限定測試 port 競態，都是靠把 free_port 先占先放改成 --port 0 由 OS 配號+解析啟動 banner 才根治。",
       "challengesEn": "The core contradiction: intercept without ever standing in the way. The security layer must decide on the wire, yet the fail-open iron law demands zero impact from proxy failures. The answer is strict directionality — client-to-server runs a synchronous pure-function decision (panics caught and forwarded via catch_unwind), server-to-client stays a pure side-tap that alerts but never blocks; an enforce refusal is a legal in-protocol -32001 error rather than a severed connection, and fail-open keeps exactly three deliberate exceptions (config load failure at startup, an explicit enforce hit, and user-requested fault injection). The second pit was fingerprint stability: Cargo workspace feature unification silently enables serde_json's preserve_order, so the same tool definition can serialize with different key orders and destabilize every fingerprint — hence a hand-rolled canonical JSON (recursive key sort) before hashing, trusting no serializer defaults. Third, the price of honesty: a traffic recorder inherently stores raw plaintext (secrets included), so instead of pretending to mask it, the README and SECURITY.md disclose loudly that data never leaves the machine but sessions.db must be treated as sensitive, with masking promised only in the audit view. The development process was itself an experiment — a multi-agent pipeline (plan → tiered delegation → dual Opus+Codex review → per-finding adjudication) end to end; even the Linux-only CI port race in the gateway tests was only truly fixed by replacing bind-and-release free_port with --port 0 OS assignment plus parsing the startup banner.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -554,7 +687,16 @@
     },
     {
       "slug": "smart-pedestrian-navigation",
-      "resumeMarks": {"zh": ["找出前方能走的路面", "看到路邊有人招手會發出停車提示"], "en": ["find the drivable road ahead", "gives a stop alert when someone waves from the roadside"]},
+      "resumeMarks": {
+        "zh": [
+          "找出前方能走的路面",
+          "看到路邊有人招手會發出停車提示"
+        ],
+        "en": [
+          "find the drivable road ahead",
+          "gives a stop alert when someone waves from the roadside"
+        ]
+      },
       "repoName": "Smart-Pedestrian-Navigation-via-Scene-Analysis-and-Traffic-Light-Detection",
       "kindZh": "大學專題",
       "kindEn": "Undergrad capstone",
@@ -571,9 +713,9 @@
         "MediaPipe",
         "Android (Java)"
       ],
-      "oneLinerZh": "大學專題:用 ROS 2 小車扮演車輛、手機負責導航。小車用影像辨識找出前方能走的路面,看到路邊有人招手會發出停車提示,並把導航的轉彎方向、距離和路名直接疊在畫面上。",
+      "oneLinerZh": "大學專題：用 ROS 2 小車扮演車輛、手機負責導航。小車用影像辨識找出前方能走的路面，看到路邊有人招手會發出停車提示，並把導航的轉彎方向、距離和路名直接疊在畫面上。",
       "oneLinerEn": "Capstone project: a ROS 2 rover plays the car and a phone handles navigation. The rover uses image recognition to find the drivable road ahead, gives a stop alert when someone waves from the roadside, and overlays the turn direction, distance and road name on the camera view.",
-      "descZh": "畢業專題。情境是用一台 ROS 2 小車模擬車輛,人跟在小車後面當作坐在車上,手機上的導航 App 負責提供大方向。系統把三條獨立的技術線以檔案與 Socket 鬆耦合串成原型管線:以 FC-DenseNet103 在 TensorFlow 1.x 上做街景語意分割,以 MediaPipe 做手勢辨識,並透過 Java NIO Socket 從 Android 導航 App(改自 FancyNavi / HERE SDK)接收路線資訊。主程式逐幀擷取小車鏡頭的畫面,跑完分割推論後以 BFS 連通域分析判斷前方可行駛的區域,並把導航的距離、轉向角、路名與箭頭疊加回畫面;偵測到路邊有人招手(Stop 手勢)時視為停車信號,並搭配語音提示。整體偏研究與概念驗證,模型訓練與資料前處理皆可重現。",
+      "descZh": "畢業專題。情境是用一台 ROS 2 小車模擬車輛，人跟在小車後面當作坐在車上，手機上的導航 App 負責提供大方向。系統把三條獨立的技術線以檔案與 Socket 鬆耦合串成原型管線：以 FC-DenseNet103 在 TensorFlow 1.x 上做街景語意分割，以 MediaPipe 做手勢辨識，並透過 Java NIO Socket 從 Android 導航 App（改自 FancyNavi / HERE SDK）接收路線資訊。主程式逐幀擷取小車鏡頭的畫面，跑完分割推論後以 BFS 連通域分析判斷前方可行駛的區域，並把導航的距離、轉向角、路名與箭頭疊加回畫面；偵測到路邊有人招手（Stop 手勢）時視為停車信號，並搭配語音提示。整體偏研究與概念驗證，模型訓練與資料前處理皆可重現。",
       "descEn": "A university capstone. The scenario: a ROS 2 rover stands in for a car, a person follows behind as if riding in it, and a navigation app on a phone supplies the overall route. The system stitches three independent technology tracks into a prototype pipeline, loosely coupled through files and a socket: street-scene semantic segmentation with FC-DenseNet103 on TensorFlow 1.x, hand-gesture recognition with MediaPipe, and route data received from an Android navigation app (adapted from FancyNavi / HERE SDK) over a Java NIO socket. The main loop grabs frames from the rover's camera, runs segmentation inference, uses a BFS connected-component analysis to find the drivable area ahead, and overlays the navigation distance, turn angle, road name and a direction arrow back onto the frame; when someone at the roadside waves (a 'Stop' gesture), it is treated as a stop signal and accompanied by a voice alert. It is a research / proof-of-concept build with reproducible model training and dataset preprocessing.",
       "techStack": [
         "Python",
@@ -594,23 +736,23 @@
       "cover": "/covers/smart-pedestrian-navigation.webp",
       "highlights": [
         {
-          "zh": "訓練街景辨識模型(FC-DenseNet103):把 CamVid 和 BDD100K 兩套公開資料 1:1 混合,只留兩邊都有的類別(剛好就是導航需要的),並寫了小工具把兩套資料的標註顏色統一。",
+          "zh": "訓練街景辨識模型（FC-DenseNet103）：把 CamVid 和 BDD100K 兩套公開資料 1:1 混合，只留兩邊都有的類別（剛好就是導航需要的），並寫了小工具把兩套資料的標註顏色統一。",
           "en": "Trained a street-scene segmentation model (FC-DenseNet103) on a 1:1 mix of the public CamVid and BDD100K datasets, keeping only the classes both share (exactly the ones navigation needs), plus a small tool that unifies the two datasets' label colors."
         },
         {
-          "zh": "從辨識結果算出路面區塊的位置與大小,判斷小車前方哪裡能走;再把手機導航的距離、轉向、路名和箭頭即時畫回畫面,讓結果一眼看得懂,而不只是一張黑白遮罩。",
+          "zh": "從辨識結果算出路面區塊的位置與大小，判斷小車前方哪裡能走；再把手機導航的距離、轉向、路名和箭頭即時畫回畫面，讓結果一眼看得懂，而不只是一張黑白遮罩。",
           "en": "Computed the position and size of road regions from the segmentation result to decide where the rover can drive, then drew the phone's distance, turn, road name and an arrow back onto the live view, readable at a glance instead of a bare black-and-white mask."
         },
         {
-          "zh": "用 MediaPipe 偵測手部關鍵點,辨識路邊有人招手的「停」手勢;連續偵測到才視為停車信號,並用語音提示。",
+          "zh": "用 MediaPipe 偵測手部關鍵點，辨識路邊有人招手的「停」手勢；連續偵測到才視為停車信號，並用語音提示。",
           "en": "Used MediaPipe hand keypoints to recognize a roadside 'stop' wave; only sustained detection counts as a stop signal, announced by a voice prompt."
         },
         {
-          "zh": "兩台裝置的串接:手機導航 App(改自開源的 FancyNavi)把路線傳給小車,傳輸用自己寫的 Java 非阻塞 Socket 伺服器;接收端等收到完整一行才解讀,避免中文路名被切成兩半而變亂碼。",
+          "zh": "兩台裝置的串接：手機導航 App（改自開源的 FancyNavi）把路線傳給小車，傳輸用自己寫的 Java 非阻塞 Socket 伺服器；接收端等收到完整一行才解讀，避免中文路名被切成兩半而變亂碼。",
           "en": "Connected the two devices: the phone's navigation app (adapted from open-source FancyNavi) sends the route to the rover through a hand-written non-blocking Java socket server; the receiver only decodes complete lines, so Chinese road names are never cut in half and garbled."
         }
       ],
-      "challengesZh": "最大的取捨是把三套來源各異的開源元件(語意分割套件、Android 導航 App、MediaPipe 手勢專案)整合成單一即時迴圈,且要在 TensorFlow 1.x 的舊式 session/placeholder API 下維持可用的幀率——做法是每隔固定幀數才送一次分割推論。可行駛區域的判斷沒有額外標註,而是用像素級 BFS 連通域分析在分割輸出上即時計算,簡單但對分割品質與雜訊敏感。跨裝置通訊的難點在介面:TCP 是位元組串流,一則訊息可能被切成兩段,中文路名被切半就會解碼失敗,所以接收端改用 Java NIO 自己切幀,只解碼完整的一行。需要誠實說明的限制:標題雖含「燈號辨識」,但整合後的執行管線中燈號分類只以註解預留、尚未接上,實際完成的是「可行駛區域判斷 + 招手停車信號與語音提示」;系統是 ROS 2 小車加 Android 的研究原型,綁定 TF1.x 與本機鏡頭及 socket,無法直接在瀏覽器執行。",
+      "challengesZh": "最大的取捨是把三套來源各異的開源元件（語意分割套件、Android 導航 App、MediaPipe 手勢專案）整合成單一即時迴圈，且要在 TensorFlow 1.x 的舊式 session/placeholder API 下維持可用的幀率——做法是每隔固定幀數才送一次分割推論。可行駛區域的判斷沒有額外標註，而是用像素級 BFS 連通域分析在分割輸出上即時計算，簡單但對分割品質與雜訊敏感。跨裝置通訊的難點在介面：TCP 是位元組串流，一則訊息可能被切成兩段，中文路名被切半就會解碼失敗，所以接收端改用 Java NIO 自己切幀，只解碼完整的一行。需要誠實說明的限制：標題雖含「燈號辨識」，但整合後的執行管線中燈號分類只以註解預留、尚未接上，實際完成的是「可行駛區域判斷 + 招手停車信號與語音提示」；系統是 ROS 2 小車加 Android 的研究原型，綁定 TF1.x 與本機鏡頭及 socket，無法直接在瀏覽器執行。",
       "challengesEn": "The core trade-off was fusing three differently-sourced open-source components (a segmentation suite, an Android navigation app and a MediaPipe gesture project) into one real-time loop while keeping a usable frame rate under TensorFlow 1.x's legacy session/placeholder API — handled by running segmentation only every N frames. The drivable-area decision uses no extra labels; it is computed on the fly from the segmentation output with a pixel-level BFS connected-component analysis, which is simple but sensitive to mask quality and noise. The hard part of cross-device messaging was the interface: TCP is a byte stream, so a message can arrive in two pieces and a Chinese road name split in half fails to decode — the receiver therefore frames messages itself in Java NIO and only decodes complete lines. An honest limitation: despite 'traffic-light detection' in the title, traffic-light classification is only stubbed (left as a comment) in the integrated runtime and not wired in — what was actually built is the drivable-area check plus the roadside-wave stop signal with a voice alert. It is a ROS 2 rover + Android research prototype bound to TF1.x and a local camera and socket, so it cannot run in a browser.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -624,10 +766,15 @@
       "titleEn": "Discord Guild Keeper Bot",
       "cardSummaryZh": "Discord 公會管家已完成生命週期、健康檢查與非同步資料層，訂閱與 AI 功能開發中。",
       "cardSummaryEn": "Discord bot lifecycle, health checks and async data infrastructure; subscriptions and AI features remain in development.",
-      "cardTechStack": ["Python", "discord.py", "FastAPI", "SQLAlchemy"],
-      "oneLinerZh": "規格驅動開發的私人公會 Discord 管家 Bot,已交付 M0 骨架與 M1 基礎設施(生命週期協調、健康檢查端點、async DB、容器化與 CI);動畫/票券訂閱、Gemini 問答與頻道摘要仍在開發中。",
+      "cardTechStack": [
+        "Python",
+        "discord.py",
+        "FastAPI",
+        "SQLAlchemy"
+      ],
+      "oneLinerZh": "規格驅動開發的私人公會 Discord 管家 Bot，已交付 M0 骨架與 M1 基礎設施（生命週期協調、健康檢查端點、async DB、容器化與 CI）；動畫/票券訂閱、Gemini 問答與頻道摘要仍在開發中。",
       "oneLinerEn": "A spec-driven private-guild Discord butler bot with the M0 skeleton and M1 infrastructure delivered (lifecycle orchestration, health endpoints, async DB, containerization and CI); anime/ticket subscriptions, Gemini Q&A, and channel summaries are still under development.",
-      "descZh": "服務小型朋友群組的多功能 Discord 管家 Bot,以 Python 3.12 async 為核心,在單一專案內收斂 Backend / DB / Cache / Scheduler / Crawler / LLM / Container / CI/CD 的技術廣度。專案以一份權威工程規格書(PROJECT_SPEC.md)驅動,明訂 milestone 順序與每階段的 Definition of Done。目前已完成 M0 骨架與 M1 核心:discord.py 2.x 生命週期管理與 guild-scoped slash command 同步、FastAPI 健康檢查端點(/healthz、/readyz、/version)、SQLAlchemy 2.x async + asyncpg 與首版 Alembic migration、指令呼叫追蹤,以及多階段 linux/arm64 Docker image 與 GitHub Actions CI。M3–M6 的動畫爬蟲、票券監控與 Gemini LLM 功能已完成介面與資料模型設計,實作尚在規劃中。",
+      "descZh": "服務小型朋友群組的多功能 Discord 管家 Bot，以 Python 3.12 async 為核心，在單一專案內收斂 Backend / DB / Cache / Scheduler / Crawler / LLM / Container / CI/CD 的技術廣度。專案以一份權威工程規格書（PROJECT_SPEC.md）驅動，明訂 milestone 順序與每階段的 Definition of Done。目前已完成 M0 骨架與 M1 核心：discord.py 2.x 生命週期管理與 guild-scoped slash command 同步、FastAPI 健康檢查端點（/healthz、/readyz、/version）、SQLAlchemy 2.x async + asyncpg 與首版 Alembic migration、指令呼叫追蹤，以及多階段 linux/arm64 Docker image 與 GitHub Actions CI。M3–M6 的動畫爬蟲、票券監控與 Gemini LLM 功能已完成介面與資料模型設計，實作尚在規劃中。",
       "descEn": "A multi-function Discord butler bot for a small friend guild, built on Python 3.12 async and deliberately spanning backend, DB, cache, scheduler, crawler, LLM, container, and CI/CD within one project. Development is driven by a single canonical engineering spec (PROJECT_SPEC.md) that fixes milestone order and a Definition of Done per stage. The M0 skeleton and M1 core are complete: discord.py 2.x lifecycle with guild-scoped slash-command sync, FastAPI health endpoints (/healthz, /readyz, /version), SQLAlchemy 2.x async + asyncpg with the first Alembic migration, command-invocation tracking, plus a multi-stage linux/arm64 Docker image and GitHub Actions CI. The anime crawler, ticket monitoring, and Gemini LLM features (M3–M6) have their interfaces and data model designed but their implementation is still planned.",
       "techStack": [
         "Python",
@@ -647,23 +794,23 @@
       "githubUrl": "https://github.com/q86865511/DiscordGuildKeeper",
       "highlights": [
         {
-          "zh": "規格驅動開發:撰寫一份 v2.0 權威工程規格書,涵蓋系統架構、資料模型、技術選型理由、milestone 順序與每階段 Definition of Done,並明列反模式(如禁止 mock 冒充真實 API 通過、production image 必須 arm64),作為實作的單一真實來源。",
+          "zh": "規格驅動開發：撰寫一份 v2.0 權威工程規格書，涵蓋系統架構、資料模型、技術選型理由、milestone 順序與每階段 Definition of Done，並明列反模式（如禁止 mock 冒充真實 API 通過、production image 必須 arm64），作為實作的單一真實來源。",
           "en": "Spec-driven development: a v2.0 canonical engineering spec covers architecture, data model, technology trade-offs, milestone order, and a per-stage Definition of Done, plus explicit anti-patterns (e.g. never claim mocked tests as real-API coverage, production images must be arm64) — serving as the single source of truth."
         },
         {
-          "zh": "嚴謹的應用生命週期:main.py 以明確的啟動/關閉順序協調 FastAPI(uvicorn 作為 asyncio task)、Discord client、DB engine 與 Redis,自行接管 SIGINT/SIGTERM,並在 DISCORD_TOKEN 缺席時退化為 API-only 模式讓健康檢查持續運作。",
+          "zh": "嚴謹的應用生命週期：main.py 以明確的啟動/關閉順序協調 FastAPI（uvicorn 作為 asyncio task）、Discord client、DB engine 與 Redis，自行接管 SIGINT/SIGTERM，並在 DISCORD_TOKEN 缺席時退化為 API-only 模式讓健康檢查持續運作。",
           "en": "Disciplined application lifecycle: main.py orchestrates FastAPI (uvicorn as an asyncio task), the Discord client, the DB engine, and Redis with explicit startup/shutdown ordering, manages SIGINT/SIGTERM itself, and degrades to API-only mode when DISCORD_TOKEN is absent so health checks keep serving."
         },
         {
-          "zh": "為 OCI Always Free ARM 量身的部署管線:多階段 Docker build(uv 安裝、非 root 使用者、curl healthcheck),分離 dev/prod docker-compose,CI 跑 ruff + mypy strict + pytest 與 amd64 build smoke,正式部署則 build linux/arm64。",
+          "zh": "為 OCI Always Free ARM 量身的部署管線：多階段 Docker build（uv 安裝、非 root 使用者、curl healthcheck），分離 dev/prod docker-compose，CI 跑 ruff + mypy strict + pytest 與 amd64 build smoke，正式部署則 build linux/arm64。",
           "en": "Deployment pipeline tailored for OCI Always Free ARM: a multi-stage Docker build (uv install, non-root user, curl-based healthcheck), separate dev/prod docker-compose files, CI running ruff + mypy strict + pytest plus an amd64 build smoke, while production builds linux/arm64."
         },
         {
-          "zh": "可觀測性與分層設計從第一天落地:結構化 JSON logging(structlog)、command_invocations 追蹤每次指令的延遲與狀態,並以 cogs(Discord adapter)/ services(業務邏輯)/ repositories(資料存取)/ crawlers(外部呼叫)的清楚分層約束可測試性。",
+          "zh": "可觀測性與分層設計從第一天落地：結構化 JSON logging（structlog）、command_invocations 追蹤每次指令的延遲與狀態，並以 cogs（Discord adapter）/ services（業務邏輯）/ repositories（資料存取）/ crawlers（外部呼叫）的清楚分層約束可測試性。",
           "en": "Observability and layering baked in from day one: structured JSON logging (structlog), a command_invocations table tracking per-command latency and status, and a strict cogs (Discord adapters) / services (business logic) / repositories (data access) / crawlers (external calls) separation that keeps the code testable."
         }
       ],
-      "challengesZh": "最大的取捨是「先把工程地基做扎實,再逐步長出功能」:專案刻意以 milestone 推進(M0 骨架 → M1 lifecycle/health → M2 部署 → M3 動畫 → M4 LLM → M5 票券 → M6 observability),目前停在 M1 完成,M3–M6 的 service/crawler 檔案僅有 docstring 與規格引用、尚未實作,因此它呈現的是一個架構與規範完整、但功能仍在建構中的專案。技術層面的難點包含:在單一 async event loop 中協調 Discord gateway、uvicorn、scheduler 與 DB/Redis 的啟動與優雅關閉;為求快速迭代採用 guild-scoped slash command 同步而非全域(避免約一小時的傳播延遲);以及預先把爬蟲/LLM 的 rate limit、timeout、retry 與通知去重(notification_deliveries 唯一約束)納入資料模型設計,避免日後重構。另一個現實取捨是票券/動畫來源網站改版機率高,規格因此強制要求 crawler 必須有 fixture 測試、並尊重 robots.txt 與低頻率抓取,不做侵入式繞過。",
+      "challengesZh": "最大的取捨是「先把工程地基做扎實，再逐步長出功能」：專案刻意以 milestone 推進（M0 骨架 → M1 lifecycle/health → M2 部署 → M3 動畫 → M4 LLM → M5 票券 → M6 observability），目前停在 M1 完成，M3–M6 的 service/crawler 檔案僅有 docstring 與規格引用、尚未實作，因此它呈現的是一個架構與規範完整、但功能仍在建構中的專案。技術層面的難點包含：在單一 async event loop 中協調 Discord gateway、uvicorn、scheduler 與 DB/Redis 的啟動與優雅關閉；為求快速迭代採用 guild-scoped slash command 同步而非全域（避免約一小時的傳播延遲）；以及預先把爬蟲/LLM 的 rate limit、timeout、retry 與通知去重（notification_deliveries 唯一約束）納入資料模型設計，避免日後重構。另一個現實取捨是票券/動畫來源網站改版機率高，規格因此強制要求 crawler 必須有 fixture 測試、並尊重 robots.txt 與低頻率抓取，不做侵入式繞過。",
       "challengesEn": "The central trade-off is foundations-first delivery: development is intentionally milestone-paced (M0 skeleton → M1 lifecycle/health → M2 deploy → M3 anime → M4 LLM → M5 tickets → M6 observability), and the repo currently sits at completed M1. The M3–M6 service/crawler files contain only docstrings and spec references and are not yet implemented, so the project reads as architecturally and procedurally complete but still under feature construction. Technical challenges include coordinating the Discord gateway, uvicorn, the scheduler, and DB/Redis startup and graceful shutdown within a single async event loop; choosing guild-scoped slash-command sync over global to avoid the ~1-hour propagation delay during iteration; and designing rate limiting, timeouts, retries, and notification de-duplication (a unique constraint on notification_deliveries) into the data model up front to avoid later rework. A further real-world trade-off: ticket/anime source sites change frequently, so the spec mandates crawler fixture tests and polite, low-frequency fetching that respects robots.txt rather than intrusive scraping.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -679,10 +826,15 @@
       "titleEn": "Discord Automation Bot",
       "cardSummaryZh": "以瀏覽器自動化執行 Discord 指令，提供排程、終端與 Web 儀表板。",
       "cardSummaryEn": "Automate Discord commands through a browser, with scheduling, terminal output and a web dashboard.",
-      "cardTechStack": ["Python", "Playwright", "asyncio", "SQLite"],
-      "oneLinerZh": "用 Playwright 驅動瀏覽器自動執行 Discord 斜線指令,內建 Kelly 投注、股票訊號、Rich 終端與零依賴 Web 儀表板雙介面的長時運行 asyncio 機器人。",
+      "cardTechStack": [
+        "Python",
+        "Playwright",
+        "asyncio",
+        "SQLite"
+      ],
+      "oneLinerZh": "用 Playwright 驅動瀏覽器自動執行 Discord 斜線指令，內建 Kelly 投注、股票訊號、Rich 終端與零依賴 Web 儀表板雙介面的長時運行 asyncio 機器人。",
       "oneLinerEn": "A long-running asyncio bot that drives Discord slash commands via Playwright, with Kelly-based betting, stock signals, and dual Rich-terminal plus zero-dependency web dashboard interfaces.",
-      "descZh": "以 Playwright 控制 Chromium、模擬使用者帳號自動執行 Discord 斜線指令的自動化機器人,以單一 asyncio event loop 並行協調 10 條排程 loop(整點/每日/賭博/轉帳/貓娘/股票/新聞/摘要/版本更新/除錯)。所有送指令動作共用一把 command_lock 序列化,並以「最新一則 ephemeral」錨點切片解析 Discord 累積式回應,解決多 loop 互相污染 parser 的核心難題。下注分析採半 Kelly + EV 95% 信賴區間下界(需 ≥200 筆樣本)做保守估計,並提供時段過濾、滾動視窗 EV、Trailing Stop 等可組合的風險管理策略。設定與歷史全存於 Fernet 加密的 SQLite,並同時提供 Rich 終端 UI 與純 Python stdlib(http.server)、零外部依賴的 Web 儀表板(HTTP Basic Auth + CSRF 防護)。",
+      "descZh": "以 Playwright 控制 Chromium、模擬使用者帳號自動執行 Discord 斜線指令的自動化機器人，以單一 asyncio event loop 並行協調 10 條排程 loop（整點/每日/賭博/轉帳/貓娘/股票/新聞/摘要/版本更新/除錯）。所有送指令動作共用一把 command_lock 序列化，並以「最新一則 ephemeral」錨點切片解析 Discord 累積式回應，解決多 loop 互相污染 parser 的核心難題。下注分析採半 Kelly + EV 95% 信賴區間下界（需 ≥200 筆樣本）做保守估計，並提供時段過濾、滾動視窗 EV、Trailing Stop 等可組合的風險管理策略。設定與歷史全存於 Fernet 加密的 SQLite，並同時提供 Rich 終端 UI 與純 Python stdlib（http.server）、零外部依賴的 Web 儀表板（HTTP Basic Auth + CSRF 防護）。",
       "descEn": "An automation bot that drives Chromium via Playwright to run Discord slash commands as a user account, coordinating 10 scheduled loops (hourly/daily/gambling/transfer/nekomusume/stock/news/digest/updater/debug) concurrently on a single asyncio event loop. Every command-sending action shares one command_lock for serialization, and Discord's accumulating ephemeral replies are parsed by anchoring on the latest ephemeral slice — solving the core problem of multiple loops corrupting each other's response parsing. Betting analysis uses half-Kelly sizing off the lower bound of the EV's 95% confidence interval (requiring ≥200 samples) for conservative estimates, alongside composable risk-management strategies (hourly filtering, rolling-window EV, trailing stop). Config and history live in a Fernet-encrypted SQLite database, exposed through both a Rich terminal UI and a pure-stdlib (http.server) zero-dependency web dashboard with HTTP Basic Auth and CSRF protection.",
       "techStack": [
         "Python",
@@ -698,23 +850,23 @@
       "presentation": "showcase",
       "highlights": [
         {
-          "zh": "以單一 asyncio event loop 並行 10 條排程 loop,所有送指令動作共用 command_lock 序列化,並用 channel_context 在獨立頻道間切換,避免不同指令的回應互相污染解析。",
+          "zh": "以單一 asyncio event loop 並行 10 條排程 loop，所有送指令動作共用 command_lock 序列化，並用 channel_context 在獨立頻道間切換，避免不同指令的回應互相污染解析。",
           "en": "Runs 10 scheduled loops concurrently on one asyncio event loop, serializing every command via a shared command_lock and isolating commands across dedicated channels with a channel_context manager to prevent cross-contaminated response parsing."
         },
         {
-          "zh": "解決 Discord ephemeral 訊息累積不替換的解析難題:用 rfind + anchor 切片只解析「最新一則 ephemeral」,並自寫 DOM walk 把 emoji 的 <img> alt 接回 textContent,否則 slot 符號會全空。",
+          "zh": "解決 Discord ephemeral 訊息累積不替換的解析難題：用 rfind + anchor 切片只解析「最新一則 ephemeral」，並自寫 DOM walk 把 emoji 的 <img> alt 接回 textContent，否則 slot 符號會全空。",
           "en": "Tackles Discord's append-only ephemeral messages by slicing on the latest ephemeral via rfind anchoring, and walks the DOM to recover emoji <img> alt text into textContent — without which slot symbols parse as empty strings."
         },
         {
-          "zh": "保守的 Kelly 投注:用 EV 95% 信賴區間下界 (ev − 1.96·SE) 取代點估計、半 Kelly + 0.25 上限、需 ≥200 筆樣本才啟用;並坦承負 EV 下任何策略只能降 variance/drawdown 而非翻正期望值。",
+          "zh": "保守的 Kelly 投注：用 EV 95% 信賴區間下界（ev − 1.96·SE）取代點估計、半 Kelly + 0.25 上限、需 ≥200 筆樣本才啟用；並坦承負 EV 下任何策略只能降 variance/drawdown 而非翻正期望值。",
           "en": "Conservative Kelly sizing using the EV's 95% CI lower bound (ev − 1.96·SE) instead of a point estimate, half-Kelly capped at 0.25, gated on ≥200 samples — and is candid that under negative EV these strategies only reduce variance/drawdown, never flip expectation positive."
         },
         {
-          "zh": "工程化的可靠性與運維:loop 連續失敗自動 auto_paused 冷卻 30 分鐘、page 失敗 3 次觸發 exit 42 由 run.bat 自動重啟、session 過期偵測引導重登,並把 WARNING+ 推到獨立 Discord 頻道讓手機端遠端可見。",
+          "zh": "工程化的可靠性與運維：loop 連續失敗自動 auto_paused 冷卻 30 分鐘、page 失敗 3 次觸發 exit 42 由 run.bat 自動重啟、session 過期偵測引導重登，並把 WARNING+ 推到獨立 Discord 頻道讓手機端遠端可見。",
           "en": "Production-minded reliability: loops auto-pause for a 30-minute cooldown after repeated failures, 3 page failures trigger exit code 42 for run.bat to auto-relaunch, session expiry is detected and re-login guided, and WARNING+ logs are pushed to a dedicated Discord channel for remote visibility on mobile."
         }
       ],
-      "challengesZh": "最大難點是 Discord Web 的回應解析:ephemeral 訊息累積在 page textContent 而非替換,emoji 又被渲染成不含 alt 的 <img>,導致多個排程 loop 的回應會互相污染。取捨上選擇「browser 自動化使用者帳號」而非官方 Bot API,換取存取一般 bot 拿不到的私服互動指令,代價是違反 Discord ToS、解析脆弱且需大量防禦性工程(command_lock 序列化、anchor 切片、自寫 DOM walk)。另一刻意取捨是 Web 儀表板堅持用純 stdlib http.server 零外部依賴,雖犧牲框架便利性,卻換來極簡部署與更小攻擊面(再自行補上 hmac.compare_digest 比對、CSRF 同源檢查、log redaction)。風險管理上也誠實面對數學現實——負 EV 的拉霸無法靠下注策略翻正,因此策略定位為降 variance/drawdown 而非「致勝法」;且 Discord modal 太脆弱,自動下單功能已移除且不會回歸。",
+      "challengesZh": "最大難點是 Discord Web 的回應解析：ephemeral 訊息累積在 page textContent 而非替換，emoji 又被渲染成不含 alt 的 <img>，導致多個排程 loop 的回應會互相污染。取捨上選擇「browser 自動化使用者帳號」而非官方 Bot API，換取存取一般 bot 拿不到的私服互動指令，代價是違反 Discord ToS、解析脆弱且需大量防禦性工程（command_lock 序列化、anchor 切片、自寫 DOM walk）。另一刻意取捨是 Web 儀表板堅持用純 stdlib http.server 零外部依賴，雖犧牲框架便利性，卻換來極簡部署與更小攻擊面（再自行補上 hmac.compare_digest 比對、CSRF 同源檢查、log redaction）。風險管理上也誠實面對數學現實——負 EV 的拉霸無法靠下注策略翻正，因此策略定位為降 variance/drawdown 而非「致勝法」；且 Discord modal 太脆弱，自動下單功能已移除且不會回歸。",
       "challengesEn": "The hardest problem is parsing Discord's web responses: ephemeral messages accumulate in page textContent instead of being replaced, and emoji render as <img> tags with no recoverable text, so multiple scheduled loops corrupt each other's parsing. The key trade-off was driving a *user account* via browser automation rather than the official Bot API — gaining access to private-server interaction commands a normal bot can't reach, at the cost of violating Discord's ToS, fragile parsing, and heavy defensive engineering (command_lock serialization, anchored slicing, custom DOM walking). Another deliberate trade-off is the web dashboard built on pure stdlib http.server with zero external dependencies: sacrificing framework convenience for trivial deployment and a smaller attack surface, while hand-rolling hmac.compare_digest comparison, CSRF same-origin checks, and log redaction. On risk management it confronts the math honestly — no betting strategy flips negative-EV slots positive, so the strategies are framed as variance/drawdown reducers, not a winning system; auto-trading was removed (Discord modals proved too fragile) and explicitly won't return.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -728,29 +880,39 @@
       "titleEn": "Mini MOBA Game",
       "cardSummaryZh": "以 C++ 與 raylib 打造單機 MOBA，將遊戲模擬與畫面渲染分離。",
       "cardSummaryEn": "A C++ MOBA prototype with simulation and rendering kept separate.",
-      "cardTechStack": ["C++", "raylib", "CMake", "vcpkg"],
-      "oneLinerZh": "用原生 C++ 從零打造的單機 MOBA,刻意把模擬邏輯與渲染徹底分離,為日後多人連線預留架構。",
+      "cardTechStack": [
+        "C++",
+        "raylib",
+        "CMake",
+        "vcpkg"
+      ],
+      "oneLinerZh": "用原生 C++ 從零打造的單機 MOBA，刻意把模擬邏輯與渲染徹底分離，為日後多人連線預留架構。",
       "oneLinerEn": "A native C++ single-player MOBA built from scratch, with simulation logic deliberately decoupled from rendering to leave room for future multiplayer.",
-      "descZh": "以 C++17 + raylib 開發的簡化版 LoL 風格 MOBA 學習專案,單機可玩一整局:選英雄、三線地圖補兵打野、買裝升級、推塔破主堡分勝負。核心設計是把純模擬邏輯(實體階層、固定時間步長、戰鬥)放進不依賴 raylib 與網路的 shared 靜態庫,client 只負責渲染/輸入/音效/資產,讓同一份邏輯日後能直接搬到權威伺服器重用。",
+      "descZh": "以 C++17 + raylib 開發的簡化版 LoL 風格 MOBA 學習專案，單機可玩一整局：選英雄、三線地圖補兵打野、買裝升級、推塔破主堡分勝負。核心設計是把純模擬邏輯（實體階層、固定時間步長、戰鬥）放進不依賴 raylib 與網路的 shared 靜態庫，client 只負責渲染/輸入/音效/資產，讓同一份邏輯日後能直接搬到權威伺服器重用。",
       "descEn": "A simplified LoL-style MOBA learning project in C++17 + raylib, playable end-to-end in single-player: pick a hero, farm minions and jungle on a three-lane map, buy items, push towers, and destroy the enemy nexus to win. The key design separates pure simulation logic (entity hierarchy, fixed timestep, combat) into a raylib- and network-free `shared` static library, while the client handles only rendering, input, audio, and assets — so the same logic can later be reused unchanged on an authoritative server.",
-      "techStack": ["C++", "raylib", "CMake", "vcpkg"],
+      "techStack": [
+        "C++",
+        "raylib",
+        "CMake",
+        "vcpkg"
+      ],
       "presentation": "showcase",
       "githubUrl": "https://github.com/q86865511/Mini-Moba",
       "highlights": [
         {
-          "zh": "邏輯與渲染分離:模擬放在不碰 raylib、不碰網路的 shared 庫,邏輯只寫一次,為多人連線預留可重用的伺服器邏輯。",
+          "zh": "邏輯與渲染分離：模擬放在不碰 raylib、不碰網路的 shared 庫，邏輯只寫一次，為多人連線預留可重用的伺服器邏輯。",
           "en": "Logic/render split: simulation lives in a raylib-free, network-free `shared` library — written once and ready to be reused server-side for multiplayer."
         },
         {
-          "zh": "物件導向實體階層(Entity → Hero/Minion/Tower/Nexus/NeutralMonster/Projectile)+ 固定時間步長,模擬具決定性、便於日後搬上伺服器。",
+          "zh": "物件導向實體階層（Entity → Hero/Minion/Tower/Nexus/NeutralMonster/Projectile）+ 固定時間步長，模擬具決定性、便於日後搬上伺服器。",
           "en": "OO entity hierarchy (Entity → Hero/Minion/Tower/Nexus/NeutralMonster/Projectile) with a fixed timestep for deterministic, server-portable simulation."
         },
         {
-          "zh": "附 headless 戰鬥單元測試,不需 raylib 即可驗證 shared 模擬邏輯。",
+          "zh": "附 headless 戰鬥單元測試，不需 raylib 即可驗證 shared 模擬邏輯。",
           "en": "Includes headless combat unit tests that verify the `shared` simulation without needing raylib."
         }
       ],
-      "challengesZh": "vcpkg 的 raylib 6.0 在開發機上 EndDrawing 失效導致白畫面,因此改用 CMake FetchContent 固定 raylib 5.5,其餘相依仍走 vcpkg。Lua 腳本層與 ENet 連線屬規劃中的後期階段,尚未實作。",
+      "challengesZh": "vcpkg 的 raylib 6.0 在開發機上 EndDrawing 失效導致白畫面，因此改用 CMake FetchContent 固定 raylib 5.5，其餘相依仍走 vcpkg。Lua 腳本層與 ENet 連線屬規劃中的後期階段，尚未實作。",
       "challengesEn": "vcpkg's raylib 6.0 had a broken EndDrawing on the dev machine (white screen), so raylib 5.5 is pinned via CMake FetchContent while other deps stay on vcpkg. The planned Lua scripting layer and ENet networking are later-phase work, not yet implemented.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -760,14 +922,19 @@
     {
       "slug": "anime-tracker",
       "repoName": "AnimeTracker",
-      "titleZh": "動畫追蹤器(AnimeTracker)",
+      "titleZh": "動畫追蹤器（AnimeTracker）",
       "titleEn": "AnimeTracker",
       "cardSummaryZh": "串接動畫瘋資料的桌面瀏覽器，以非同步載入維持操作流暢。",
       "cardSummaryEn": "A desktop anime browser with asynchronous loading to keep the interface responsive.",
-      "cardTechStack": ["Python", "PyQt6", "QThreadPool", "pytest"],
-      "oneLinerZh": "以 PyQt6 打造的 Windows 桌面動畫瀏覽器,串接巴哈姆特動畫瘋 API,全程非同步載入不卡 UI。",
+      "cardTechStack": [
+        "Python",
+        "PyQt6",
+        "QThreadPool",
+        "pytest"
+      ],
+      "oneLinerZh": "以 PyQt6 打造的 Windows 桌面動畫瀏覽器，串接巴哈姆特動畫瘋 API，全程非同步載入不卡 UI。",
       "oneLinerEn": "A PyQt6 Windows desktop anime browser backed by the Bahamut Anime Crazy API, with fully asynchronous loading that keeps the UI responsive.",
-      "descZh": "整合巴哈姆特動畫瘋的 mobile 與 web 兩套 API,提供首頁熱播、本季新番、標籤篩選、關鍵字搜尋與我的最愛等功能。所有 API 與封面圖下載均透過 QRunnable + QThreadPool 在背景執行緒處理,搭配執行緒安全的限流重試、磁碟圖片快取(7 天 TTL)與本機 JSON 收藏持久化,UI 全程不卡頓。",
+      "descZh": "整合巴哈姆特動畫瘋的 mobile 與 web 兩套 API，提供首頁熱播、本季新番、標籤篩選、關鍵字搜尋與我的最愛等功能。所有 API 與封面圖下載均透過 QRunnable + QThreadPool 在背景執行緒處理，搭配執行緒安全的限流重試、磁碟圖片快取（7 天 TTL）與本機 JSON 收藏持久化，UI 全程不卡頓。",
       "descEn": "Integrates both the mobile and web APIs of Bahamut Anime Crazy to offer trending titles, seasonal lineups, tag filtering, keyword search, and a favorites list. All API calls and cover-image downloads run on background threads via QRunnable + QThreadPool, paired with thread-safe rate-limited retries, a disk image cache (7-day TTL), and local JSON persistence for favorites, keeping the UI responsive throughout.",
       "techStack": [
         "Python",
@@ -782,15 +949,15 @@
       "liveUrl": "",
       "highlights": [
         {
-          "zh": "以 QRunnable + QThreadPool 將所有 API 與圖片下載移至背景執行緒,圖片以 bytes 跨執行緒傳遞、QPixmap 僅在主執行緒建立,確保 UI 不阻塞。",
+          "zh": "以 QRunnable + QThreadPool 將所有 API 與圖片下載移至背景執行緒，圖片以 bytes 跨執行緒傳遞、QPixmap 僅在主執行緒建立，確保 UI 不阻塞。",
           "en": "Moves all API and image work to background threads via QRunnable + QThreadPool, passing images as raw bytes across threads and constructing QPixmap only on the main thread to keep the UI unblocked."
         },
         {
-          "zh": "執行緒安全的 API 客戶端:以 Lock 序列化請求並強制 1 秒冷卻、失敗 3 次指數退避重試;在官方 v2 端點失效後改以 v3 與 web API 取得替代內容。",
+          "zh": "執行緒安全的 API 客戶端：以 Lock 序列化請求並強制 1 秒冷卻、失敗 3 次指數退避重試；在官方 v2 端點失效後改以 v3 與 web API 取得替代內容。",
           "en": "Thread-safe API client that serializes requests with a lock, enforces a 1s cooldown and 3x exponential-backoff retries, and falls back to v3 plus the web API after the official v2 endpoint stopped working."
         }
       ],
-      "challengesZh": "官方 mobile v2/list.php 回傳「APP版本過舊」而失效,改以 v3/index.php 各分區與 web API 拼湊出等效的分類與標籤篩選內容;評分需於詳情載入後才取得,因此設計評分快取機制,讓卡片評分在切換頁面後仍能保留。",
+      "challengesZh": "官方 mobile v2/list.php 回傳「APP版本過舊」而失效，改以 v3/index.php 各分區與 web API 拼湊出等效的分類與標籤篩選內容；評分需於詳情載入後才取得，因此設計評分快取機制，讓卡片評分在切換頁面後仍能保留。",
       "challengesEn": "The official mobile v2/list.php endpoint returned an outdated-version error, so categories and tag filtering were reconstructed from v3/index.php sections plus the web API; scores are only available after loading detail, so a score-cache mechanism was designed to persist card ratings across page switches.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -806,10 +973,15 @@
       "titleEn": "ROS Vision-Based Ball Chaser",
       "cardSummaryZh": "透過 OpenCV 偵測紅球，以 ROS 雙節點驅動模擬機器人追球。",
       "cardSummaryEn": "An OpenCV and ROS ball-chasing robot running in simulation.",
-      "cardTechStack": ["ROS", "OpenCV", "Gazebo", "TurtleBot3"],
+      "cardTechStack": [
+        "ROS",
+        "OpenCV",
+        "Gazebo",
+        "TurtleBot3"
+      ],
       "oneLinerZh": "在 Gazebo/RViz 模擬中用 OpenCV 偵測紅球、以 ROS 服務驅動 TurtleBot 追球的雙節點機器人專案。",
       "oneLinerEn": "A two-node ROS robot that detects a red ball with OpenCV and chases it via a ROS service, simulated in Gazebo/RViz.",
-      "descZh": "以 ROS 實作的雙節點架構:影像節點訂閱 TurtleBot3 (waffle_pi) 相機影像,透過 cv_bridge 轉為 OpenCV 格式,以 HSV 雙區間遮罩與 medianBlur 偵測紅球並計算質心。驅動節點作為自訂 DriveToTarget 服務的伺服端,依球體在畫面中的水平位置(左/中/右三分區)發布 cmd_vel 的 Twist 速度指令,使機器人轉向或前進追球。中原大學 ROS 智慧機器人系統概論課程專案。",
+      "descZh": "以 ROS 實作的雙節點架構：影像節點訂閱 TurtleBot3（waffle_pi）相機影像，透過 cv_bridge 轉為 OpenCV 格式，以 HSV 雙區間遮罩與 medianBlur 偵測紅球並計算質心。驅動節點作為自訂 DriveToTarget 服務的伺服端，依球體在畫面中的水平位置（左/中/右三分區）發布 cmd_vel 的 Twist 速度指令，使機器人轉向或前進追球。中原大學 ROS 智慧機器人系統概論課程專案。",
       "descEn": "A two-node ROS package: the perception node subscribes to the TurtleBot3 (waffle_pi) camera, converts frames via cv_bridge to OpenCV, and locates a red ball using dual-range HSV masking plus median blur to compute its centroid. The driver node acts as the server of a custom DriveToTarget service, mapping the ball's horizontal position (left/center/right thirds) to cmd_vel Twist commands so the robot turns or advances to chase it. Built for a robotics course at Chung Yuan Christian University.",
       "techStack": [
         "Python",
@@ -828,27 +1000,30 @@
       },
       "highlights": [
         {
-          "zh": "雙節點 + 自訂 service 設計:感知與控制職責分離,以 DriveToTarget.srv 定義介面(球座標、影像寬高)。",
+          "zh": "雙節點 + 自訂 service 設計：感知與控制職責分離，以 DriveToTarget.srv 定義介面（球座標、影像寬高）。",
           "en": "Two-node design with a custom DriveToTarget service that cleanly separates perception from control via a defined interface (ball coords, image dimensions)."
         },
         {
-          "zh": "以 HSV 雙紅色區間遮罩 + medianBlur 處理紅色在色相環兩端的偵測問題,再取輪廓質心定位球體。",
+          "zh": "以 HSV 雙紅色區間遮罩 + medianBlur 處理紅色在色相環兩端的偵測問題，再取輪廓質心定位球體。",
           "en": "Handles red's wrap-around in HSV by combining two hue-range masks with median blur, then locates the ball via contour centroid."
         }
       ],
-      "challengesZh": "紅色在 HSV 色相環橫跨兩端,需用兩組區間遮罩再合併才能穩定偵測;追球策略採簡化的三分區比例控制(left/center/right),易於實作但屬開關式而非連續比例控制。",
+      "challengesZh": "紅色在 HSV 色相環橫跨兩端，需用兩組區間遮罩再合併才能穩定偵測；追球策略採簡化的三分區比例控制（left/center/right），易於實作但屬開關式而非連續比例控制。",
       "challengesEn": "Red spans both ends of the HSV hue wheel, requiring two merged masks for reliable detection; the chase logic uses a simplified three-zone (left/center/right) scheme that is easy to implement but bang-bang rather than continuous proportional control."
     },
     {
       "slug": "draw-julia-set",
       "repoName": "Draw-Julia-Set",
-      "titleZh": "Julia Set 動畫 (ARM 組合語言)",
+      "titleZh": "Julia Set 動畫（ARM 組合語言）",
       "titleEn": "Julia Set Animation (ARM Assembly)",
-      "oneLinerZh": "以手寫 ARM 組合語言計算 Julia Set 碎形,直寫 Linux framebuffer 產生即時動畫。",
+      "oneLinerZh": "以手寫 ARM 組合語言計算 Julia Set 碎形，直寫 Linux framebuffer 產生即時動畫。",
       "oneLinerEn": "Hand-written ARM assembly that computes the Julia Set fractal and renders an animation by writing directly to the Linux framebuffer.",
-      "descZh": "中原大學「組合語言與嵌入式系統」期末小組專案。核心碎形迭代以純手寫 ARM 組合語言實作,搭配 C 主程式透過 /dev/fb0 將 RGB565 影格直接寫入 Linux framebuffer 形成連續動畫。著重於暫存器配置、整數定點運算(以 __aeabi_idiv 做軟體除法)與二維陣列位址計算等底層細節。",
+      "descZh": "中原大學「組合語言與嵌入式系統」期末小組專案。核心碎形迭代以純手寫 ARM 組合語言實作，搭配 C 主程式透過 /dev/fb0 將 RGB565 影格直接寫入 Linux framebuffer 形成連續動畫。著重於暫存器配置、整數定點運算（以 __aeabi_idiv 做軟體除法）與二維陣列位址計算等底層細節。",
       "descEn": "Final group project for the Assembly Language & Embedded Systems course at CYCU. The fractal iteration is implemented in hand-written ARM assembly, paired with a C driver that streams RGB565 frames straight to the Linux framebuffer (/dev/fb0) to produce a continuous animation. Emphasizes low-level concerns such as register allocation, integer fixed-point math (software division via __aeabi_idiv), and 2D array address computation.",
-      "techStack": ["Assembly", "C"],
+      "techStack": [
+        "Assembly",
+        "C"
+      ],
       "presentation": "academic",
       "githubUrl": "https://github.com/q86865511/Draw-Julia-Set",
       "demoFeasibility": {
@@ -861,9 +1036,9 @@
       "repoName": "Multi-Process-Thread-Comparison",
       "titleZh": "Multi-Process vs Thread 排序效能分析",
       "titleEn": "Multi-Process vs Thread Sorting Performance Analysis",
-      "oneLinerZh": "作業系統課程專案:用 C++ 比較多行程(fork)與多執行緒(std::thread)在平行排序下的效能差異。",
+      "oneLinerZh": "作業系統課程專案：用 C++ 比較多行程（fork）與多執行緒（std::thread）在平行排序下的效能差異。",
       "oneLinerEn": "An OS course project comparing multi-process (fork) vs multi-thread (std::thread) performance for parallel sorting in C++.",
-      "descZh": "作業系統課程作業,以 C++ 實作四種排序策略並比較其效能:單行程基準、序列切割合併、以 fork() 多行程搭配 System V 共享記憶體(shmget/shmat)做 IPC,以及 std::thread 多執行緒。透過調整資料切割份數(N 值)量測 CPU 時間,實證探討多行程與多執行緒在泡沫排序與合併排序上的取捨。",
+      "descZh": "作業系統課程作業，以 C++ 實作四種排序策略並比較其效能：單行程基準、序列切割合併、以 fork() 多行程搭配 System V 共享記憶體（shmget/shmat）做 IPC，以及 std::thread 多執行緒。透過調整資料切割份數（N 值）量測 CPU 時間，實證探討多行程與多執行緒在泡沫排序與合併排序上的取捨。",
       "descEn": "An OS course assignment implementing and benchmarking four sorting strategies in C++: a single-process baseline, sequential split-and-merge, multi-process parallelism via fork() with System V shared memory (shmget/shmat) for IPC, and multi-thread parallelism via std::thread. It measures CPU time across varying data-partition counts (N) to empirically study the trade-offs between processes and threads for bubble sort and merge sort.",
       "techStack": [
         "C++",
@@ -876,11 +1051,11 @@
       "githubUrl": "https://github.com/q86865511/Multi-Process-Thread-Comparison",
       "highlights": [
         {
-          "zh": "同時實作行程版(fork + 共享記憶體 IPC)與執行緒版(std::thread)的平行排序,涵蓋切割排序與合併兩階段,直接對照兩種並行模型。",
+          "zh": "同時實作行程版（fork + 共享記憶體 IPC）與執行緒版（std::thread）的平行排序，涵蓋切割排序與合併兩階段，直接對照兩種並行模型。",
           "en": "Implements both process-based (fork + shared-memory IPC) and thread-based (std::thread) parallel sorting across the partition and merge phases, giving a direct head-to-head of the two concurrency models."
         }
       ],
-      "challengesZh": "多行程版需自行管理 System V 共享記憶體生命週期(shmget/shmat/shmdt/shmctl)與 fork/waitpid 同步,將子行程排序結果跨行程傳回父行程,是相對於執行緒共享位址空間的主要成本來源。",
+      "challengesZh": "多行程版需自行管理 System V 共享記憶體生命週期（shmget/shmat/shmdt/shmctl）與 fork/waitpid 同步，將子行程排序結果跨行程傳回父行程，是相對於執行緒共享位址空間的主要成本來源。",
       "challengesEn": "The process variant requires manually managing the System V shared-memory lifecycle (shmget/shmat/shmdt/shmctl) and fork/waitpid synchronization to pass child sort results back across process boundaries — the key cost versus threads that share an address space.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -892,28 +1067,30 @@
       "repoName": "PAL-PL-Project2-C-C-grammer-interpreter",
       "titleZh": "類 C 語言直譯器",
       "titleEn": "C-Like Language Interpreter",
-      "oneLinerZh": "手刻的類 C 語言直譯器,從 tokenizer、遞迴下降剖析到求值全程自製,並區分詞法/語法/語意三類錯誤。",
+      "oneLinerZh": "手刻的類 C 語言直譯器，從 tokenizer、遞迴下降剖析到求值全程自製，並區分詞法/語法/語意三類錯誤。",
       "oneLinerEn": "A hand-written C-like language interpreter built from scratch — tokenizer, recursive-descent parser, and evaluator — that distinguishes lexical, syntactic, and semantic errors.",
-      "descZh": "中原大學程式語言課程 Project 2:以 C++ 從零實作一款類 C 語言直譯器,涵蓋自製詞法分析器、遞迴下降剖析器與符號表,支援變數/函式/陣列宣告、運算式、條件與迴圈。採兩階段設計——先完整檢查文法、把正確語句存下,第二遍才執行求值——並透過自訂例外類別分別回報詞法錯誤(不合法 token)、語法錯誤與語意錯誤(使用未宣告變數),同時標示出錯行號。",
+      "descZh": "中原大學程式語言課程 Project 2：以 C++ 從零實作一款類 C 語言直譯器，涵蓋自製詞法分析器、遞迴下降剖析器與符號表，支援變數/函式/陣列宣告、運算式、條件與迴圈。採兩階段設計——先完整檢查文法、把正確語句存下，第二遍才執行求值——並透過自訂例外類別分別回報詞法錯誤（不合法 token）、語法錯誤與語意錯誤（使用未宣告變數），同時標示出錯行號。",
       "descEn": "Programming Languages course Project 2 (CYCU): a C-like language interpreter written from scratch in C++, with a hand-rolled lexer, recursive-descent parser, and symbol table supporting variable/function/array declarations, expressions, conditionals, and loops. It uses a two-pass design — first fully validating grammar and storing valid statements, then evaluating on the second pass — and reports lexical (illegal tokens), syntactic, and semantic (undeclared-variable) errors separately via custom exception classes, each with the offending line number.",
-      "techStack": ["C++"],
+      "techStack": [
+        "C++"
+      ],
       "presentation": "academic",
       "githubUrl": "https://github.com/q86865511/PAL-PL-Project2-C-C-grammer-interpreter",
       "highlights": [
         {
-          "zh": "手刻整條前端管線:詞法分析(含 >=、>> 等多字元運算子)、遞迴下降剖析器、符號表,未依賴任何 parser generator。",
+          "zh": "手刻整條前端管線：詞法分析（含 >=、>> 等多字元運算子）、遞迴下降剖析器、符號表，未依賴任何 parser generator。",
           "en": "Entire front-end hand-written: lexer (incl. multi-char operators like >= and >>), recursive-descent parser, and symbol table — no parser generator used."
         },
         {
-          "zh": "明確區分三類錯誤——詞法(不合法 token)、語法、語意(呼叫未宣告變數),並以自訂例外類別搭配出錯行號回報。",
+          "zh": "明確區分三類錯誤——詞法（不合法 token）、語法、語意（呼叫未宣告變數），並以自訂例外類別搭配出錯行號回報。",
           "en": "Cleanly separates three error classes — lexical (illegal tokens), syntactic, and semantic (undeclared identifiers) — reported via custom exceptions with line numbers."
         },
         {
-          "zh": "兩階段執行模型:先完整驗證文法並存下正確語句,第二遍才求值,而非邊剖析邊執行。",
+          "zh": "兩階段執行模型：先完整驗證文法並存下正確語句，第二遍才求值，而非邊剖析邊執行。",
           "en": "Two-pass execution model: fully validate and store valid statements first, then evaluate on a second pass rather than interpreting inline."
         }
       ],
-      "challengesZh": "在沒有 parser generator 的前提下,手動處理多字元運算子的最長匹配、數字 token 中小數點的判別,以及在符號表中同時管理變數與函式的型別與內容。README 註明第二次驗收最後一題未通過,推測為 ListFunction 輸出格式問題。",
+      "challengesZh": "在沒有 parser generator 的前提下，手動處理多字元運算子的最長匹配、數字 token 中小數點的判別，以及在符號表中同時管理變數與函式的型別與內容。README 註明第二次驗收最後一題未通過，推測為 ListFunction 輸出格式問題。",
       "challengesEn": "Without a parser generator, manually handling longest-match for multi-char operators, decimal-point disambiguation in numeric tokens, and managing both variable and function types/contents in one symbol table. The README notes the final test case in the second review failed, likely due to a ListFunction output formatting issue.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -925,25 +1102,27 @@
       "repoName": "SIC-SIC-XE-Cross-Assembler",
       "titleZh": "SIC / SIC-XE 交叉組譯器",
       "titleEn": "SIC / SIC-XE Cross Assembler",
-      "oneLinerZh": "以 C++ 實作的 Two-pass 組譯器,可將 SIC 與 SIC/XE 組合語言翻譯成 Object Code。",
+      "oneLinerZh": "以 C++ 實作的 Two-pass 組譯器，可將 SIC 與 SIC/XE 組合語言翻譯成 Object Code。",
       "oneLinerEn": "A C++ two-pass assembler that translates SIC and SIC/XE assembly into object code.",
-      "descZh": "中原大學系統程式課程作業:以 C++ 實作能同時處理 SIC 與 SIC/XE 兩種架構的交叉組譯器,採 Lexer / Table / Assembler 三個類別分工,經 Two-pass 流程完成符號表建立與機器碼產生。Pass 1 記錄各指令位置與符號位址並檢測重複定義,Pass 2 處理各類 Pseudo 指令(START、BYTE、WORD、RESB/RESW、EQU、BASE、LTORG 等)、計算相對定址 disp,並依 Format 2/3/4 與立即/間接定址產生最終 Object Code。",
+      "descZh": "中原大學系統程式課程作業：以 C++ 實作能同時處理 SIC 與 SIC/XE 兩種架構的交叉組譯器，採 Lexer / Table / Assembler 三個類別分工，經 Two-pass 流程完成符號表建立與機器碼產生。Pass 1 記錄各指令位置與符號位址並檢測重複定義，Pass 2 處理各類 Pseudo 指令（START、BYTE、WORD、RESB/RESW、EQU、BASE、LTORG 等）、計算相對定址 disp，並依 Format 2/3/4 與立即/間接定址產生最終 Object Code。",
       "descEn": "A systems-programming course project (Chung Yuan Christian University) implementing a cross assembler that handles both SIC and SIC/XE architectures in C++. It splits responsibilities across Lexer / Table / Assembler classes and runs a two-pass flow for symbol resolution and code generation: Pass 1 records instruction locations and symbol addresses (detecting duplicate definitions); Pass 2 handles pseudo-instructions (START, BYTE, WORD, RESB/RESW, EQU, BASE, LTORG, etc.), computes relative-addressing displacements, and emits object code across Format 2/3/4 with immediate and indirect addressing.",
-      "techStack": ["C++"],
+      "techStack": [
+        "C++"
+      ],
       "presentation": "academic",
       "githubUrl": "https://github.com/q86865511/SIC-SIC-XE-Cross-Assembler",
       "liveUrl": "",
       "highlights": [
         {
-          "zh": "Lexer / Table / Assembler 三類別分工,搭配 Symbol Table 與 Literal Table 等七張表管理組譯狀態",
+          "zh": "Lexer / Table / Assembler 三類別分工，搭配 Symbol Table 與 Literal Table 等七張表管理組譯狀態",
           "en": "Three-class design (Lexer / Table / Assembler) backed by seven tables including symbol and literal tables to manage assembly state"
         },
         {
-          "zh": "完整的定址模式處理:Format 2/3/4、PC/Base 相對定址、立即(#)與間接(@)定址,並支援 EQU 兩符號加減運算",
+          "zh": "完整的定址模式處理：Format 2/3/4、PC/Base 相對定址、立即（#）與間接（@）定址，並支援 EQU 兩符號加減運算",
           "en": "Full addressing-mode handling: Format 2/3/4, PC/Base relative addressing, immediate (#) and indirect (@) modes, plus EQU two-symbol arithmetic"
         }
       ],
-      "challengesZh": "README 誠實記錄了已知限制:多重 literal 與 EQU 並存時 object code 偶有少 3 的情形,且 EQU 後方若含乘除或多運算元的算式、以及括號運算尚未支援,反映出組譯器相對定址與運算式求值的實作邊界。",
+      "challengesZh": "README 誠實記錄了已知限制：多重 literal 與 EQU 並存時 object code 偶有少 3 的情形，且 EQU 後方若含乘除或多運算元的算式、以及括號運算尚未支援，反映出組譯器相對定址與運算式求值的實作邊界。",
       "challengesEn": "The README honestly documents known limits: object code can occasionally be short by 3 when multiple literals and EQUs coexist, and EQU expressions involving multiplication/division, multiple operands, or parentheses are not yet supported — reflecting the practical edges of relative-addressing and expression evaluation in an assembler.",
       "demoFeasibility": {
         "canRunInBrowser": false,
@@ -955,9 +1134,9 @@
       "repoName": "Pipelined-CPU-Design",
       "titleZh": "流水線 MIPS-Lite CPU 設計",
       "titleEn": "Pipelined MIPS-Lite CPU Design",
-      "oneLinerZh": "用 Verilog 從零打造的五級流水線 MIPS-Lite CPU,可執行 13 道 MIPS 指令。",
+      "oneLinerZh": "用 Verilog 從零打造的五級流水線 MIPS-Lite CPU，可執行 13 道 MIPS 指令。",
       "oneLinerEn": "A five-stage pipelined MIPS-Lite CPU built from scratch in Verilog, executing 13 MIPS instructions.",
-      "descZh": "計算機組織課程團隊專案,以 Verilog 實作一顆可執行 13 道 MIPS 指令的五級流水線(IF/ID/EX/MEM/WB)CPU,並用 Icarus Verilog 模擬驗證、輸出波形觀察。資料路徑包含 ALU、自製乘法器(MULTU 搭配 Hi/Lo 暫存器)、以位移級串接而成的桶式位移器,以及四組流水線暫存器。Terry 主要負責乘法器與架構圖,並協助位移器與波形驗證。",
+      "descZh": "計算機組織課程團隊專案，以 Verilog 實作一顆可執行 13 道 MIPS 指令的五級流水線（IF/ID/EX/MEM/WB）CPU，並用 Icarus Verilog 模擬驗證、輸出波形觀察。資料路徑包含 ALU、自製乘法器（MULTU 搭配 Hi/Lo 暫存器）、以位移級串接而成的桶式位移器，以及四組流水線暫存器。Terry 主要負責乘法器與架構圖，並協助位移器與波形驗證。",
       "descEn": "A computer-organization course team project implementing a five-stage pipelined (IF/ID/EX/MEM/WB) MIPS-Lite CPU in Verilog that executes 13 MIPS instructions, verified via Icarus Verilog simulation and waveform inspection. The datapath includes the ALU, a hand-built multiplier (MULTU with Hi/Lo registers), a barrel shifter composed of cascaded shift stages, and four pipeline registers. Terry primarily built the multiplier and architecture diagrams, and assisted with the shifter and waveform verification.",
       "techStack": [
         "Verilog",
@@ -972,19 +1151,19 @@
         "canRunInBrowser": false,
         "notes": "純 Verilog RTL 硬體模擬專案,需以 Icarus Verilog 等 HDL 工具編譯與跑模擬(repo 內含 .vvp 編譯產物與 .vcd 波形檔),無前端、無法獨立靜態部署。不適合作為瀏覽器 live demo;若要展示,較合適的方式是放架構圖與波形截圖。"
       },
-      "challengesZh": "在團隊分工下整合 ALU、乘法器、桶式位移器與多級流水線暫存器,並透過波形比對驗證跨級資料傳遞與控制訊號的正確性。",
+      "challengesZh": "在團隊分工下整合 ALU、乘法器、桶式位移器與多級流水線暫存器，並透過波形比對驗證跨級資料傳遞與控制訊號的正確性。",
       "challengesEn": "Integrating the ALU, multiplier, barrel shifter, and multi-stage pipeline registers under a team division of labor, and validating cross-stage data flow and control signals through waveform comparison.",
       "highlights": [
         {
-          "zh": "五級流水線資料路徑:以 IF_ID / ID_EX / EX_MEM / MEM_WB 四組暫存器串接 IF/ID/EX/MEM/WB 五個階段。",
+          "zh": "五級流水線資料路徑：以 IF_ID / ID_EX / EX_MEM / MEM_WB 四組暫存器串接 IF/ID/EX/MEM/WB 五個階段。",
           "en": "Five-stage pipelined datapath with IF_ID / ID_EX / EX_MEM / MEM_WB registers connecting the IF/ID/EX/MEM/WB stages."
         },
         {
-          "zh": "自製運算單元:MULTU 乘法器搭配 Hi/Lo 暫存器,以及由 SLL1/2/4/8/16 串接而成的桶式位移器。",
+          "zh": "自製運算單元：MULTU 乘法器搭配 Hi/Lo 暫存器，以及由 SLL1/2/4/8/16 串接而成的桶式位移器。",
           "en": "Custom compute units: a MULTU multiplier with Hi/Lo registers, and a barrel shifter built from cascaded SLL1/2/4/8/16 stages."
         },
         {
-          "zh": "以 Icarus Verilog 編譯模擬並產生 VCD 波形,驗證 13 道 MIPS 指令的執行正確性。",
+          "zh": "以 Icarus Verilog 編譯模擬並產生 VCD 波形，驗證 13 道 MIPS 指令的執行正確性。",
           "en": "Compiled and simulated with Icarus Verilog, producing VCD waveforms to verify correct execution of all 13 MIPS instructions."
         }
       ]
@@ -996,9 +1175,11 @@
       "titleEn": "FSM Ticket Vending Machine",
       "oneLinerZh": "以 Verilog 有限狀態機模擬車站自動售票機的購票與找零流程。",
       "oneLinerEn": "A station ticket vending machine modeled as a Verilog finite state machine.",
-      "descZh": "課程作業:用 Verilog 將車站自動售票機建模為四狀態有限狀態機(選站算票價、計算總額、逐枚投幣累計、出票找零並重置)。支援 5 站起訖選擇(同站即月台票)、1~5 張票數,與 1/5/10/50 元逐枚投幣,投入金額不足時顯示尚需金額,足額後輸出找零與票數。",
+      "descZh": "課程作業：用 Verilog 將車站自動售票機建模為四狀態有限狀態機（選站算票價、計算總額、逐枚投幣累計、出票找零並重置）。支援 5 站起訖選擇（同站即月台票）、1~5 張票數，與 1/5/10/50 元逐枚投幣，投入金額不足時顯示尚需金額，足額後輸出找零與票數。",
       "descEn": "A coursework project that models a station ticket vending machine as a four-state Verilog FSM (fare calculation, total cost, coin-by-coin accumulation, then dispense change and reset). It supports origin/destination selection across 5 stations (same station = platform ticket), 1-5 tickets, and one-at-a-time 1/5/10/50-dollar coins, printing the remaining amount due when underpaid and the change plus ticket count once fully paid.",
-      "techStack": ["Verilog"],
+      "techStack": [
+        "Verilog"
+      ],
       "presentation": "academic",
       "githubUrl": "https://github.com/q86865511/FSM",
       "demoFeasibility": {

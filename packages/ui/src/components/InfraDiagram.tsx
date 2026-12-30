@@ -56,7 +56,7 @@ export function InfraDiagram({
       </title>
       <desc id="infra-desc">
         {t(
-          `訪客經 Cloudflare 邊緣(TLS、CDN,部署後自動清快取)與零入站 Tunnel 連到 Oracle Cloud ARM 自架主機,由 Caddy 依網域分流到主站與 ${subs.length} 個上線子站並反代 /api;GitHub Actions 依路徑分流,在雲端 build 與產生 PDF 後交給主機上的 runner 部署。`,
+          `訪客經 Cloudflare 邊緣（TLS、CDN，部署後自動清快取）與零入站 Tunnel 連到 Oracle Cloud ARM 自架主機，由 Caddy 依網域分流到主站與 ${subs.length} 個上線子站並反代 /api;GitHub Actions 依路徑分流，在雲端 build 與產生 PDF 後交給主機上的 runner 部署。`,
           `Visitors reach Cloudflare's edge (TLS, CDN, cache purged on every deploy), which forwards through a zero-inbound tunnel to a self-hosted Oracle Cloud ARM machine where Caddy routes each domain to the main site or one of ${subs.length} live subsites and proxies /api; path-filtered GitHub Actions build the site and PDFs in the cloud, then a runner on the host deploys them.`,
         )}
       </desc>
@@ -186,7 +186,7 @@ export function InfraDiagram({
         <rect
           x="12"
           y="210"
-          width="172"
+          width="150"
           height="96"
           rx="14"
           fill="var(--color-accent-dim)"
@@ -203,7 +203,7 @@ export function InfraDiagram({
         </text>
       </g>
       <line
-        x1="184"
+        x1="162"
         y1="258"
         x2="196"
         y2="258"

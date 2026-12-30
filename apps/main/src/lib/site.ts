@@ -7,9 +7,9 @@ export const profile = {
   github: "https://github.com/q86865511",
   linkedin: "https://www.linkedin.com/in/weilun-chou-a7b2453b8/",
   website: "https://terrychou.com",
-  locationZh: "桃園市,台灣",
+  locationZh: "桃園市，台灣",
   locationEn: "Taoyuan, Taiwan",
-  bioZh: "CS 碩士,擁有把 AI 系統實際建構並部署到生產環境的實務經驗。",
+  bioZh: "CS 碩士，擁有把 AI 系統實際建構並部署到生產環境的實務經驗。",
   bioEn:
     "A CS Master's graduate with hands-on experience building and deploying AI systems in production.",
 } as const;
@@ -33,13 +33,13 @@ export const eduItems = [
 
 /** 役期(單一來源):PDF 學歷段用 zh/en 整句,首頁歷程時間軸用 period/title/desc。 */
 export const serviceNote = {
-  zh: "兵役:義務役 2025/11 – 2026/3,已退伍",
+  zh: "兵役：義務役 2025/11 – 2026/3，已退伍",
   en: "Military service (mandatory), Nov 2025 – Mar 2026 — completed",
   periodZh: "2025/11 – 2026/3",
   periodEn: "Nov 2025 – Mar 2026",
   titleZh: "義務役",
   titleEn: "Military service",
-  descZh: "義務役服役期滿,已退伍。",
+  descZh: "義務役服役期滿，已退伍。",
   descEn: "Completed mandatory military service.",
 } as const;
 
@@ -63,6 +63,7 @@ export const skillGroups: SkillGroup[] = [
       "Go",
       "Rust",
       "C++",
+      "C#",
       "Java",
       "Assembly",
       "Verilog",
@@ -124,7 +125,7 @@ export const skillGroups: SkillGroup[] = [
     titleEn: "Game / Graphics",
     icon: "game",
     category: "neutral",
-    items: ["Godot 4", "GDScript", "C#", "raylib", "HTML5 Canvas"],
+    items: ["Unity 6", "Godot 4", "GDScript", "raylib", "HTML5 Canvas"],
   },
 ];
 
@@ -134,4 +135,50 @@ export const navLinks = [
   { href: "/#about", labelZh: "關於", labelEn: "About" },
   { href: "/#skills", labelZh: "技能", labelEn: "Skills" },
   { href: "/#contact", labelZh: "聯絡", labelEn: "Contact" },
+];
+
+export interface SiteLink {
+  href: string;
+  labelZh: string;
+  labelEn: string;
+  external?: boolean;
+}
+
+/** 頁尾:聯絡管道(首頁與詳情頁共用)。 */
+export const contactLinks: SiteLink[] = [
+  { href: `mailto:${profile.email}`, labelZh: "Email", labelEn: "Email" },
+  {
+    href: profile.github,
+    labelZh: "GitHub ↗",
+    labelEn: "GitHub ↗",
+    external: true,
+  },
+  {
+    href: profile.linkedin,
+    labelZh: "LinkedIn ↗",
+    labelEn: "LinkedIn ↗",
+    external: true,
+  },
+];
+
+/** 頁尾:下載檔。兩種語言的履歷都給明確入口;作品附件為靜態檔,產生器在 Work 倉。 */
+export const downloadLinks: SiteLink[] = [
+  {
+    href: "/resume-zh.pdf",
+    labelZh: "中文履歷",
+    labelEn: "Résumé (Chinese)",
+    external: true,
+  },
+  {
+    href: "/resume-en.pdf",
+    labelZh: "英文履歷",
+    labelEn: "Résumé (English)",
+    external: true,
+  },
+  {
+    href: "/portfolio-appendix.pdf",
+    labelZh: "作品附件（圖表版）",
+    labelEn: "Portfolio appendix (Chinese)",
+    external: true,
+  },
 ];

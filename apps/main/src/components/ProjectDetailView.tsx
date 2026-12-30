@@ -7,7 +7,7 @@ import {
   useLang,
   type ProjectDetailNav,
 } from "@resume/ui";
-import { navLinks, profile } from "@/lib/site";
+import { contactLinks, downloadLinks, navLinks, profile } from "@/lib/site";
 import { getProject, hasDetailPage, homeOrder, isWip } from "@/lib/projects";
 
 export function ProjectDetailView({ slug }: { slug: string }) {
@@ -32,48 +32,18 @@ export function ProjectDetailView({ slug }: { slug: string }) {
     ? {
         status: "wip" as const,
         label: t("進行中", "WIP"),
-        ariaLabel: t("狀態:開發中", "Status: work in progress"),
+        ariaLabel: t("狀態：開發中", "Status: work in progress"),
       }
     : project.liveUrl
       ? {
           status: "live" as const,
-          label: "Live",
-          ariaLabel: t("狀態:可線上使用", "Status: live"),
+          label: t("已上線", "Live"),
+          ariaLabel: t("狀態：可線上使用", "Status: live"),
         }
-      : { status: "showcase" as const, label: "Showcase" };
+      : undefined;
 
   const pdfHref = t("/resume-zh.pdf", "/resume-en.pdf");
   const footerNav = navLinks.filter((l) => l.href !== "/#contact");
-  const contactLinks = [
-    { href: `mailto:${profile.email}`, labelZh: "Email", labelEn: "Email" },
-    {
-      href: profile.github,
-      labelZh: "GitHub ↗",
-      labelEn: "GitHub ↗",
-      external: true,
-    },
-    {
-      href: profile.linkedin,
-      labelZh: "LinkedIn ↗",
-      labelEn: "LinkedIn ↗",
-      external: true,
-    },
-  ];
-  const downloadLinks = [
-    {
-      href: "/resume-zh.pdf",
-      labelZh: "中文履歷 PDF",
-      labelEn: "Résumé PDF (Chinese)",
-      external: true,
-    },
-    {
-      href: "/resume-en.pdf",
-      labelZh: "英文履歷 PDF (English)",
-      labelEn: "Résumé PDF (English)",
-      external: true,
-    },
-  ];
-
   return (
     <>
       <a href="#main" className="skip-link">

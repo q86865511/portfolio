@@ -39,7 +39,7 @@ export function Hero(props: HeroProps) {
   const { t } = useLang();
 
   return (
-    <section className="pt-8 pb-7 lg:pt-9" aria-labelledby="hero-h1">
+    <section className="pt-7 pb-6 lg:pt-8" aria-labelledby="hero-h1">
       <div className="container grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] gap-7 lg:gap-8 items-center">
         <div>
           <h1
@@ -108,7 +108,7 @@ export function Hero(props: HeroProps) {
                 variant="icon"
                 href={props.githubUrl}
                 aria-label={t(
-                  "GitHub 個人頁(另開新視窗)",
+                  "GitHub 個人頁（另開新視窗）",
                   "GitHub profile (opens in new tab)",
                 )}
                 rel="noopener noreferrer"
@@ -121,7 +121,7 @@ export function Hero(props: HeroProps) {
                 variant="icon"
                 href={props.linkedinUrl}
                 aria-label={t(
-                  "LinkedIn(另開新視窗)",
+                  "LinkedIn（另開新視窗）",
                   "LinkedIn (opens in new tab)",
                 )}
                 rel="noopener noreferrer"

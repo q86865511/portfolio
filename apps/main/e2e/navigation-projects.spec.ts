@@ -88,6 +88,10 @@ test("首頁先展示線上作品再接研究代表作，其他作品不重複�
   await expect(page.locator("#projects article")).toHaveCount(4);
   await expect(page.locator("#featured article")).toHaveCount(2);
   await expect(page.locator("#projects img")).toHaveCount(4);
+  // 卡片標題一律先到站內詳情頁,線上版由按鈕直連。
+  await expect(
+    page.locator("#projects").getByRole("link", { name: /魂晶獵手/ }),
+  ).toHaveAttribute("href", "/projects/soulshard-hunter/");
   // 上線專案只出現在第一區,其他作品不再重複。
   await expect(
     page
@@ -134,7 +138,7 @@ test("作品卡片呈現易讀標題、代表技術與精簡摘要", async ({ pa
   ).toBeAttached();
   const detail = await page.request.get("/projects/ai-deployment-pipeline/");
   expect(detail.ok()).toBeTruthy();
-  expect(await detail.text()).toContain("多批次多精度效能評測");
+  expect(await detail.text()).toContain("自動化管線會針對多種批次大小");
 });
 
 test("重排後首頁在手機、平板及桌面皆無水平溢出", async ({ page }) => {

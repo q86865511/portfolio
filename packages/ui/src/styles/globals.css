@@ -142,6 +142,16 @@
     letter-spacing: -0.02em;
   }
 
+  /* 只用在英文:中文沒有詞界,balance 會把詞從中間切開 */
+  html[lang="en"] :is(h1, h2, h3) {
+    text-wrap: balance;
+  }
+
+  /* 段落避免末行只剩一兩個字(不支援的瀏覽器照常換行) */
+  p {
+    text-wrap: pretty;
+  }
+
   a {
     color: inherit;
     text-decoration: none;

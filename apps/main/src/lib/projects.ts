@@ -179,15 +179,11 @@ export function homeOrder(): Project[] {
 
 /**
  * 專案主連結規則:
- * - 'live-demo' → liveUrl(外連)
- * - 'showcase'  → 站內 /projects/[slug]
+ * - 有詳情頁(showcase / live-demo)→ 站內 /projects/[slug];線上版由卡片的「線上體驗」按鈕直連
  * - 'external' / 'academic' → githubUrl(外連)
  */
 export function primaryLink(p: Project): { href: string; external: boolean } {
-  if (p.presentation === "live-demo" && p.liveUrl) {
-    return { href: p.liveUrl, external: true };
-  }
-  if (p.presentation === "showcase") {
+  if (hasDetailPage(p)) {
     return { href: `/projects/${p.slug}/`, external: false };
   }
   return { href: p.githubUrl, external: true };
@@ -212,7 +208,7 @@ const RESUME_SECTIONS: ResumeSection[] = [
     slugs: ["smart-pedestrian-navigation", "ai-deployment-pipeline"],
   },
   {
-    titleZh: "個人專案 (Side Projects)",
+    titleZh: "個人專案（Side Projects）",
     titleEn: "Side Projects",
     slugs: [
       "erp-system",

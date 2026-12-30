@@ -27,7 +27,7 @@ export function Section({
     <section
       id={id}
       aria-labelledby={hid}
-      className={cn("py-8 scroll-mt-20", className)}
+      className={cn("py-7 scroll-mt-16", className)}
     >
       <div className="container">
         {withHeader && (

@@ -29,7 +29,7 @@ const fontMono = Chivo_Mono({
 
 const title = "周暐倫 Terry — 全端 / AI-ML 部署 / DevOps 工程師";
 const description =
-  "周暐倫 Terry 的工程師作品集:全端開發、把 ML 模型送上生產環境、以及 DevOps / 雲端自動化部署。CS 碩士,桃園 / 遠端。";
+  "周暐倫 Terry 的工程師作品集：全端開發、把 ML 模型送上生產環境、以及 DevOps / 雲端自動化部署。CS 碩士，桃園 / 遠端。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -113,9 +113,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{
             __html: `<!--
 THESIS: recruiter trust in 30s via verifiable evidence; refuses the dark-terminal + neon-accent developer-portfolio default.
-OWN-WORLD: paper-light ground #F6F7F9 with derived navy-ink dark theme; three-axis color system: blue #2563EB fullstack / violet #7C3AED AI-ML / green #047857 DevOps; geometric circle-plane signature art; Schibsted Grotesk + Noto Sans TC + Chivo Mono.
+OWN-WORLD: paper-light ground #F6F7F9 with derived navy-ink dark theme; three-axis color system: blue #2563EB fullstack / violet #7C3AED AI-ML / green #047857 DevOps; Schibsted Grotesk + Noto Sans TC + Chivo Mono.
 STORY: HR reads a credible modern professional, downloads the PDF or emails; tech leads verify via live demos and project pages.
-FIRST VIEWPORT: nav with resume button; left: name, tri-color role line, lede, open-to-work status; right: geometric art panel; true-number stat strip below.
+FIRST VIEWPORT: nav with resume button; left: name, tri-color role line, lede, open-to-work status; right: live deployment diagram; true-number stat strip below.
 FORM: user-pinned reference image (modern light recruiting portfolio), pin supersedes roll; seed key 45830d90.
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, and DESIGN.md.
 -->`,
