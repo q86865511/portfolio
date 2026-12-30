@@ -81,7 +81,7 @@ export function Nav({
         </a>
 
         <nav
-          className="hidden md:flex gap-6 items-center"
+          className="hidden md:flex gap-5 lg:gap-6 items-center"
           aria-label={t("主導覽", "Main navigation")}
         >
           {links.map((link) => (
@@ -106,18 +106,18 @@ export function Nav({
                 size="sm"
                 href={pdfHref}
                 rel="noopener"
-                className="hidden md:inline-flex"
+                className="hidden lg:inline-flex"
               >
                 <Download className="h-4 w-4" aria-hidden="true" />
                 {t("下載履歷", "Download résumé")}
               </Button>
-              {/* 行動版:履歷下載收成 icon 鈕,首屏即可觸及(HR 主要行動) */}
+              {/* 行動版與平板:履歷下載收成 icon 鈕,首屏即可觸及(HR 主要行動) */}
               <Button
                 as="a"
                 variant="icon"
                 href={pdfHref}
                 rel="noopener"
-                className="md:hidden"
+                className="lg:hidden"
                 aria-label={t("下載 PDF 履歷", "Download résumé (PDF)")}
               >
                 <Download className="h-5 w-5" aria-hidden="true" />

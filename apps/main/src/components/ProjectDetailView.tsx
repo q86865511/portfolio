@@ -1,14 +1,14 @@
 "use client";
 
+import { ProjectDetail, useLang, type ProjectDetailNav } from "@resume/ui";
 import {
-  Footer,
-  Nav,
-  ProjectDetail,
-  useLang,
-  type ProjectDetailNav,
-} from "@resume/ui";
-import { navLinks, profile } from "@/lib/site";
-import { getProject, hasDetailPage, homeOrder, isWip } from "@/lib/projects";
+  DESIGN_CASES,
+  getProject,
+  hasDetailPage,
+  homeOrder,
+  isWip,
+} from "@/lib/projects";
+import { SiteShell } from "./SiteShell";
 
 export function ProjectDetailView({ slug }: { slug: string }) {
   const { t } = useLang();
@@ -32,55 +32,18 @@ export function ProjectDetailView({ slug }: { slug: string }) {
     ? {
         status: "wip" as const,
         label: t("進行中", "WIP"),
-        ariaLabel: t("狀態:開發中", "Status: work in progress"),
+        ariaLabel: t("狀態：開發中", "Status: work in progress"),
       }
     : project.liveUrl
       ? {
           status: "live" as const,
-          label: "Live",
-          ariaLabel: t("狀態:可線上使用", "Status: live"),
+          label: t("已上線", "Live"),
+          ariaLabel: t("狀態：可線上使用", "Status: live"),
         }
-      : { status: "showcase" as const, label: "Showcase" };
-
-  const pdfHref = t("/resume-zh.pdf", "/resume-en.pdf");
-  const footerNav = navLinks.filter((l) => l.href !== "/#contact");
-  const contactLinks = [
-    { href: `mailto:${profile.email}`, labelZh: "Email", labelEn: "Email" },
-    {
-      href: profile.github,
-      labelZh: "GitHub ↗",
-      labelEn: "GitHub ↗",
-      external: true,
-    },
-    {
-      href: profile.linkedin,
-      labelZh: "LinkedIn ↗",
-      labelEn: "LinkedIn ↗",
-      external: true,
-    },
-  ];
-  const downloadLinks = [
-    {
-      href: "/resume-zh.pdf",
-      labelZh: "中文履歷 PDF",
-      labelEn: "Résumé PDF (Chinese)",
-      external: true,
-    },
-    {
-      href: "/resume-en.pdf",
-      labelZh: "英文履歷 PDF (English)",
-      labelEn: "Résumé PDF (English)",
-      external: true,
-    },
-  ];
+      : undefined;
 
   return (
-    <>
-      <a href="#main" className="skip-link">
-        {t("跳至主要內容", "Skip to content")}
-      </a>
-      <Nav links={navLinks} brandName={profile.brand} pdfHref={pdfHref} />
-      <main id="main">
+    <SiteShell>
         <ProjectDetail
           title={t(project.titleZh, project.titleEn)}
           oneLiner={t(project.oneLinerZh, project.oneLinerEn)}
@@ -103,17 +66,10 @@ export function ProjectDetailView({ slug }: { slug: string }) {
           }
           repoName={project.repoName}
           status={status}
+          designHref={DESIGN_CASES[slug]}
           prev={prevP ? toNav(prevP) : undefined}
           next={nextP ? toNav(nextP) : undefined}
         />
-      </main>
-      <Footer
-        brandName={profile.brand}
-        navLinks={footerNav}
-        contactLinks={contactLinks}
-        downloadLinks={downloadLinks}
-        year={Number(process.env.NEXT_PUBLIC_BUILD_YEAR)}
-      />
-    </>
+    </SiteShell>
   );
 }

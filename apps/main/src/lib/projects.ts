@@ -88,6 +88,12 @@ const TIER_MAP: Record<string, Tier> = {
 /** WIP 專案 slug(文案已含 WIP)。 */
 const WIP_SLUGS = new Set<string>(["cyclepact"]);
 
+/** 有設計案例頁的專案 → 案例頁路徑(詳情頁據此顯示「看設計案例」)。 */
+export const DESIGN_CASES: Record<string, string> = {
+  "erp-system": "/design/ink-ledger/",
+  "soulshard-hunter": "/design/soulshard-art/",
+};
+
 export function tierOf(slug: string): Tier {
   return TIER_MAP[slug] ?? "academic";
 }
@@ -179,15 +185,11 @@ export function homeOrder(): Project[] {
 
 /**
  * 專案主連結規則:
- * - 'live-demo' → liveUrl(外連)
- * - 'showcase'  → 站內 /projects/[slug]
+ * - 有詳情頁(showcase / live-demo)→ 站內 /projects/[slug];線上版由卡片的「線上體驗」按鈕直連
  * - 'external' / 'academic' → githubUrl(外連)
  */
 export function primaryLink(p: Project): { href: string; external: boolean } {
-  if (p.presentation === "live-demo" && p.liveUrl) {
-    return { href: p.liveUrl, external: true };
-  }
-  if (p.presentation === "showcase") {
+  if (hasDetailPage(p)) {
     return { href: `/projects/${p.slug}/`, external: false };
   }
   return { href: p.githubUrl, external: true };
@@ -212,7 +214,7 @@ const RESUME_SECTIONS: ResumeSection[] = [
     slugs: ["smart-pedestrian-navigation", "ai-deployment-pipeline"],
   },
   {
-    titleZh: "個人專案 (Side Projects)",
+    titleZh: "個人專案（Side Projects）",
     titleEn: "Side Projects",
     slugs: [
       "erp-system",

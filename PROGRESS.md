@@ -1,9 +1,24 @@
 # PROGRESS — 履歷入口網站
 
 ## 目前狀態
-**主站與四個 live demo 子站運作中**,採 Oracle Cloud ARM + Cloudflare Tunnel 與獨立 CI/CD。**2026-10-23 本輪修改已完成本機驗證、待 PR 合併部署**:修復詳情頁跨頁導覽並補雙語履歷入口,首頁改為代表作與線上體驗優先,作品卡使用易讀標題、精簡雙語摘要與明確挑選的代表技術。維持既有專案分層、22 筆內容與 PDF 的 9 案收錄順序。雙語履歷與 11 頁作品附件已同步校正智慧導航標題。
+**主站與四個 live demo 子站運作中**,採 Oracle Cloud ARM + Cloudflare Tunnel 與獨立 CI/CD。最新一輪(2026-12-30)為內容更新、美術重新審核、套件安全更新,以及新增設計案例與互動實驗室,待 PR 合併部署。內容 22 筆、PDF 收錄 9 案的順序不變。
 
 ## 已完成
+- [2026-12-30] **設計案例兩頁 + 互動實驗室**(展示 UI/UX,使用者同意「都試試看」):
+  - **`/design/ink-ledger/`**:ERP「墨青帳房」設計系統案例。用該專案自己的色票與襯線字(CSS module 限定範圍),含用色比例、可操作的朱印、固定截圖的捲動講解(`ScreenTour`,IntersectionObserver 切換鏡頭)、深淺色拖曳對照、三個規範例外。內容依據 ERPSystem 的 `frontend/design.md` 與 README。
+  - **`/design/soulshard-art/`**:魂晶獵手美術改版案例。圖示與角色前後對照(取自該 repo 的 contact sheet)、第一次整批退回的紀錄、色覺模擬光束;明寫尚未做真人測試。內容依據 ROUND28 / ROUND29 紀錄。
+  - **`/lab/`**:五個可操作元件(借貸表單、朱印狀態、光束色覺模擬、用量雙環、部署路徑),每個寫問題與解法。
+  - **共用**:`packages/ui` 新增 `CompareSlider`(原生 range,支援鍵盤);`SiteShell` 收攏首頁以外各頁的導覽與頁尾;首頁新增「設計與互動」區塊(`#design`)與導覽項;詳情頁依 `DESIGN_CASES` 顯示「看設計案例」;點卡片時封面放大成詳情頁大圖(MPA View Transitions)。
+  - **修正**:導覽加一項後,英文版 768px 溢出 64px,平板的下載履歷改為 icon 鈕。
+  - **驗證**:typecheck / lint / build 綠;e2e 21 passed(新增 `design-lab.spec.ts` 9 項)。
+- [2026-12-30] **內容更新 + 美術重新審核 + 套件安全更新**:
+  - **內容**:Cyclepact 依其 repo 現況改寫(八章主線可玩到結局、561 隻精靈、143 張地圖、20 屬性、HD-2D 3D 世界;原本還寫第一章可玩、500 隻、URP 2D、舊存檔可升級);魂晶獵手改為 V2.2,連線由「房主瀏覽器運算」更正為伺服器權威,並更正「無任何外部素材」(實際有 27 張肖像與 12 首實錄配樂);技能加 C# 與 Unity 6。
+  - **封面**:9 張改成直接放產品畫面(ERP、ServerMonitor、mcpglass、AI 用量監控取自各 repo 截圖,魂晶獵手為本機執行 V2.2 的標題畫面,Steam 自舊封面裁出,Cyclepact 用遊戲主視覺,碩論用系統架構圖,專題用 2×2 示意圖並標明);分享圖重產;移除會蓋掉新封面的 `generate-covers.mjs`。
+  - **版面**:線上作品桌機改為一張橫式大卡加三張;統計列去圖示底;技術棧由六張徽章卡改清單;關於我改左文字右歷程;移除 Showcase 徽章與 Notable / Mini / Academic 英文分層名;詳情頁拿掉裝飾圖形,「線上體驗」移到 GitHub 前;區塊間距縮小;架構圖箭頭加長。
+  - **文字**:全站中文改全形標點(projects.json、site.ts、元件、PDF 摘要);修正 PostgreSQL / Redis / Vite / Canvas 被標成 DevOps 綠。
+  - **套件**:Next 15.5.31、React 19.3.1 等同主版號內更新,`pnpm audit` 70 → 6(剩下的都在 puppeteer 23 的開發相依);主版號(Next 16、Tailwind 4、TypeScript 7、puppeteer 26)未動。
+  - **測試**:修正 `navigation-projects.spec.ts` 仍比對 #38 已改掉的「多批次多精度」字樣(main 的 CI 自 2026-11-23 起因此失敗)。
+  - **待辦**:作品附件 PDF 的產生器在 repo 外,Cyclepact 與魂晶獵手頁仍是舊內容,需在本機重產。
 - [2026-11-24] **作品附件:專題與碩論頁換圖並加流程**:專題主圖改為面試簡報的 2×2 示意圖(說明照實寫「語音停車提示」,並註明非實機畫面),碩論主圖改為簡報的系統架構圖;兩頁各加 6 步驟流程條(碩論不寫批次數字,使用者裁決)。產生器在 repo 外 `gen_appendix.py`(`HERO_GRID`/`FLOW`);附件 11 頁、無溢出、無 Type3,約 9.1 MB。
 - [2026-11-24] **履歷與作品附件:白話改寫＋黃色螢光筆重點**(使用者指定樣式 A「黃色螢光筆」、改原始碼):
   - `projects.json` 九個履歷專案的 `oneLinerZh/En` 與前 3–4 條 highlights 改白話(術語換成做了什麼、為什麼),事實與數字不變,仍守面試手冊勘誤口徑(Triton 不在量測路徑、批次預設 1/2/4/8/16、每組上限 10 次)。

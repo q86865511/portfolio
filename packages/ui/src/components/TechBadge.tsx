@@ -45,13 +45,10 @@ const INFRA_TERMS = new Set(
     "caddy",
     "aws ec2",
     "pm2",
-    "postgresql",
-    "redis",
-    "cuda",
     "linux/arm64",
-    "vite",
-    "canvas",
-    "canvas api",
+    "docker compose",
+    "cloudflare tunnel",
+    "nginx",
   ].map((s) => s.toLowerCase()),
 );
 

@@ -39,6 +39,8 @@ export interface ProjectDetailProps {
   period?: string;
   /** repo 名稱(首頁卡片不顯示,技術讀者在詳情頁對照用)。 */
   repoName?: string;
+  /** 設計案例頁路徑(有寫案例的專案才有)。 */
+  designHref?: string;
   /** 上一個 / 下一個專案(主站 /projects/[slug])。 */
   prev?: ProjectDetailNav;
   next?: ProjectDetailNav;
@@ -80,7 +82,7 @@ export function ProjectDetail(props: ProjectDetailProps) {
   const { t } = useLang();
 
   return (
-    <article className="container py-9 max-w-[1120px]">
+    <article className="container pt-6 pb-8">
       {/* 麵包屑 + 返回 */}
       <nav
         aria-label={t("麵包屑", "Breadcrumb")}
@@ -99,22 +101,8 @@ export function ProjectDetail(props: ProjectDetailProps) {
 
       {/* 頁首 */}
       <header className="mb-7">
-        {/* 簽名幾何回聲:三軸色面語言(藍/紫/綠) */}
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 96 24"
-          className="h-[20px] w-auto mb-4"
-        >
-          <path
-            d="M0 24 A24 24 0 0 1 24 0 L24 24 Z"
-            fill="var(--color-accent)"
-          />
-          <circle cx="48" cy="12" r="12" fill="var(--color-brand)" />
-          <path d="M48 0 A12 12 0 0 1 48 24 Z" fill="var(--color-text)" />
-          <path d="M72 24 A12 12 0 0 1 96 24 Z" fill="var(--color-infra)" />
-        </svg>
-        <div className="flex items-start justify-between gap-4 flex-wrap mb-3">
-          <h1 style={{ fontSize: "clamp(31px,5vw,39px)" }}>{props.title}</h1>
+        <div className="flex items-center gap-x-4 gap-y-2 flex-wrap mb-3">
+          <h1 style={{ fontSize: "clamp(31px,5vw,49px)" }}>{props.title}</h1>
           {props.status && <StatusBadge {...props.status} />}
         </div>
         <p className="text-lg text-text-muted mb-4 max-w-measure">
@@ -151,6 +139,18 @@ export function ProjectDetail(props: ProjectDetailProps) {
           </ul>
         )}
         <div className="flex flex-wrap gap-3">
+          {props.liveUrl && (
+            <Button
+              as="a"
+              variant="primary"
+              href={props.liveUrl}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              {t("線上體驗", "Live demo")}
+              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </Button>
+          )}
           {props.githubUrl && (
             <Button
               as="a"
@@ -164,16 +164,10 @@ export function ProjectDetail(props: ProjectDetailProps) {
               <ExternalLink className="h-4 w-4" aria-hidden="true" />
             </Button>
           )}
-          {props.liveUrl && (
-            <Button
-              as="a"
-              variant="primary"
-              href={props.liveUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              {t("線上體驗 / Live demo", "Live demo")}
-              <ExternalLink className="h-4 w-4" aria-hidden="true" />
+          {props.designHref && (
+            <Button as="a" variant="secondary" href={props.designHref}>
+              {t("看設計案例", "Design case study")}
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           )}
         </div>
@@ -186,7 +180,7 @@ export function ProjectDetail(props: ProjectDetailProps) {
           alt=""
           width={1408}
           height={792}
-          className="block w-full rounded-lg border border-border shadow-sm mb-8"
+          className="block w-full rounded-lg border border-border shadow-sm mb-8 [view-transition-name:project-cover]"
         />
       )}
 

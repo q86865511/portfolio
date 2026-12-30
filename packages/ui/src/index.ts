@@ -26,6 +26,10 @@ export {
 export { Nav, type NavProps, type NavLink } from "./components/Nav";
 export { Hero, type HeroProps } from "./components/Hero";
 export { InfraDiagram, type InfraDiagramProps } from "./components/InfraDiagram";
+export {
+  CompareSlider,
+  type CompareSliderProps,
+} from "./components/CompareSlider";
 export { Reveal, type RevealProps } from "./components/Reveal";
 export { Section, type SectionProps } from "./components/Section";
 export { LangToggle } from "./components/LangToggle";

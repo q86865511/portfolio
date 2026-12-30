@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowUpRight, Github, Play } from "lucide-react";
-import { type ReactNode } from "react";
+import { type MouseEvent, type ReactNode } from "react";
 import { cn } from "../lib/cn";
 import { useLang } from "../providers/LangProvider";
 import { Button } from "./Button";
@@ -38,10 +38,16 @@ interface BaseCardProps {
   className?: string;
 }
 
-function ActionButtons({ actions }: { actions: CardAction[] }) {
+function ActionButtons({
+  actions,
+  className,
+}: {
+  actions: CardAction[];
+  className?: string;
+}) {
   const { t } = useLang();
   return (
-    <div className="flex flex-wrap gap-3 mt-auto">
+    <div className={cn("flex flex-wrap gap-2 mt-auto", className)}>
       {actions.map((a, i) => (
         <Button
           key={i}
@@ -65,16 +71,22 @@ function ActionButtons({ actions }: { actions: CardAction[] }) {
 }
 
 /** 卡片頂部封面圖帶(16:9);decorative,標題等資訊另有文字呈現故 alt 留空。 */
-function CoverImage({ src }: { src: string }) {
+function CoverImage({ src, className }: { src: string; className?: string }) {
   return (
-    <div className="border-b border-border overflow-hidden bg-surface-2">
+    <div
+      className={cn(
+        "border-b border-border overflow-hidden bg-surface-2",
+        className,
+      )}
+    >
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img
+        data-cover
         src={src}
         alt=""
         loading="lazy"
-        width={1200}
-        height={675}
+        width={1408}
+        height={792}
         className="block w-full aspect-video object-cover"
       />
     </div>
@@ -143,6 +155,22 @@ function KindTag({ label, className }: { label: string; className?: string }) {
   );
 }
 
+/**
+ * 點卡片進詳情頁時,替這張封面掛上與詳情頁大圖相同的 view-transition-name,
+ * 瀏覽器就會把封面放大成大圖(MPA View Transitions)。名稱同頁只能有一個,
+ * 所以點擊當下才掛、並先清掉上一張;不支援的瀏覽器只是照常換頁。
+ */
+function nameCoverForTransition(e: MouseEvent<HTMLElement>) {
+  const link = (e.target as HTMLElement).closest("a");
+  if (!link?.getAttribute("href")?.startsWith("/projects/")) return;
+  document
+    .querySelectorAll<HTMLElement>("[data-cover]")
+    .forEach((el) => el.style.removeProperty("view-transition-name"));
+  e.currentTarget
+    .querySelector<HTMLElement>("[data-cover]")
+    ?.style.setProperty("view-transition-name", "project-cover");
+}
+
 // 卡片基底:白面 + 細邊 + 軟陰影,hover 微浮加深(深色主題自動取對應變數)。
 const cardBase =
   "card-surface border border-border rounded-lg relative min-w-0 overflow-hidden flex flex-col shadow-sm transition-all duration-DEFAULT ease-ease hover:border-border-strong hover:-translate-y-[3px] hover:shadow-md";
@@ -168,24 +196,17 @@ export function FeaturedCard({
   className,
 }: FeaturedCardProps) {
   return (
-    <article className={cn(cardBase, "group", className)}>
-      {cover ? (
-        // 有封面時 kind 疊在封面左上角(KindTag 底色不透明,壓在圖上仍可讀)。
-        <div className="relative">
-          <CoverImage src={cover} />
-          {kind && (
-            <KindTag label={kind} className="absolute left-4 top-4 z-10" />
-          )}
-        </div>
-      ) : (
-        <div className="relative">
-          <PlanesBand seed={patternSeed} />
-          {kind && (
-            <KindTag label={kind} className="absolute left-4 top-4 z-10" />
-          )}
-        </div>
-      )}
+    <article
+      className={cn(cardBase, "group", className)}
+      onClickCapture={nameCoverForTransition}
+    >
+      {cover ? <CoverImage src={cover} /> : <PlanesBand seed={patternSeed} />}
       <div className="p-5 flex flex-col flex-1">
+        {kind && (
+          <div className="mb-2">
+            <KindTag label={kind} />
+          </div>
+        )}
         <div className="flex items-start justify-between gap-3 mb-3">
           <h3 className="text-xl min-w-0 break-words">
             <CardTitle
@@ -221,6 +242,11 @@ export function FeaturedCard({
 }
 
 /* ─────────────── NotableCard ─────────────── */
+export interface NotableCardProps extends BaseCardProps {
+  /** 桌機(lg)改為左圖右文的橫式大卡,作為一組卡片的主打。 */
+  lead?: boolean;
+}
+
 export function NotableCard({
   title,
   titleHref,
@@ -232,19 +258,40 @@ export function NotableCard({
   desc,
   techStack = [],
   actions = [],
+  lead = false,
   className,
-}: BaseCardProps) {
+}: NotableCardProps) {
   return (
-    <article className={cn(cardBase, "group", className)}>
-      {cover && <CoverImage src={cover} />}
-      <div className="p-5 flex flex-col flex-1">
+    <article
+      className={cn(
+        cardBase,
+        "group",
+        lead && "lg:grid lg:grid-cols-[1.55fr_1fr]",
+        className,
+      )}
+      onClickCapture={nameCoverForTransition}
+    >
+      {cover && (
+        <CoverImage
+          src={cover}
+          className={lead ? "lg:border-b-0 lg:border-r" : undefined}
+        />
+      )}
+      <div
+        className={cn(
+          "p-5 flex flex-col flex-1",
+          lead && "lg:p-6 lg:justify-center",
+        )}
+      >
         {kind && (
           <div className="mb-2">
             <KindTag label={kind} />
           </div>
         )}
         <div className="flex items-start justify-between gap-3 mb-3">
-          <h3 className="text-lg min-w-0 break-words">
+          <h3
+            className={cn("text-lg min-w-0 break-words", lead && "lg:text-xl")}
+          >
             <CardTitle
               title={title}
               href={titleHref}
@@ -262,7 +309,14 @@ export function NotableCard({
           </p>
         )}
         {desc && (
-          <p className="text-text-muted text-sm mb-4 line-clamp-3">{desc}</p>
+          <p
+            className={cn(
+              "text-text-muted text-sm mb-4 line-clamp-3",
+              lead && "lg:text-base lg:line-clamp-none",
+            )}
+          >
+            {desc}
+          </p>
         )}
         {techStack.length > 0 && (
           <div className="flex flex-wrap gap-2 mb-5">
@@ -271,7 +325,12 @@ export function NotableCard({
             ))}
           </div>
         )}
-        {actions.length > 0 && <ActionButtons actions={actions} />}
+        {actions.length > 0 && (
+          <ActionButtons
+            actions={actions}
+            className={lead ? "lg:mt-0" : undefined}
+          />
+        )}
       </div>
     </article>
   );

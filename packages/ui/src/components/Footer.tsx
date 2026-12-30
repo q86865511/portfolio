@@ -60,7 +60,7 @@ export function Footer({
             {downloadLinks.length > 0 && (
               <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
                 <span className="text-xs font-mono uppercase tracking-[0.03em] text-text-subtle">
-                  {t("下載", "Download")}
+                  {t("下載 PDF", "PDF")}
                 </span>
                 {downloadLinks.map((link) => (
                   <FooterAnchor key={link.href} link={link} />

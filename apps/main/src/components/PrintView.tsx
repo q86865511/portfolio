@@ -31,7 +31,7 @@ const SUMMARY_MARKS = {
 };
 
 const SUMMARY = {
-  zh: "國立中央大學資訊工程碩士(2025/6 畢業,義務役已退伍)。專長是把 AI 模型真正送上線:碩士論文做了一套 YOLOv8 部署平台,能自動把模型轉成更快的 TensorRT 格式、量測速度與準確度,並用 Prometheus/Grafana 監控 GPU 資源。退伍後獨立完成多個作品,其中四個自己架站上線、任何人都能打開來看(製造業 ERP、Steam 特價追蹤、美食推薦地圖、瀏覽器遊戲),也用 Rust、Go 寫了維運工具(AI 工具流量監視器、遊戲伺服器管理平台)。習慣把設計取捨寫成文件、用測試守住品質。",
+  zh: "國立中央大學資訊工程碩士（2025/6 畢業，義務役已退伍）。專長是把 AI 模型真正送上線：碩士論文做了一套 YOLOv8 部署平台，能自動把模型轉成更快的 TensorRT 格式、量測速度與準確度，並用 Prometheus/Grafana 監控 GPU 資源。退伍後獨立完成多個作品，其中四個自己架站上線、任何人都能打開來看（製造業 ERP、Steam 特價追蹤、美食推薦地圖、瀏覽器遊戲），也用 Rust、Go 寫了維運工具（AI 工具流量監視器、遊戲伺服器管理平台）。習慣把設計取捨寫成文件、用測試守住品質。",
   en: "M.S. in Computer Science & Information Engineering, National Central University (Jun 2025; military service completed). I specialize in getting AI models into production: my thesis built a YOLOv8 deployment platform that automatically converts models to the faster TensorRT format, measures speed and accuracy, and monitors GPU resources with Prometheus/Grafana. Since then I have built several projects on my own; four are self-hosted and live for anyone to visit (a manufacturing ERP, a Steam deals tracker, a restaurant-picker map, a browser game), plus Rust and Go ops tools (an AI-tool traffic monitor and a game-server manager). I write down design trade-offs and protect quality with tests.",
 };
 

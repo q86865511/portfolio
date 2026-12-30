@@ -1,0 +1,145 @@
+/* 墨青帳房(Ink Ledger)的色票,數值取自 ERPSystem/frontend/design.md。
+   只在這個範圍內生效,不影響本站自己的 token。 */
+.scope {
+  --ink: #123f3c;
+  --ink-band: #123f3c;
+  --ink-strong: #123f3c;
+  --on-ink: #ffffff;
+  --seal: #c43d2f;
+  --paper: #faf9f6;
+  --paper-2: #f2f0ea;
+  --paper-card: #ffffff;
+  --paper-line: #e5e2d9;
+  --paper-text: #1c2321;
+  --paper-muted: #4a4d46;
+  --serif: var(--font-serif-tc, "Noto Serif TC"), "Source Serif 4", Georgia, serif;
+}
+:global([data-theme="dark"]) .scope {
+  --ink: #67998f;
+  --ink-band: #0f332f;
+  --ink-strong: #8ab3ac;
+  --on-ink: #121917;
+  --seal: #d06853;
+  --paper: #121917;
+  --paper-2: #26322e;
+  --paper-card: #1d2724;
+  --paper-line: #2e3a35;
+  --paper-text: #e5e2d9;
+  --paper-muted: #a6b3ac;
+}
+
+.serif {
+  font-family: var(--serif);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ── 朱印:圓形雙框(短中文)/ 圓角矩形雙框(其他),旋轉 -8 度 ── */
+.stamp,
+.stampRect,
+.inkStamp,
+.pending,
+.draft {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  line-height: 1;
+}
+.stamp,
+.stampRect {
+  position: relative;
+  font-family: var(--serif);
+  font-weight: 700;
+  color: var(--seal);
+  border: 0.0375em solid var(--seal);
+  border-width: max(1.5px, 0.12em);
+  transform: rotate(-8deg);
+}
+.stamp {
+  width: 3.7em;
+  height: 3.7em;
+  border-radius: 50%;
+}
+.stampRect {
+  padding: 0.6em 0.95em;
+  border-radius: 0.5em;
+}
+.stamp::before,
+.stampRect::before {
+  content: "";
+  position: absolute;
+  inset: 0.17em;
+  border: 1px solid var(--seal);
+  border-radius: inherit;
+}
+.inkStamp {
+  font-family: var(--serif);
+  font-weight: 700;
+  padding: 0.55em 0.9em;
+  border-radius: 0.5em;
+  background: var(--ink-band);
+  color: #ffffff;
+}
+.pending {
+  padding: 0.5em 0.85em;
+  border-radius: 0.5em;
+  border: 1px solid var(--paper-line);
+  color: var(--paper-muted);
+}
+.draft {
+  padding: 0.5em 0.85em;
+  border-radius: 0.5em;
+  background: var(--paper-2);
+  color: var(--paper-muted);
+}
+.drop {
+  animation: stamp-drop 180ms ease-out;
+}
+@keyframes stamp-drop {
+  from {
+    transform: scale(1.2) rotate(-12deg);
+    opacity: 0.4;
+  }
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: background-color 150ms ease-out, opacity 150ms ease-out;
+}
+.primary {
+  background: var(--ink);
+  color: var(--on-ink);
+}
+.primary:disabled {
+  background: var(--paper-2);
+  color: var(--paper-muted);
+  cursor: not-allowed;
+}
+.plain {
+  background: var(--paper-card);
+  color: var(--paper-text);
+  border-color: var(--paper-line);
+}
+
+/* ── 導覽鏡頭:整張截圖平移縮放到目前講解的位置 ── */
+.camera {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+  transition: transform 620ms var(--ease);
+}
+.focus {
+  position: absolute;
+  border: 2px solid var(--seal);
+  border-radius: 4px;
+  transition: opacity 300ms var(--ease);
+}

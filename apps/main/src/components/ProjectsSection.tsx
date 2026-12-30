@@ -27,21 +27,19 @@ const LIVE_PREVIEW_MOBILE = 2;
 function statusFor(
   p: Project,
   t: <T>(zh: T, en: T) => T,
-):
-  | { status: "live" | "wip" | "showcase"; label: string; ariaLabel?: string }
-  | undefined {
+): { status: "live" | "wip"; label: string; ariaLabel?: string } | undefined {
   if (isWip(p.slug)) {
     return {
       status: "wip",
       label: t("進行中", "WIP"),
-      ariaLabel: t("狀態:開發中", "Status: work in progress"),
+      ariaLabel: t("狀態：開發中", "Status: work in progress"),
     };
   }
   if (p.presentation === "live-demo") {
     return {
       status: "live",
-      label: "Live",
-      ariaLabel: t("狀態:可線上遊玩", "Status: playable live"),
+      label: t("已上線", "Live"),
+      ariaLabel: t("狀態：可線上遊玩", "Status: playable live"),
     };
   }
   if (p.presentation === "showcase") {
@@ -49,11 +47,10 @@ function statusFor(
     if (p.liveUrl) {
       return {
         status: "live",
-        label: "Live",
-        ariaLabel: t("狀態:可線上使用", "Status: live"),
+        label: t("已上線", "Live"),
+        ariaLabel: t("狀態：可線上使用", "Status: live"),
       };
     }
-    return { status: "showcase", label: "Showcase" };
   }
   return undefined;
 }
@@ -66,7 +63,7 @@ function actionsFor(p: Project): CardAction[] {
   if (p.presentation === "live-demo" && p.liveUrl) {
     actions.push({
       labelZh: "線上遊玩",
-      labelEn: "Live demo",
+      labelEn: "Play",
       href: p.liveUrl,
       variant: "primary",
       external: true,
@@ -83,7 +80,7 @@ function actionsFor(p: Project): CardAction[] {
     if (p.liveUrl) {
       actions.push({
         labelZh: "線上體驗",
-        labelEn: "Live demo",
+        labelEn: "Try it",
         href: p.liveUrl,
         variant: "primary",
         external: true,
@@ -165,15 +162,16 @@ export function ProjectsSection({
       <>
         <div
           id="live-projects"
-          className="grid gap-5 grid-cols-1 md:grid-cols-2"
+          className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3"
         >
           {live.map((p, i) => (
             <Reveal
               key={p.slug}
               delay={(i % 2) * 70}
-              className={`h-full ${!showAllLive && i >= LIVE_PREVIEW_MOBILE ? "hidden md:block" : ""}`}
+              className={`h-full ${i === 0 ? "lg:col-span-3" : ""} ${!showAllLive && i >= LIVE_PREVIEW_MOBILE ? "hidden md:block" : ""}`}
             >
               <NotableCard
+                lead={i === 0}
                 className="h-full"
                 title={t(p.titleZh, p.titleEn)}
                 titleHref={primaryLink(p).href}
@@ -209,10 +207,7 @@ export function ProjectsSection({
 
   return (
     <>
-      <TierBlock
-        name={t("Notable · 值得一提", "Notable")}
-        count={notable.length}
-      >
+      <TierBlock name={t("產品與工具", "Products & tools")}>
         <div className="grid gap-5 grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
           {notable.map((p, i) => (
             <Reveal key={p.slug} delay={(i % 3) * 70} className="h-full">
@@ -233,10 +228,7 @@ export function ProjectsSection({
         </div>
       </TierBlock>
 
-      <TierBlock
-        name={t("Mini · 小品與工具", "Mini · tools")}
-        count={groups.mini.length}
-      >
+      <TierBlock name={t("小品", "Small projects")}>
         {/* 小品預設只露 3 張(一列),其餘收起:避免頁尾越捲越像在堆數量 */}
         <div
           id="mini-projects"
@@ -258,7 +250,7 @@ export function ProjectsSection({
                     techStack={p.cardTechStack ?? p.techStack.slice(0, 4)}
                     githubUrl={p.githubUrl}
                     githubLabel={t(
-                      `${p.repoName} GitHub(另開新視窗)`,
+                      `${p.repoName} GitHub（另開新視窗）`,
                       `${p.repoName} GitHub (opens in new tab)`,
                     )}
                   />
@@ -274,7 +266,7 @@ export function ProjectsSection({
             onToggle={() => setShowAllMini((v) => !v)}
             showLabel={t(
               `顯示全部 ${groups.mini.length} 個小品`,
-              `Show all ${groups.mini.length} tools`,
+              `Show all ${groups.mini.length} small projects`,
             )}
             hideLabel={t("收起", "Show less")}
           />
@@ -287,8 +279,8 @@ export function ProjectsSection({
             <summary className="px-5 py-4 min-h-[44px] cursor-pointer font-medium flex items-center justify-between list-none [&::-webkit-details-marker]:hidden">
               <span>
                 {t(
-                  "Academic · 課程與學術專案(Verilog / Assembly / C++)",
-                  "Academic · coursework (Verilog / Assembly / C++)",
+                  "課程專案（Verilog / Assembly / C++）",
+                  "Coursework (Verilog / Assembly / C++)",
                 )}
               </span>
               <ChevronDown
@@ -322,24 +314,14 @@ export function ProjectsSection({
 
 function TierBlock({
   name,
-  count,
   children,
 }: {
   name: string;
-  count: number;
   children: React.ReactNode;
 }) {
   return (
     <div className="mb-7">
-      <div className="flex items-center gap-3 mb-5">
-        <span className="font-mono text-sm text-text-muted tracking-[0.03em] uppercase">
-          {name}
-        </span>
-        <span aria-hidden="true" className="flex-1 h-px bg-border-strong" />
-        <span className="font-mono text-xs text-text-subtle">
-          {String(count).padStart(2, "0")}
-        </span>
-      </div>
+      <h3 className="text-lg mb-4">{name}</h3>
       {children}
     </div>
   );

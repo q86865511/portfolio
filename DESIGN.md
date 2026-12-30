@@ -183,13 +183,14 @@ components:
 字級表為 Major Third(1.250)階:12/14/16/20/25/31/39/49px;權重只有 400/500/700 三檔。
 
 ### Named Rules
-**負字距標題規則。** 所有 h1–h3 一律 700 權重、1.15 行高、-0.02em 字距(Display 收到 -0.03em);中文標題同樣適用,靠行高而非字距讓 CJK 呼吸。
+**負字距標題規則。** 所有 h1–h3 一律 700 權重、1.15 行高、-0.02em 字距(Display 收到 -0.03em);中文標題同樣適用,靠行高而非字距讓 CJK 呼吸。`text-wrap: balance` 只用在英文標題——中文沒有詞界,會把詞從中間切開;段落一律 `text-wrap: pretty`。
+**中文標點規則。** 介面與內容的中文一律用全形標點(,。:;?!()的全形);程式碼、數字與英文片段維持半形。
 
 ## Layout
 
-首頁閱讀順序為「首屏與統計 → 線上作品 → 研究代表作 → 關於我 → 技術棧 → 其他作品 → 聯絡」;線上作品由真實 `liveUrl` 衍生,用含封面的 Notable 卡排 2×2(最強證據給最大版面;順序由 `projects.ts` 的 `LIVE_ORDER` 決定,ERP 在前),手機先露 2 張、其餘按鈕展開;其他作品不再重複列出。卡片 hover 只用微浮規則,封面不放大。窄螢幕(< lg)隱藏首屏幾何圖形,統計列手機也維持三欄。詳情頁桌機為「內文 + 黏性技術棧側欄」雙欄,長段落依句號自動分段(只改排版不改字)。其他作品保留 Notable / Mini 與課程摺疊區。
+首頁閱讀順序為「首屏與統計 → 線上作品 → 研究代表作 → 設計與互動 → 關於我 → 技術棧 → 其他作品 → 聯絡」;線上作品由真實 `liveUrl` 衍生,桌機第一張(ERP,順序由 `projects.ts` 的 `LIVE_ORDER` 決定)用左圖右文的橫式大卡 `lead`,其餘三張一列;平板 2×2,手機先露 2 張、其餘按鈕展開;其他作品不再重複列出。卡片 hover 只用微浮規則,封面不放大。窄螢幕(< lg)隱藏首屏架構圖,統計列手機也維持三欄。詳情頁桌機為「內文 + 黏性技術棧側欄」雙欄,長段落依句號自動分段(只改排版不改字)。其他作品分「產品與工具 / 小品 / 課程專案」;內部分層名稱(Notable / Mini / Academic / Showcase)不出現在畫面上。技術棧用一列一類的清單,不用卡片加徽章牆。關於我為左文字、右歷程卡。
 
-單欄縱向敘事:1120px 容器(`--container`)置中,兩側 24px 固定 gutter;文字段落受 68ch 行寬約束。間距走 8px 柵格(4/8/12/16/24/32/48/64/96/128px),區塊節奏 `py-8`(上下 64px),錨點捲動預留 80px(`scroll-mt-20`)配 64px 高的 sticky 導覽。
+單欄縱向敘事:1120px 容器(`--container`)置中,兩側 24px 固定 gutter;文字段落受 68ch 行寬約束。間距走 8px 柵格(4/8/12/16/24/32/48/64/96/128px),區塊節奏 `py-7`(上下 48px),錨點捲動預留 64px(`scroll-mt-16`)配 64px 高的 sticky 導覽。
 
 Hero 在 lg 以上為 1.05fr/0.95fr 雙欄(左文字、右幾何面板,gap 48–64px),以下堆疊為單欄、CTA 按鈕全寬。斷點 640/768/1024/1280px:768px 是導覽的分水嶺(桌面橫列 vs 抽屜選單+icon 化履歷鈕)。卡片內距 24px(Mini 卡 16px),徽章群 gap 8px、按鈕群 gap 12px。
 
@@ -212,7 +213,9 @@ Hero 在 lg 以上為 1.05fr/0.95fr 雙欄(左文字、右幾何面板,gap 48–
 
 圓角矩形的世界,四級圓角各司其職:6px(焦點環圓角)、10px(按鈕、徽章、TC 字標、選單項)、16px(卡片)、24px(Hero 幾何面板);999px 膠囊只給狀態徽章。邊框一律 1px 細線。
 
-簽名形狀語言是**幾何圓面**:實心圓、四分之一圓(`A` 弧線 path)、半圓、圓的墨色切片,加上小半徑點陣(工程網格的密碼)。這套形狀只出現在卡片 PlanesBand 與詳情頁頁首的小型幾何回聲(首屏已改為 InfraDiagram 部署架構圖),構圖可由 seed 輪換三軸色,但元素詞彙(圓面＋墨切片＋點陣)不變。封面圖固定 16:9。
+簽名形狀語言是**幾何圓面**:實心圓、四分之一圓(`A` 弧線 path)、半圓、圓的墨色切片,加上小半徑點陣(工程網格的密碼)。這套形狀現在只作為代表作卡片缺封面時的後備(PlanesBand);首屏是 InfraDiagram,詳情頁頁首不放裝飾圖形,構圖可由 seed 輪換三軸色,但元素詞彙(圓面＋墨切片＋點陣)不變。封面圖固定 16:9(1408×792 WebP)。
+
+**封面規則。** 封面直接放產品畫面,滿版裁切,不再做「標題+標籤+縮小截圖」的海報——標題、狀態與技術卡片上已經有了。沒有實機畫面時用架構圖或流程圖;示意圖要在圖上標明「示意圖」。封面為手動裁切後提交的靜態檔,換圖後重跑 `generate-project-og.py`。
 
 ## Components
 
@@ -225,9 +228,9 @@ Hero 在 lg 以上為 1.05fr/0.95fr 雙欄(左文字、右幾何面板,gap 48–
 - **共通狀態:** active scale(.98);disabled 50% 透明;全部 min-height 44px(WCAG 觸控目標)。
 
 ### Chips(TechBadge/KindTag/StatusBadge)
-- **TechBadge:** mono 12px,8px/4px 內距,10px 圓角;三軸自動著色——中性=白面灰字細邊、ML=accent-dim 底紫字、infra=infra-dim 底綠字(依技術名關鍵字推斷)。
+- **TechBadge:** mono 12px,8px/4px 內距,10px 圓角;三軸自動著色——中性=白面灰字細邊、ML=accent-dim 底紫字、infra=infra-dim 底綠字(依技術名關鍵字推斷;資料庫、建置工具、Canvas 屬中性,不上綠色)。
 - **KindTag**(碩士論文/大學專題等):中性 mono pill,白面不透明,可壓在封面圖上。
-- **StatusBadge:** 999px 膠囊、12px/500 字重、前置 6px 圓點;live=綠、wip=琥珀、showcase=資訊藍,一律 -dim 底彩字。
+- **StatusBadge:** 999px 膠囊、12px/500 字重、前置 6px 圓點;live=綠「已上線」、wip=琥珀「進行中」,一律 -dim 底彩字、不換行;其他專案不放狀態徽章。
 
 ### Cards / Containers
 
@@ -239,10 +242,14 @@ Hero 在 lg 以上為 1.05fr/0.95fr 雙欄(左文字、右幾何面板,gap 48–
 - **Internal Padding:** 24px(Mini 16px);標題連結撐 44px 命中區、group-hover 轉主色。
 
 ### Inputs / Fields
-本站無表單輸入元件(聯絡走 mailto),不虛構規格;若未來需要,遵循 secondary 按鈕的白面細邊語彙＋focus ring。
+表單輸入只出現在互動實驗室(`/lab/`);遵循 secondary 按鈕的白面細邊語彙＋focus ring,高度 ≥44px,輸入字級 16px。停用按鈕旁必須有文字說明原因。
+
+### CompareSlider / 設計案例頁
+- **CompareSlider:** 前後對照圖;控制項是蓋滿畫面的原生 range(滑鼠、觸控、方向鍵皆可),兩張圖尺寸必須相同,像素圖用 `pixelated`。
+- **案例頁:** 滿版圖與 62ch 窄欄文字交錯。墨青帳房案例使用 ERP 自己的色票與 Noto Serif TC,全部限定在 `ink-ledger.module.css` 的 `.scope` 內,不得外溢到本站 token。
 
 ### Navigation
-- sticky 頂欄 64px,初始透明無邊;捲動 >24px 後轉「玻璃紙」態:surface 88% color-mix＋10px backdrop-blur＋下邊線＋shadow-sm。
+- sticky 頂欄 64px(履歷下載在 `< lg` 收成 icon 鈕),初始透明無邊;捲動 >24px 後轉「玻璃紙」態:surface 88% color-mix＋10px backdrop-blur＋下邊線＋shadow-sm。
 - 左側 TC 字標(32px 墨底方塊、白色粗體字)＋全名;連結 14px/500 muted 字,hover 轉主文字色＋底線(link-underline)。
 - 行動版:履歷下載收成 icon 鈕留在首屏,選單為下拉抽屜(鎖捲動、Esc 關閉、44px 項高)。
 
@@ -254,7 +261,7 @@ Hero 在 lg 以上為 1.05fr/0.95fr 雙欄(左文字、右幾何面板,gap 48–
 - **捲動 reveal:** 600ms 淡入＋上移 16px,stagger 由 `--reveal-delay` 控制;**初始 HTML 恆可見**——JS 掛上 observer 才隱藏未入視口元素,無 JS/爬蟲/列印直接看到最終態,首屏內元素不做進場。
 - **reduced-motion:** 全域 kill-switch,一律停在最終態。
 
-**一次編排規則。** 全站只有一個編排性動畫時刻(首屏架構圖進場);首頁 ↔ 詳情頁的 MPA View Transitions 淡入淡出屬瀏覽器原生換頁效果,只在 `prefers-reduced-motion: no-preference` 下啟用;其餘動效皆為 200ms 級的狀態反饋。不加常駐動畫、不加視差。
+**一次編排規則。** 首頁只有一個編排性動畫時刻(首屏架構圖進場);設計案例頁另可有由捲動或點擊觸發的示範動效(捲動講解鏡頭 620ms、朱印 180ms),不自動播放;點卡片時封面以 `project-cover` 共用轉場名稱放大成詳情頁大圖;首頁 ↔ 詳情頁的 MPA View Transitions 淡入淡出屬瀏覽器原生換頁效果,只在 `prefers-reduced-motion: no-preference` 下啟用;其餘動效皆為 200ms 級的狀態反饋。不加常駐動畫、不加視差。
 
 ## Do's and Don'ts
 

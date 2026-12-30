@@ -27,7 +27,7 @@ export function StatusBadge({
     <span
       aria-label={ariaLabel}
       className={cn(
-        "inline-flex items-center gap-1.5 text-xs font-medium px-2 py-1 rounded-full",
+        "inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 text-xs font-medium px-2 py-1 rounded-full",
         s.wrap,
         className,
       )}
